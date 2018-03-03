@@ -64,7 +64,7 @@ Add a new file `module.js` in your project's root directory
 
 ```js
 const fs = require("fs");
-module.exports = new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(__dirname + "/module.optimized.wasm"), {}).exports;
+module.exports = new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(__dirname + "/module.optimized.wasm"), {})).exports;
 ```
 
 And that's it! This file allows you to use your WebAssembly module like any other node module, like so:

@@ -124,7 +124,7 @@ return      | `return` / `return value`
 end         | *not applicable*
 unreachable | `unreachable()`
 select      | `select<T>(<T>left, <T>right, condition)`
-drop        | `expression;`
+drop        | `void expression` / `expression;`
 
 ## Calls
 

@@ -121,7 +121,6 @@ br          | `break` / `continue`
 br_if       | `case value:`
 br_table    | `switch (condition)` (after optimizations)
 return      | `return` / `return value`
-end         | *not applicable*
 unreachable | `unreachable()`
 select      | `select<T>(<T>left, <T>right, condition)`
 drop        | `void expression` / `expression;`
@@ -130,8 +129,8 @@ drop        | `void expression` / `expression;`
 
 WebAssembly   | TypeScript
 --------------|-----------
-call          | `func()`
-call_indirect | *not yet implemented*
+call          | `someFunc(...)`
+call_indirect | `someVar()`
 
 ## Memory accesses
 

@@ -130,7 +130,7 @@ drop        | `void expression` / `expression;`
 WebAssembly   | TypeScript
 --------------|-----------
 call          | `someFunc(...)`
-call_indirect | `someVar()`
+call_indirect | `someVar(...)`
 
 ## Memory accesses
 

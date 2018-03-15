@@ -1,137 +1,34 @@
-**NOTE:** Current state of development is also tracked in [GitHub projects](https://github.com/AssemblyScript/assemblyscript/projects).
+Current state of development is tracked in [GitHub projects](https://github.com/AssemblyScript/assemblyscript/projects).
 
----
+Status
+------
 
-Most importantly: While the [initial prototype](https://github.com/AssemblyScript/prototype) had some preliminary support for memory management through linking with a [C-based runtime](https://github.com/AssemblyScript/runtime) and thus strings, arrays and classes, these features are not yet implemented in AssemblyScript NEXT.
+* Most of TypeScript's AOT-compatible syntax is supported
+* Manual memory management is in but GC remains to do
+* Classes are still wonky when it comes to the details
+* Standard library is very basic and needs a lot of work
+* No exception support yet, waiting for [WebAssembly/exception-handling](https://github.com/WebAssembly/exception-handling) to land
+* We need more tests (pretty sure this will remain here)
 
-See also: [Status / roadmap](https://github.com/AssemblyScript/assemblyscript/issues/1)
+High level goals
+----------------
 
-Roadmap
--------
+- [ ] Get a memory manager and GC combo up and running
+  - [x] Memory manager
+  - [ ] GC
+- [ ] Get a standard library up that "just works" (where AOT-compatible)
+- [ ] Improve linking, e.g. with C, based on what's supported by common tools
+- [ ] Compile the AssemblyScript compiler to WebAssembly using itself
+- [ ] Provide tools to automatically generate glue code and definitions
 
-- [ ] Get a memory allocator/GC combo up and running
-- [ ] Write more tests and fix what's revealed
+And, of course, keep up with the state of WebAssembly, most notably at this point:
 
-Feature status
---------------
-
-**Tokenization and parsing**
- - [x] Core and everything below
- - [ ] Template strings
-
-**Types**
-  - [x] Core types
-    - [x] Integers
-    - [x] Floats
-    - [x] Pointer-likes
-    - [x] Inference
-  - [x] Generics
-    - [ ] Constraints
-    - [ ] Inference
-      - [x] For built-ins
-  - [ ] Class types
-    - [x] Basics
-  - [ ] Function types
-
-**Expressions**
-  - [x] Literals
-    - [x] Integers
-    - [x] Floats
-    - [x] Strings
-    - [ ] Arrays
-    - [ ] Objects (TBD)
-  - [x] Unary
-    - [x] Prefix
-      - [x] Negate
-      - [x] Invert
-      - [x] Increment
-      - [x] Decrement
-    - [x] Postfix
-      - [x] Increment
-      - [x] Decrement
-  - [x] Binary
-    - [x] Less-than/-equals
-    - [x] Greater-than/-equals
-    - [x] Not-/Equals
-    - [x] Addition/Subtraction
-      - [x] Compound
-    - [x] Multiplication
-      - [x] Compound
-    - [x] Division
-      - [x] Compound
-    - [x] Remainder
-      - [x] Compound
-      - [ ] Float modulus / fmod (TBD)
-    - [x] Shifts
-      - [x] Signed
-      - [x] Unsigned
-    - [x] Bitwise
-      - [x] And
-      - [x] Or
-      - [x] Xor
-    - [x] Logical
-      - [x] And
-      - [x] Or
-  - [x] Ternary
-
-**Variables**
-  - [x] Locals
-  - [x] Globals
-  - [x] Shadowing
-
-**Control constructs**
-  - [x] Return
-  - [x] Break / Continue
-    - [ ] With label
-  - [x] If
-  - [x] While
-  - [x] Do-While
-  - [x] For
-  - [x] Switch
-    - [ ] On strings (TBD: hashmap or case extension)
-  - [x] Throw
-    - [ ] Catch (waiting for exceptions spec 🦄)
-
-**File-level imports and exports**
-  - [x] Import/export resolution
-  - [x] Re-exports
-  - [ ] Wildcard imports
-
-**Module-level imports and exports**
-  - [x] Functions
-  - [x] Constant globals
-  - [x] Namespaced functions and constant globals
-  - [ ] Class members
-
-**Classes**
-  - [x] Memory layout
-  - [x] Constructors
-  - [x] Methods
-    - [x] Static
-    - [x] Instance
-    - [ ] Virtual, i.e., abstract
-  - [x] Field access
-    - [x] Static
-    - [x] Instance
-  - [x] Getters/setters
-    - [x] Static
-    - [x] Instance
-
-**Standard library**
-  - [x] Built-ins
-    - [x] Math
-    - [x] Memory access
-    - [x] Control flow
-    - [x] Host operations
-    - [x] Assertions
-    - [x] Host imported
-  - [ ] Arrays
-    - [x] Basics
-  - [ ] Strings
-    - [x] Basics
-  - [ ] Sets
-  - [ ] Maps
-
-... and one day ...
-
-- [ ] 🦄 Compile AssemblyScript to WebAssembly
+* [Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations)
+* [Sign Extension Operations](https://github.com/WebAssembly/sign-extension-ops)
+* [Non-trapping float-to-int Conversions](https://github.com/WebAssembly/nontrapping-float-to-int-conversions)
+* [Reference Types](https://github.com/WebAssembly/reference-types)
+* [Host Bindings](https://github.com/WebAssembly/host-bindings)
+* [Mutable Globals](https://github.com/WebAssembly/mutable-global)
+* [Threads](https://github.com/WebAssembly/threads)
+* [GC](https://github.com/WebAssembly/gc)
+* ...

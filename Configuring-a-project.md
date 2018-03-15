@@ -1,4 +1,4 @@
-Placing a `tsconfig.json` with the following contents next to your AssemblyScript sources (ideally in their own directory) will import all relevant types and configuration options. Note that the actual paths may vary depending on your actual setup.
+Placing a `tsconfig.json` with the following contents next to your AssemblyScript sources (ideally in their own directory) will import all relevant types and configuration options. Note that the path to the base configuration file may vary depending on your actual setup.
 
 Targeting WebAssembly only with `asc`
 -------------------------------------

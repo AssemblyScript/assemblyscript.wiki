@@ -1,7 +1,7 @@
 Current state of development is tracked in [GitHub projects](https://github.com/AssemblyScript/assemblyscript/projects).
 
-Status
-------
+High level status
+-----------------
 
 * Most of TypeScript's AOT-compatible syntax is supported
 * Manual memory management is in but GC remains to do

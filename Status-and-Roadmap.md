@@ -1,3 +1,7 @@
+**NOTE:** Current state of development is also tracked in [GitHub projects](https://github.com/AssemblyScript/assemblyscript/projects).
+
+---
+
 Most importantly: While the [initial prototype](https://github.com/AssemblyScript/prototype) had some preliminary support for memory management through linking with a [C-based runtime](https://github.com/AssemblyScript/runtime) and thus strings, arrays and classes, these features are not yet implemented in AssemblyScript NEXT.
 
 See also: [Status / roadmap](https://github.com/AssemblyScript/assemblyscript/issues/1)

@@ -18,6 +18,7 @@ Development
 -----------
 
 * [Status / Roadmap](./Status-and-Roadmap)
+* [Contributing guidelines](https://github.com/AssemblyScript/assemblyscript/blob/master/CONTRIBUTING.md)
 * [Architecture](./Architecture)
 
 Community

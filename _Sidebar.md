@@ -13,6 +13,7 @@ Documentation
 * [Built-in functions](./Built-in-functions)
 * [Writing portable code](./Writing-portable-code)
 * [WebAssembly to TypeScript Cheat Sheet](./WebAssembly-to-TypeScript-Cheat-Sheet)
+* [Debugging](./Debugging)
 
 Development
 -----------

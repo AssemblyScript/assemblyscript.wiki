@@ -28,6 +28,8 @@ Options:
  --binaryFile, -b       Specifies the binary output file (.wasm).
  --textFile, -t         Specifies the text output file (.wat).
  --asmjsFile, -a        Specifies the asm.js output file (.js).
+ --idlFile, -i          Specifies the WebIDL output file (.idl).
+ --tsdFile, -d          Specifies the TypeScript definition output file (.d.ts).
  --sourceMap            Enables source map generation. Optionally takes the URL
                         used to reference the source map from the binary file.
  --noTreeShaking        Disables compiler-level tree-shaking, compiling everything.
@@ -35,6 +37,7 @@ Options:
  --noAssert             Replaces assertions with just their value without trapping.
  --noEmit               Performs compilation as usual but does not emit code.
  --noMemory             Does not set up a memory. Useful for low-level WebAssembly.
+ --importMemory         Imports the memory instance provided by the embedder.
  --memoryBase           Sets the start offset of compiler-generated static memory.
  --noLib                Does not include the shipped standard library.
  --lib                  Adds one or multiple paths to custom library components and

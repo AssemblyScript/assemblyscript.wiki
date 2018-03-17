@@ -14,7 +14,9 @@ The resulting module may then be validated, optimized and emitted in all of Bina
 API
 ---
 
-The compiler itself exports a relatively minimal [C-like API](https://github.com/AssemblyScript/assemblyscript/blob/master/src/index.ts) that provides everything necessary to perform compilation in interchangeable JS/WASM environments. The API is used by [asc](https://github.com/AssemblyScript/assemblyscript/blob/master/bin/asc.js), a compiler frontend for node.
+The compiler itself exports a relatively low-level [C-like API](https://github.com/AssemblyScript/assemblyscript/blob/master/src/index.ts) that provides everything necessary to perform compilation in interchangeable JS/WASM environments.
+
+The low-level API is used by [asc](https://github.com/AssemblyScript/assemblyscript/blob/master/bin/asc.js), a compiler frontend for node, which exposes [its CLI API](https://github.com/AssemblyScript/assemblyscript/tree/master/bin#api) programmatically as well.
 
 Standard library
 ----------------

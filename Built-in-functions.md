@@ -72,6 +72,9 @@ Memory access
 * **sizeof**<`T`>(): `usize`<br />
   Determines the byte size of the specified core or class type. Compiles to a constant.
 
+* **offsetof**<`T`>(fieldName?: `string`): `usize`<br />
+  Determines the offset of the specified field within the given class type. Returns the class type's end offset if field name has been omitted. Compiles to a constant.
+
 **Note** that `constantOffset` arguments must be compile-time constants (`const` global or local).
 
 Control flow

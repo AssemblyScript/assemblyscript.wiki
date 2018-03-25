@@ -25,3 +25,4 @@ Development
 Community
 ---------
 * [Built with AssemblyScript](./Built-with-AssemblyScript)
+* [Slack](https://assemblyscript.slack.com) (invites on request)

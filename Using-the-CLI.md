@@ -43,6 +43,8 @@ Options:
  --noLib                Does not include the shipped standard library.
  --lib                  Adds one or multiple paths to custom library components and
                         uses exports of all top-level files at this path as globals.
+ --use, -u              Aliases a global object under another name, e.g., to switch
+                        the default 'Math' implementation used: --use Math=JSMath
  --trapMode             Sets the trap mode to use.
 
                          allow  Allow trapping operations. This is the default.

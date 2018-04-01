@@ -1,3 +1,15 @@
+Quick start
+-----------
+
+Once AssemblyScript has been installed, it provides a handly little tool to scaffold a new project. For example, to set up a new AssemblyScript project in the current directory, run the following command and follow the instructions:
+
+```
+$> asinit .
+```
+
+Using the Compiler
+------------------
+
 Similar to TypeScript's `tsc` compiling to JavaScript, AssemblyScript's `asc` compiles to WebAssembly:
 
 ```

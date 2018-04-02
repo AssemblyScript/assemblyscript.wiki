@@ -1,4 +1,9 @@
-Using the Compiler
+**Contents**
+
+* [Using the compiler](#using-the-compiler)
+* [Scaffolding with asinit](#scaffolding-with-asinit)
+
+Using the compiler
 ------------------
 
 Similar to TypeScript's `tsc` compiling to JavaScript, AssemblyScript's `asc` compiles to WebAssembly:

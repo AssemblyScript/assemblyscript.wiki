@@ -67,7 +67,7 @@ Options:
 Scaffolding with asinit
 -----------------------
 
-Once AssemblyScript has been installed, it provides a handly little tool to scaffold a new project.
+Once AssemblyScript [has been installed](https://github.com/AssemblyScript/assemblyscript#installation), it provides a handly little tool to scaffold a new project:
 
 ```
 Syntax: asinit [project directory]

@@ -67,10 +67,16 @@ Options:
 Scaffolding with asinit
 -----------------------
 
-Once AssemblyScript has been installed, it provides a handly little tool to scaffold a new project. For example, to set up a new AssemblyScript project in the current directory, run the following command and follow the instructions:
+Once AssemblyScript has been installed, it provides a handly little tool to scaffold a new project.
 
 ```
-$> asinit .
+Syntax: asinit [project directory]
+
+Sets up a new AssemblyScript project or updates an existing one.
+
+For example, to create a new project in the current directory:
+
+  asinit .
 ```
 
 Example output:

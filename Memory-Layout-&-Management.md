@@ -41,7 +41,7 @@ the JavaScript-side will receive the pointer to the string that is stored in the
 In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind the scenes. These can be accessed naturally on typed arrays, but are hidden on normal arrays. For example in 32-bit WebAssembly:
 
 ```
-// Array<i32>
+// Array<T>
 XX XX XX XX   .buffer, points at the array's backing ArrayBuffer
 YY YY YY YY   .length, number of array elements
 
@@ -50,7 +50,7 @@ XX XX XX XX   .byteLength, number of bytes
 00 00 00 00   (free space due to alignment)
 ...           N=byteLength bytes of data
 
-// Int32Array
+// Int32Array, Float32Array etc.
 XX XX XX XX   .buffer, points at the typed array's backing ArrayBuffer
 YY YY YY YY   .byteOffset, offset in bytes from the start of .buffer
 ZZ ZZ ZZ ZZ   .byteLength, length in bytes from the start of .buffer

@@ -5,7 +5,11 @@ Static memory
 
 The compiler will leave some initial space for the `null` pointer, followed by static memory, if any static data segments are present.
 
-For example, whenever a constant string or array literal is encountered while compiling a source, the compiler creates a static memory segment from it. For example, the following
+For example, whenever a constant string or array literal is encountered while compiling a source, the compiler creates a static memory segment from it.
+
+### Strings
+
+For example
 
 ```ts
 const str = "Hello";
@@ -30,7 +34,27 @@ declare function log(str: string): void;
 log(str);
 ```
 
-the JavaScript-side would receive the pointer to the string that is stored in the `str` global.
+the JavaScript-side will receive the pointer to the string that is stored in the `str` global.
+
+### Arrays
+
+In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind the scenes. These can be accessed naturally on typed arrays, but are hidden on normal arrays. For example in 32-bit WebAssembly:
+
+```
+// Array<i32>
+XX XX XX XX   .buffer, points at the array's backing ArrayBuffer
+YY YY YY YY   .length, number of array elements
+
+// ArrayBuffer
+XX XX XX XX   .byteLength, number of bytes
+00 00 00 00   (free space due to alignment)
+...           N=byteLength bytes of data
+
+// Int32Array
+XX XX XX XX   .buffer, points at the typed array's backing ArrayBuffer
+YY YY YY YY   .byteOffset, offset in bytes from the start of .buffer
+ZZ ZZ ZZ ZZ   .byteLength, length in bytes from the start of .buffer
+```
 
 Heap
 ====

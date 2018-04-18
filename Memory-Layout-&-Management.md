@@ -11,7 +11,7 @@ For example, whenever a constant string or array literal is encountered while co
 const str = "Hello";
 ```
 
-will be compiled to an immutable global variable named `str` that is initilized with the memory offset of the `"Hello" string in memory. Strings are encoded as UTF-16LE in AssemblyScript, and are prefixed with their length (in character codes) as a 32-bit integer. Hence, the string `"Hello" would look like this:
+will be compiled to an immutable global variable named `str` that is initilized with the memory offset of the `"Hello"` string in memory. Strings are encoded as UTF-16LE in AssemblyScript, and are prefixed with their length (in character codes) as a 32-bit integer. Hence, the string `"Hello"` would look like this:
 
 ```
 05 00 00 00   .length

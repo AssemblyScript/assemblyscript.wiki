@@ -26,7 +26,7 @@ will be compiled to an immutable global variable named `str` that is initilized 
 6F 00         o
 ```
 
-In this case, `str` would point right at the `05` byte. When calling a JavaScript import like
+In this case, `str` points right at the `05` byte. When calling a JavaScript import like
 
 ```ts
 declare function log(str: string): void;
@@ -34,7 +34,7 @@ declare function log(str: string): void;
 log(str);
 ```
 
-the JavaScript-side will receive the pointer to the string that is stored in the `str` global.
+the JavaScript side receives the pointer to the string that is stored in the `str` global.
 
 ### Arrays
 
@@ -43,7 +43,7 @@ In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind th
 ```
 // Array<T>
 XX XX XX XX   .buffer, points at the array's backing ArrayBuffer
-YY YY YY YY   .length, number of array elements
+YY YY YY YY   .length, number of array elements of size sizeof<T>()
 
 // ArrayBuffer
 XX XX XX XX   .byteLength, number of bytes
@@ -82,6 +82,6 @@ var ptr = allocate_memory(64);
 free_memory(ptr);
 ```
 
-Standard library allocators will automatically grow the module's memory when required and always align to 8 bytes. Maximum allocation size is 1GB. If memory is exceeded, a trap (exception on the JS side) will occur.
+Standard library allocators will automatically grow the module's memory when required and always align to 8 bytes. Maximum allocation size is 1GB. If memory is exceeded, a trap (exception on the JavaScript side) will occur.
 
 *To be continued...*

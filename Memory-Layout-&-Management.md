@@ -41,10 +41,10 @@ Dynamically allocated memory goes to the heap that begins right after static mem
   A simple arena-allocator that accumulates memory with no mechanism to free specific segments. Instead, it provides a `reset_memory` function that resets the counting memory offset to its initial value and starts all over again. Because of its simple design, it's both the smallest and fastest dynamic allocator.
 
 * **allocator/tlsf**<br />
-  An implementation of the [TLSF](http://www.gii.upv.es/tlsf/) (Two Level Segregate Fit) memory allocator. Compiles to about 1KB of WASM.
+  An implementation of the [TLSF](http://www.gii.upv.es/tlsf/) (Two Level Segregate Fit) memory allocator, a general purpose dynamic allocator specifically designed to meet real-time requirements. Compiles to about 1KB of WASM.
 
 * **allocator/buddy**<br />
-  A port of evanw's [buddy-malloc](https://github.com/evanw/buddy-malloc) to AssemblyScript. Compiles to about 1KB of WASM.
+  A port of evanw's [Buddy Memory Allocator](https://github.com/evanw/buddy-malloc), an experimental allocator that spans the address range with a binary tree. Compiles to about 1KB of WASM.
 
 A memory allocator from the standard library can be included in your project through importing it, like so:
 

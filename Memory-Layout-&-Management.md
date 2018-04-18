@@ -58,6 +58,6 @@ var ptr = allocate_memory(64);
 free_memory(ptr);
 ```
 
-Standard library allocators will automatically grow the module's memory when required. Maximum allocation size is 1GB. If memory is exceeded, a trap (exception on the JS side) will occur.
+Standard library allocators will automatically grow the module's memory when required and always align to 8 bytes. Maximum allocation size is 1GB. If memory is exceeded, a trap (exception on the JS side) will occur.
 
 *To be continued...*

@@ -15,7 +15,7 @@ For example
 const str = "Hello";
 ```
 
-will be compiled to an immutable global variable named `str` that is initilized with the memory offset of the `"Hello"` string in memory. Strings are encoded as UTF-16LE in AssemblyScript, and are prefixed with their length (in character codes) as a 32-bit integer. Hence, the string `"Hello"` would look like this:
+will be compiled to an immutable global variable named `str` that is initialized with the memory offset of the `"Hello"` string in memory. Strings are encoded as UTF-16LE in AssemblyScript, and are prefixed with their length (in character codes) as a 32-bit integer. Hence, the string `"Hello"` would look like this:
 
 ```
 05 00 00 00   .length
@@ -42,7 +42,7 @@ In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind th
 
 ```
 // Array<T>
-XX XX XX XX   .buffer, points at the array's backing ArrayBuffer
+XX XX XX XX   .buffer (hidden), points at the array's backing ArrayBuffer
 YY YY YY YY   .length, number of array elements of size sizeof<T>()
 
 // ArrayBuffer

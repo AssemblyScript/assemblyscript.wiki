@@ -1,6 +1,6 @@
 For a quick start, create a new node project with a `package.json` as you normally would and follow these steps:
 
-**Note:** [There's also asinit](./Using-the-CLI#scaffolding-with-asinit) that can do most of this for you automatically.
+**Note:** Once AssemblyScript is installed, [there's also asinit](./Using-the-CLI#scaffolding-with-asinit) that can do most of this for you automatically.
 
 Step 1
 ------

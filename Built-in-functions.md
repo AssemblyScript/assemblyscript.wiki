@@ -30,6 +30,17 @@ Compile-time type checks
 * **isArray**<`T`>(value?: `T`): `bool`<br />
   Tests if the specified type *or* expression can be used as an array. Compiles to a constant.
 
+* **sizeof**<`T`>(): `usize`<br />
+  Determines the byte size of the specified core or class type. Compiles to a constant.
+  
+* **offsetof**<`T`>(fieldName?: `string`): `usize`<br />
+  Determines the offset of the specified field within the given class type. Returns the class type's end offset if field name has been omitted. Compiles to a constant.
+
+* **alignof**<`T`>(): `usize`<br />
+  Determines the alignment (log2) of the specified underlying core type. Compiles to a constant.
+
+**Note** that `constantOffset` arguments must be compile-time constants (`const` global or local). Similarly, `fieldName` arguments must be string literals.
+
 Math
 ----
 
@@ -92,17 +103,6 @@ Memory access
 
 * **store**<`T`>(ptr: `usize`, value: `T`, constantOffset?: `usize`): `void`<br />
   Stores a value of the specified type to memory. Equivalent to dereferencing a pointer in other languages when assigning a value.
-
-* **sizeof**<`T`>(): `usize`<br />
-  Determines the byte size of the specified core or class type. Compiles to a constant.
-  
-* **offsetof**<`T`>(fieldName?: `string`): `usize`<br />
-  Determines the offset of the specified field within the given class type. Returns the class type's end offset if field name has been omitted. Compiles to a constant.
-
-* **alignof**<`T`>(): `usize`<br />
-  Determines the alignment (log2) of the specified underlying core type. Compiles to a constant.
-
-**Note** that `constantOffset` arguments must be compile-time constants (`const` global or local). Similarly, `fieldName` arguments must be string literals.
 
 Control flow
 ------------

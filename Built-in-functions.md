@@ -41,7 +41,17 @@ Compile-time type checks
 
 **Note** that `constantOffset` arguments must be compile-time constants (`const` global or local). Similarly, `fieldName` arguments must be string literals.
 
-**Note** that whenever the compiler spots a constant condition, it will automatically eliminate untaken branches and not attempt to compile them. For example, if a generic function is intended to work with both integers and strings with just a few statements differing, a compile-time type check with a constant condition on an if-then-else statement can be utilized to make it behave differently in parts depending on the actual type argument.
+**Note** that whenever the compiler spots a constant condition, it will automatically eliminate untaken branches and not attempt to compile them. For example, if a generic function is intended to work with both integers and strings with just a few statements differing, a compile-time type check with a constant condition on an if-then-else statement can be utilized to make it behave differently in parts depending on the actual type argument:
+
+```ts
+function doSomething<T>(a: T): T {
+  if (isString<T>()) {
+    ... // eliminated if T is not a string
+  } else {
+    ... // eliminated if T is a string
+  }
+}
+```
 
 Math
 ----

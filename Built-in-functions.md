@@ -1,13 +1,37 @@
 To provide direct (compile to opcode) access to native WebAssembly operations, the following functions plus a few TS/JS-like constants are provided in the global scope:
 
-Math
+Context-sensitive constants
 ----
 
 * **NaN**: `f32 | f64`<br />
-  NaN (not a number) as a 32-bit or 64-bit float depending on context.
+  NaN (not a number) as a 32-bit or 64-bit float depending on context. Compiles to a constant.
 
 * **Infinity**: `f32 | f64`<br />
-  Positive infinity as a 32-bit or 64-bit float depending on context.
+  Positive infinity as a 32-bit or 64-bit float depending on context. Compiles to a constant.
+
+Compile-time type checks
+----
+
+* **isInteger**<`T`>(value?: `T`): `bool`<br />
+  Tests if the specified type *or* expression is of an integer type and not a reference. Compiles to a constant.
+
+* **isFloat**<`T`>(value?: `T`): `bool`<br />
+  Tests if the specified type *or* expression is of a float type. Compiles to a constant.
+
+* **isSigned**<`T`>(value?: `T`): `bool`<br />
+  Tests if the specified type *or* expression can represent negative numbers. Compiles to a constant.
+
+* **isReference**<`T`>(value?: `T`): `bool`<br />
+  Tests if the specified type *or* expression is of a reference type. Compiles to a constant.
+
+* **isString**<`T`>(value?: `T`): `bool`<br />
+  Tests if the specified type *or* expression can be used as a string. Compiles to a constant.
+
+* **isArray**<`T`>(value?: `T`): `bool`<br />
+  Tests if the specified type *or* expression can be used as an array. Compiles to a constant.
+
+Math
+----
 
 * **isNaN**<`T = f32 | f64`>(value: `T`): `bool`<br />
   Tests if a 32-bit or 64-bit float is `NaN`.
@@ -75,6 +99,9 @@ Memory access
 * **offsetof**<`T`>(fieldName?: `string`): `usize`<br />
   Determines the offset of the specified field within the given class type. Returns the class type's end offset if field name has been omitted. Compiles to a constant.
 
+* **alignof**<`T`>(): `usize`<br />
+  Determines the alignment (log2) of the specified underlying core type. Compiles to a constant.
+
 **Note** that `constantOffset` arguments must be compile-time constants (`const` global or local). Similarly, `fieldName` arguments must be string literals.
 
 Control flow
@@ -109,3 +136,6 @@ Other
 
 * **assert**<`T`>(isTrueish: `T`, message?: `string`): `T`<br />
   Traps if the specified value is not true-ish, otherwise returns the non-nullable value.
+
+* **unchecked**(expr: `*`): `*`<br />
+  Explicitly requests no bounds checks on the provided expression. Useful for array accesses.

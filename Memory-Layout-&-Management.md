@@ -3,7 +3,7 @@ Similar to other languages that use linear memory, all data in AssemblyScript is
 Static memory
 =============
 
-The compiler will leave some initial space for the `null` pointer, followed by static memory, if any static data segments are present.
+The compiler will leave some initial space to take care of the `null` pointer, followed by static memory, if any static data segments are present.
 
 For example, whenever a constant string or array literal is encountered while compiling a source, the compiler creates a static memory segment from it.
 

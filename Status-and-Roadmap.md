@@ -23,12 +23,14 @@ High level goals
 
 And, of course, keep up with the state of WebAssembly, most notably at this point:
 
-* [Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations)
-* [Sign Extension Operations](https://github.com/WebAssembly/sign-extension-ops)
-* [Non-trapping float-to-int Conversions](https://github.com/WebAssembly/nontrapping-float-to-int-conversions)
-* [Reference Types](https://github.com/WebAssembly/reference-types)
-* [Host Bindings](https://github.com/WebAssembly/host-bindings)
-* [Mutable Globals](https://github.com/WebAssembly/mutable-global)
-* [Threads](https://github.com/WebAssembly/threads)
-* [GC](https://github.com/WebAssembly/gc)
-* ...
+Proposal | Phase | Status
+---------|-------|--------
+[Sign Extension Operations](https://github.com/WebAssembly/sign-extension-ops) | implementation | --feature sign-extension
+[Mutable Globals](https://github.com/WebAssembly/mutable-global) | implementation | --feature mutable-global
+[Non-trapping float-to-int Conversions](https://github.com/WebAssembly/nontrapping-float-to-int-conversions) | implementation |
+[Reference Types](https://github.com/WebAssembly/reference-types) | implementation |
+[Multi-value](https://github.com/WebAssembly/multi-value) | implementation |
+[Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | proposal |
+[Host Bindings](https://github.com/WebAssembly/host-bindings) | proposal |
+[Threads](https://github.com/WebAssembly/threads) | proposal |
+[GC](https://github.com/WebAssembly/gc) | proposal |

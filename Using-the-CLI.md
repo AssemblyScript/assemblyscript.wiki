@@ -61,6 +61,11 @@ Options:
 
  --runPasses            Specifies additional Binaryen passes to run after other
                         optimizations, if any. See: Binaryen/src/passes/pass.cpp
+ --feature              Enables additional (experimental) WebAssembly features.
+
+                         sign-extension  Enables sign-extension operations
+                         mutable-global  Enables mutable global imports and exports
+
  --measure              Prints measuring information on I/O and compile times.
 ```
 

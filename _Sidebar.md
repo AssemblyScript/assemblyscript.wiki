@@ -15,6 +15,7 @@ Documentation
 * [WebAssembly to TypeScript Cheat Sheet](./WebAssembly-to-TypeScript-Cheat-Sheet)
 * [Memory Layout & Management](./Memory-Layout-&-Management)
 * [Debugging](./Debugging)
+* [Questions and answers](./Questions-and-answers)
 
 Development
 -----------

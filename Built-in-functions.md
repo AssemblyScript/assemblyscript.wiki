@@ -151,3 +151,6 @@ Other
 
 * **unchecked**(expr: `*`): `*`<br />
   Explicitly requests no bounds checks on the provided expression. Useful for array accesses.
+
+* **call_indirect**<`T`>(target: `u32`, ...args: `*[]`): `T`<br />
+  Emits a `call_indirect` instruction, calling the specified function in the function table by index with the specified arguments. Does result in a runtime error if the arguments do not match the called function.

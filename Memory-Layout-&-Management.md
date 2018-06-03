@@ -50,13 +50,13 @@ the JavaScript side receives the pointer to the string that is stored in the `st
 
 ### Arrays
 
-In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind the scenes. These can be accessed naturally on typed arrays, but are hidden on normal arrays. For example in 32-bit WebAssembly:
+In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind the scenes. These can be accessed naturally on typed arrays, but are private on normal arrays. For example in 32-bit WebAssembly:
 
 ```
 ╒═══ Array<T> ══╕
  7 6 5 4 3 2 1 0  bits
 ├─┴─┴─┴─┴─┴─┴─┴─┤
-│    .buffer    │ points at the backing ArrayBuffer (hidden)
+│    .buffer    │ points at the backing ArrayBuffer (private)
 ├───────────────┤
 │    .length    │ number of array elements of size sizeof<T>()
 └───────────────┘

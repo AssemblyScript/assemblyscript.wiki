@@ -41,19 +41,37 @@ the JavaScript side receives the pointer to the string that is stored in the `st
 In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind the scenes. These can be accessed naturally on typed arrays, but are hidden on normal arrays. For example in 32-bit WebAssembly:
 
 ```
-// Array<T>
-XX XX XX XX   .buffer (hidden), points at the array's backing ArrayBuffer
-YY YY YY YY   .length, number of array elements of size sizeof<T>()
+// ╒═══ Array<T> ══╕
+//  7 6 5 4 3 2 1 0  bits
+// ├─┴─┴─┴─┴─┴─┴─┴─┤
+// │    .buffer    │ points at the backing ArrayBuffer (hidden)
+// ├───────────────┤
+// │    .length    │ number of array elements of size sizeof<T>()
+// └───────────────┘
+```
 
-// ArrayBuffer
-XX XX XX XX   .byteLength, number of bytes
-00 00 00 00   (free space due to alignment)
-...           N=byteLength bytes of data
+```
+// ╒══ TypedArray ═╕
+//  7 6 5 4 3 2 1 0  bits
+// ├─┴─┴─┴─┴─┴─┴─┴─┤
+// │    .buffer    │ points at the backing ArrayBuffer
+// ├───────────────┤
+// │  .byteOffset  │ offset in bytes from the start of .buffer
+// ├───────────────┤
+// │  .byteLength  │ length in bytes from the start of .buffer
+// └───────────────┘
+```
 
-// Int32Array, Float32Array etc.
-XX XX XX XX   .buffer, points at the typed array's backing ArrayBuffer
-YY YY YY YY   .byteOffset, offset in bytes from the start of .buffer
-ZZ ZZ ZZ ZZ   .byteLength, length in bytes from the start of .buffer
+```
+// ╒═ ArrayBuffer ═╕
+//  7 6 5 4 3 2 1 0  bits
+// ├─┴─┴─┴─┴─┴─┴─┴─┤
+// │  .byteLength  │ number of bytes
+// ├───────────────┤
+// │       0       │ free space due to alignment
+// ├───────────────┤
+// │      ...      │ N=byteLength bytes of data
+// └───────────────┘
 ```
 
 Heap

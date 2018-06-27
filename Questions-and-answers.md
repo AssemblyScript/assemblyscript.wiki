@@ -7,3 +7,7 @@ Semantically, a `select` differs from an `if/else` in that both alternatives are
 ### Why does compilation error with `Cannot find name 'allocate_memory'`?
 
 At the time of this writing, some operations like the `new` keyword or using certain parts of the standard library require a memory manager to be present. There are [multiple memory managers](./Memory-Layout-&-Management#heap) to pick from and none of them is included by default. To use the arena allocator for example, simply add an `import "allocator/arena";` statement to your entry file.
+
+### Does it support a `main` function?
+
+Yes: By default, if no exported `main` function is present, any top-level logic is executed on module instantiation. If an exported `main` function, that is not generic or declared, is present, the compiler does not emit a `(start ...)` entrypoint and instead executes top-level statements when `main` is called.

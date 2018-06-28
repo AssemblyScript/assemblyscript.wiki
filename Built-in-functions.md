@@ -154,3 +154,29 @@ Other
 
 * **call_indirect**<`T`>(target: `u32`, ...args: `*[]`): `T`<br />
   Emits a `call_indirect` instruction, calling the specified function in the function table by index with the specified arguments. Does result in a runtime error if the arguments do not match the called function.
+
+Decorators
+----------
+
+The following WebAssembly-specific operators can be used to annotate non-TS behavior:
+
+* **@global*<br />
+  Adds an element to the global scope.
+
+* **@inline*<br />
+  Forces inlining of a function.
+
+* **@external**([moduleName: `string`,] elementName: `string`)<br />
+  Changes the external name of a declared global or function.
+
+* **operator**(token: `string`)<br />
+  Annotates a binary operator overload.
+
+  * **operator.binary**(token: `string`)**<br />
+    Same as `@operator`.
+
+  * **operator.prefix**(token: `string`)**<br />
+    Annotates a unary prefix operator overload.
+
+  * **operator.postfix**(token: `string`)**<br />
+    Annotates a unary postfix operator overload.

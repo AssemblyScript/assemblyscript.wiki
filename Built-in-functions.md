@@ -172,11 +172,11 @@ The following WebAssembly-specific operators can be used to annotate non-TS beha
 * **operator**(token: `string`)<br />
   Annotates a binary operator overload.
 
-  * **operator.binary**(token: `string`)**<br />
+  * **operator.binary**(token: `string`)<br />
     Same as `@operator`.
 
-  * **operator.prefix**(token: `string`)**<br />
+  * **operator.prefix**(token: `string`)<br />
     Annotates a unary prefix operator overload.
 
-  * **operator.postfix**(token: `string`)**<br />
+  * **operator.postfix**(token: `string`)<br />
     Annotates a unary postfix operator overload.

@@ -160,10 +160,10 @@ Decorators
 
 The following WebAssembly-specific operators can be used to annotate non-TS behavior:
 
-* **@global*<br />
+* **@global**<br />
   Adds an element to the global scope.
 
-* **@inline*<br />
+* **@inline**<br />
   Forces inlining of a function.
 
 * **@external**([moduleName: `string`,] elementName: `string`)<br />

@@ -30,6 +30,12 @@ Compile-time type checks
 * **isArray**<`T`>(value?: `T`): `bool`<br />
   Tests if the specified type *or* expression can be used as an array. Compiles to a constant.
 
+* **isDefined**(expression: `*`): `bool`<br />
+  Tests if the specified expression resolves to a defined element. Compiles to a constant.
+
+* **isConstant**(expression: `*`): `bool`<br />
+  Tests if the specified expression evaluates to a constant value. Compiles to a constant.
+
 * **sizeof**<`T`>(): `usize`<br />
   Determines the byte size of the specified core or class type. Compiles to a constant.
   

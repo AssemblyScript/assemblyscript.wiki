@@ -92,7 +92,7 @@ Heap
 Dynamically allocated memory goes to the heap that begins right after static memory. The heap can be partitioned in various ways, depending on the memory allocator you have chosen. You can implement one yourself (the built-in `HEAP_BASE` global points at the first 8 byte aligned offset after static memory) or use one of the following allocators provided by the standard library:
 
 * **allocator/arena**<br />
-  A simple arena-allocator that accumulates memory with no mechanism to free specific segments. Instead, it provides a `reset_memory` function that resets the counting memory offset to its initial value and starts all over again. Because of its simple design, it's both the smallest and fastest dynamic allocator.
+  A simple arena-allocator that accumulates memory with no mechanism to free specific segments. Instead, it provides a `memory.reset` function that resets the counting memory offset to its initial value and starts all over again. Because of its simple design, it's both the smallest and fastest dynamic allocator.
 
 * **allocator/tlsf**<br />
   An implementation of the [TLSF](http://www.gii.upv.es/tlsf/) (Two Level Segregate Fit) memory allocator, a general purpose dynamic allocator specifically designed to meet real-time requirements. Compiles to about 1KB of WASM.
@@ -105,11 +105,11 @@ A memory allocator from the standard library can be included in your project thr
 ```ts
 import "allocator/tlsf";
 
-var ptr = allocate_memory(64);
+var ptr = memory.allocate(64);
 // do something with ptr ...
 
 // ... and free it again
-free_memory(ptr);
+memory.free(ptr);
 ```
 
 Standard library allocators will automatically grow the module's memory when required and always align to 8 bytes. Maximum allocation size is 1GB. If memory is exceeded, a trap (exception on the JavaScript side) will occur.

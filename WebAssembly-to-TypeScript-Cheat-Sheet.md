@@ -166,8 +166,8 @@ f64.store      | `store<f64>(ptr, value)`
 
 WebAssembly    | TypeScript
 ---------------|-----------
-current_memory | `current_memory()`
-grow_memory    | `grow_memory(<i32>pages)`
+memory.size    | `memory.size()`
+memory.grow    | `memory.grow(<i32>pages)`
 
 ## Variables
 

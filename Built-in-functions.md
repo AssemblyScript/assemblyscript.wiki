@@ -134,11 +134,11 @@ Control flow
 Host operations
 ---------------
 
-* **current_memory**(): `i32`<br />
-  Returns the current memory size in units of pages. One page is 64kb.
+* **memory.size**(): `i32`<br />
+  Returns the current size of the memory in units of pages. One page is 64kb.
 
-* **grow_memory**(value: `i32`): `i32`<br />
-  Grows linear memory by a given unsigned delta of pages. One page is 64kb. Returns the previous memory size in units of pages or `-1` on failure. **Note** that calling `grow_memory` where a memory manager is present might break it.
+* **memory.grow**(value: `i32`): `i32`<br />
+  Grows linear memory by a given unsigned delta of pages. One page is 64kb. Returns the previous size of the memory in units of pages or `-1` on failure. **Note** that calling `memory.grow` where a memory manager is present might break it.
 
 Other
 -----

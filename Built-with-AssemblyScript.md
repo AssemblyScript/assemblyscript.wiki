@@ -5,6 +5,10 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [wasmBoy](https://github.com/torch2424/wasmBoy)<br />
   A WebAssembly Gameboy Emulator.
 
+## Libraries
+* [bignum.wasm](https://github.com/MaxGraey/bignum.wasm)<br />
+  Fixed length big numbers like `u128`, `i256`, `fp128` and etc for AssemblyScript 🚀
+
 ## Playgrounds
 
 * [Assembleash](https://maxgraey.github.io/Assembleash)<br />

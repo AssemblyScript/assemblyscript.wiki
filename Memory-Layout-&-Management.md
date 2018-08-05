@@ -18,12 +18,15 @@ const str = "Hello";
 will be compiled to an immutable global variable named `str` that is initialized with the offset of the `"Hello"` string in memory. Strings are encoded as UTF-16LE in AssemblyScript, and are prefixed with their length (in character codes) as a 32-bit integer.
 
 ```
-╒════ String ═══╕
-├───┴───┴───┴───┤
-│    .length    │ number of UTF-16LE character codes
-├───────────────┤
-│      ...      │ N=length 16-bit character codes
-└───────────────┘
+╒════════════════════ String layout (32-bit) ═══════════════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
+│   .length       number of UTF-16LE character codes            │
+├───────────────────────────────┬───────────────────────────────┤ ─┐
+│         .charCodeAt(0)        │        .charCodeAt(1)         │ N=.length 16-bit
+├ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤ character codes
+│         .charCodeAt(2)        │        .charCodeAt(3) ...     │
 ```
 
 Note that the length uses little endian byte order as well. Hence, the string `"Hello"` would look like this:
@@ -52,34 +55,41 @@ the JavaScript side receives the pointer to the string that is stored in the `st
 In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind the scenes. These can be accessed naturally on typed arrays, but are private on normal arrays. For example in 32-bit WebAssembly:
 
 ```
-╒═══ Array<T> ══╕
-├───┴───┴───┴───┤
-│    .buffer    │ points at the backing ArrayBuffer (private)
-├───────────────┤
-│    .length    │ number of array elements of size sizeof<T>()
-└───────────────┘
+╒════════════════════ Array<T> layout (32-bit) ═════════════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
+│   .buffer       points at the backing ArrayBuffer (private)   │
+├───────────────────────────────────────────────────────────────┤
+│   .length       number of array elements of size sizeof<T>()  │
+└───────────────────────────────────────────────────────────────┘
 ```
 
 ```
-╒══ TypedArray ═╕
-├───┴───┴───┴───┤
-│    .buffer    │ points at the backing ArrayBuffer
-├───────────────┤
-│  .byteOffset  │ offset in bytes from the start of .buffer
-├───────────────┤
-│  .byteLength  │ length in bytes from the start of .buffer
-└───────────────┘
+╒═══════════════════ TypedArray layout (32-bit) ════════════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
+│   .buffer       points at the backing ArrayBuffer             │
+├───────────────────────────────────────────────────────────────┤
+│   .byteOffset   offset in bytes from the start of .buffer     │
+├───────────────────────────────────────────────────────────────┤
+│   .byteLength   length in bytes from the start of .buffer     │
+└───────────────────────────────────────────────────────────────┘
 ```
 
 ```
-╒═ ArrayBuffer ═╕
-├───┴───┴───┴───┤
-│  .byteLength  │ number of bytes
-├───────────────┤
-│       0       │ free space due to alignment
-├───────────────┤
-│      ...      │ N=byteLength bytes of data
-└───────────────┘
+╒══════════════════ ArrayBuffer layout (32-bit) ════════════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
+│   .byteLength   number of bytes                               │
+├───────────────────────────────────────────────────────────────┤
+│        0        free space due to alignment                   │
+├───────────────┬───────────────┬───────────────┬───────────────┤ ─┐
+│       [0]     │      [1]      │      [2]      │      [3]      │ N=.byteLength
+├ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ┤ 8-bit bytes
+│       [4]     │      [5]      │      [6]      │      [7] ...  │
 ```
 
 Heap

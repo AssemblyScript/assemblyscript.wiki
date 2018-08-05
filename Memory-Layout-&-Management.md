@@ -19,8 +19,7 @@ will be compiled to an immutable global variable named `str` that is initialized
 
 ```
 ╒════ String ═══╕
- 7 6 5 4 3 2 1 0  bits
-├─┴─┴─┴─┴─┴─┴─┴─┤
+├───┴───┴───┴───┤
 │    .length    │ number of UTF-16LE character codes
 ├───────────────┤
 │      ...      │ N=length 16-bit character codes
@@ -54,8 +53,7 @@ In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind th
 
 ```
 ╒═══ Array<T> ══╕
- 7 6 5 4 3 2 1 0  bits
-├─┴─┴─┴─┴─┴─┴─┴─┤
+├───┴───┴───┴───┤
 │    .buffer    │ points at the backing ArrayBuffer (private)
 ├───────────────┤
 │    .length    │ number of array elements of size sizeof<T>()
@@ -64,8 +62,7 @@ In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind th
 
 ```
 ╒══ TypedArray ═╕
- 7 6 5 4 3 2 1 0  bits
-├─┴─┴─┴─┴─┴─┴─┴─┤
+├───┴───┴───┴───┤
 │    .buffer    │ points at the backing ArrayBuffer
 ├───────────────┤
 │  .byteOffset  │ offset in bytes from the start of .buffer
@@ -76,8 +73,7 @@ In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind th
 
 ```
 ╒═ ArrayBuffer ═╕
- 7 6 5 4 3 2 1 0  bits
-├─┴─┴─┴─┴─┴─┴─┴─┤
+├───┴───┴───┴───┤
 │  .byteLength  │ number of bytes
 ├───────────────┤
 │       0       │ free space due to alignment

@@ -9,6 +9,9 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [bignum.wasm](https://github.com/MaxGraey/bignum.wasm)<br />
   Fixed length big numbers like `u128`, `i256`, `fp128` and etc for AssemblyScript 🚀
 
+* [xoroshiro128starstar](https://github.com/krisselden/xoroshiro128starstar)<br />
+  An AssemblyScript port of xoroshiro128starstar.c
+
 ## Playgrounds
 
 * [Assembleash](https://maxgraey.github.io/Assembleash)<br />

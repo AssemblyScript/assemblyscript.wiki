@@ -25,6 +25,25 @@ Other
 * Optional function parameters require an initializer
 * `const` globals and locals require a compile-time constant initializer and otherwise fall back to a mutable variable.
 * In JavaScript, static fields on classes are always evaluated when defined, whereas in AssemblyScript, built-in tree shaking lazily compiles static fields when referenced.
-* When calling an exported WebAssembly function from JS that takes optional arguments, the actual number of parameters of the call must be specified through calling `exports._setargc(N)` first because there is no equivalent to `arguments.length` on the WebAssembly side.
+* When calling an exported variable-length arguments WebAssembly function from JS, e.g.
+
+  ```ts
+  export function add(a: i32 = 1, b: i32 = 2): i32 {
+    return a + b;
+  }
+  ```
+
+  the actual number of parameters of the call must be specified explicitly because there is no equivalent to `arguments.length` on the WebAssembly side. Example:
+
+  ```js
+  exports._setargc(0);
+  exports.sum(); // 3
+
+  exports._setargc(1);
+  exports.sum(2); // 4
+
+  exports._setargc(2);
+  exports.sum(2, 3); // 5
+  ```
 
 See also: [Status / Roadmap](https://github.com/AssemblyScript/assemblyscript/wiki/Status-and-Roadmap)

@@ -108,7 +108,7 @@ Note that `isize/usize` act just like `i32/u32` if the target is WASM32 respecti
 var i8val  : i8  = -128;  // 0x80
 var u8val  : u8  = i8val; // becomes 128 (0x80)
 var i16val : i16 = i8val; // becomes -128 through sign-extension (0xFF80)
-var u16val : u16 = i8val; // becomes 128 through masking (0x0080)
+var u16val : u16 = i8val; // becomes 65408 through masking (0xFF80)
 var f32val : f32 = i8val; // becomes -128.0
 ```
 

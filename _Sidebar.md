@@ -4,13 +4,13 @@ Getting started
 * [Quick start](./Quick-start)
 * [Scaffolding a new project](./Scaffolding-a-new-project)
 * [Using the compiler](./Using-the-compiler)
-* [Limitations](./Limitations)
 
 Documentation
 -------------
 
+* [Limitations](./Limitations)
 * [Types](./Types)
-* [Built-in functions](./Built-in-functions)
+* [Built-ins](./Built-in-functions)
 * [Writing portable code](./Writing-portable-code)
 * [WebAssembly to TypeScript Cheat Sheet](./WebAssembly-to-TypeScript-Cheat-Sheet)
 * [Memory Layout & Management](./Memory-Layout-&-Management)

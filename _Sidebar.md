@@ -1,9 +1,9 @@
 Getting started
 ---------------
 
-* **Quick start:** [Hello World](./Hello-World)
-* [Configuring a project](./Configuring-a-project)
-* [Using the CLI](./Using-the-CLI)
+* [Quick start](./Quick-start)
+* [Scaffolding a new project](./Scaffolding-a-new-project)
+* [Using the compiler](./Using-the-compiler)
 * [Limitations](./Limitations)
 
 Documentation

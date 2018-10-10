@@ -10,7 +10,7 @@ Documentation
 
 * [Limitations](./Limitations)
 * [Types](./Types)
-* [Built-ins](./Built-in-functions)
+* [Built-ins](./Built-ins)
 * [Writing portable code](./Writing-portable-code)
 * [WebAssembly to TypeScript Cheat Sheet](./WebAssembly-to-TypeScript-Cheat-Sheet)
 * [Memory Layout & Management](./Memory-Layout-&-Management)

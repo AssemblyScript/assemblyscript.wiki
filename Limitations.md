@@ -5,25 +5,20 @@ Instead, AssemblyScript focuses on where WebAssembly excels and does not support
 Mandatory types
 ---------------
 
-* No `any` or `undefined`.
-* No union types.
-* Nullable types must be reference types, annotated as `ClassType | null`.
-
-Limited type inference
-----------------------
-
-* If there is no initializer expression, the type must be annotated.
-* If there is an initializer expression:
+* There are no union types because everything must be statically typed by design.
+* Similarly, types like `any` or `undefined` cannot be represented as well.
+* Nullable types must be reference types, e.g. `ClassType | null`.
+* Functions must have a return type annotation.
+* Variables and function parameters must either have a type annotation or an initializer.
 
   * If the initializer is an integer literal, `i32` is assumed when it fits into 32-bits, otherwise `i64` is assumed.
   * If the initializer is a float literal, `f64` is assumed.
   * Otherwise the initializer is evaluated to obtain its type.
 
-Other
------
+Details
+-------
 
-* Optional function parameters require an initializer
-* `const` globals and locals require a compile-time constant initializer and otherwise fall back to a mutable variable.
+* The `const` and `static readonly` keywords currently work similar to `static const` in other languages and require a compile-time constant initializer while otherwise falling back to a mutable variable.
 * In JavaScript, static fields on classes are always evaluated when defined, whereas in AssemblyScript, built-in tree shaking lazily compiles static fields when referenced.
 * When calling an exported variable-length arguments WebAssembly function from JS, e.g.
 
@@ -46,4 +41,4 @@ Other
   exports.sum(2, 3); // 5
   ```
 
-See also: [Status / Roadmap](https://github.com/AssemblyScript/assemblyscript/wiki/Status-and-Roadmap)
+See also: [Status / Roadmap](./Status-and-Roadmap)

@@ -6,7 +6,7 @@ Mandatory types
 ---------------
 
 * There are no union types because everything must be statically typed by design.
-* Similarly, types like `any` or `undefined` cannot be represented as well.
+* Types like `any` or `undefined` cannot be represented for the same reason.
 * Nullable types must be reference types, e.g. `ClassType | null`.
 * Functions must have a return type annotation.
 * Variables and function parameters must either have a type annotation or an initializer.

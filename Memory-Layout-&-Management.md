@@ -1,7 +1,7 @@
 Similar to other languages that use linear memory, all data in AssemblyScript is located at a specific memory offset. There are two parts of memory that the compiler is aware of:
 
 Static memory
-=============
+-------------
 
 The compiler will leave some initial space to take care of the `null` pointer, followed by static memory, if any static data segments are present.
 
@@ -93,7 +93,7 @@ In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind th
 ```
 
 Heap
-====
+----
 
 Dynamically allocated memory goes to the heap that begins right after static memory. The heap can be partitioned in various ways, depending on the memory allocator you have chosen. You can implement one yourself (the built-in `HEAP_BASE` global points at the first 8 byte aligned offset after static memory) or use one of the following allocators provided by the standard library:
 
@@ -119,5 +119,3 @@ memory.free(ptr);
 ```
 
 Standard library allocators will automatically grow the module's memory when required and always align to 8 bytes. Maximum allocation size is 1GB. If memory is exceeded, a trap (exception on the JavaScript side) will occur.
-
-*To be continued...*

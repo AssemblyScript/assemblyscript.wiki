@@ -15,6 +15,8 @@ Mandatory types
   * If the initializer is a float literal, `f64` is assumed.
   * Otherwise the initializer is evaluated to obtain its type.
 
+* Optional function parameters require an initializer.
+
 Details
 -------
 

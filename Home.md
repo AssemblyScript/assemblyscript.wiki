@@ -3,7 +3,7 @@
 <h2 align="center">What <em>exactly</em> is AssemblyScript?</h2>
 </p>
 
-AssemblyScript compiles a strictly-typed subset of TypeScript (a typed superset of JavaScript) to WebAssembly ahead of time (see: [Limitations](./Limitations)). It's not really a language on its own, though it provides several new WebAssembly-specific [types](./Types) and [built-ins](./Built-in-functions), but rather a compiler-variant for the same thing that integrates with Binaryen, Emscripten's WebAssembly backend, instead.
+AssemblyScript compiles a strictly-typed subset of TypeScript (a typed superset of JavaScript) to WebAssembly ahead of time (see: [Limitations](./Limitations)). It's not really a language on its own, though it provides several new WebAssembly-specific [types](./Types) and [built-ins](./Built-ins), but rather a compiler-variant for the same thing that integrates with Binaryen, Emscripten's WebAssembly backend, instead.
 
 It's both possible to write [close-to-the-metal WebAssembly](./WebAssembly-to-TypeScript-Cheat-Sheet) as well as [portable code](./Writing-portable-code) that compiles to WebAssembly using [`asc`](./Using-the-CLI) **and** JavaScript using `tsc`. As the syntax is just TypeScript, existing tooling can be used in development as well (e.g. for syntax highlighting and refactoring) and common code can easily be shared between the two compilers.
 

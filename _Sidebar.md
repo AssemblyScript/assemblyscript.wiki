@@ -11,20 +11,24 @@ Documentation
 * [Limitations](./Limitations)
 * [Types](./Types)
 * [Built-ins](./Built-ins)
-* [Writing portable code](./Writing-portable-code)
 * [WebAssembly to TypeScript Cheat Sheet](./WebAssembly-to-TypeScript-Cheat-Sheet)
 * [Memory Layout & Management](./Memory-Layout-&-Management)
+* [Writing portable code](./Writing-portable-code)
+
+Troubleshooting
+---------------
+
 * [Debugging](./Debugging)
 * [Questions and answers](./Questions-and-answers)
 
 Development
 -----------
 
-* [Status / Roadmap](./Status-and-Roadmap)
 * [Contributing guidelines](https://github.com/AssemblyScript/assemblyscript/blob/master/CONTRIBUTING.md)
+* [Status / Roadmap](./Status-and-Roadmap)
 * [Architecture](./Architecture)
+* [Slack](https://assemblyscript.slack.com) (invites on request)
 
 Community
 ---------
 * [Built with AssemblyScript](./Built-with-AssemblyScript)
-* [Slack](https://assemblyscript.slack.com) (invites on request)

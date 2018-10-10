@@ -4,7 +4,7 @@ The easiest way to get started with AssemblyScript is to point npm at the GitHub
 $> npm install --save-dev AssemblyScript/assemblyscript
 ```
 
-followed by [scaffolding a new project](./Scaffolding-a-new-project) that automatically creates
+followed by [scaffolding a project](./Scaffolding-a-project) that automatically creates
 
 * an exemplary entry file at `assembly/index.ts`
 * a generic index file at `index.js` that loads the compiled binary and

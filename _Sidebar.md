@@ -24,9 +24,9 @@ Troubleshooting
 Development
 -----------
 
-* [Contributing guidelines](https://github.com/AssemblyScript/assemblyscript/blob/master/CONTRIBUTING.md)
 * [Status / Roadmap](./Status-and-Roadmap)
 * [Architecture](./Architecture)
+* [Contributing guidelines](https://github.com/AssemblyScript/assemblyscript/blob/master/CONTRIBUTING.md)
 * [Slack](https://assemblyscript.slack.com) (invites on request)
 
 Community

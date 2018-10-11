@@ -117,7 +117,7 @@ Memory access
 -------------
 
 * **load**<`T`>(ptr: `usize`, constantOffset?: `usize`): `T`<br />
-  Loads a value of the specified type from memory. Equivalent to dereferncing a pointer in other languages.
+  Loads a value of the specified type from memory. Equivalent to dereferencing a pointer in other languages.
 
 * **store**<`T`>(ptr: `usize`, value: `T`, constantOffset?: `usize`): `void`<br />
   Stores a value of the specified type to memory. Equivalent to dereferencing a pointer in other languages when assigning a value.

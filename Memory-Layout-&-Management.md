@@ -91,6 +91,7 @@ In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind th
 ├ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ┤ 8-bit bytes
 │       [4]     │      [5]      │      [6]      │      [7] ...  │
 ```
+The total memory allocated by an `ArrayBuffer`, in bytes, is equal to the smallest power of two that fits its header and contents, so it will often allocate more than strictly necessary.
 
 Heap
 ----

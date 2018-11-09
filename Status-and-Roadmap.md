@@ -49,17 +49,14 @@ Standard library compatibility
 - [ ] isSafeInteger()
 - [ ] parseFloat() <sup>2</sup>
 - [x] parseInt()
-- [ ] #toExponential()
-- [ ] #toFixed()
-- [ ] #toLocaleString()
-- [ ] #toPrecision()
-- [ ] #toString()
 - [ ] decodeURI()
 - [ ] decodeURIComponent()
 - [ ] encodeURI()
 - [ ] encodeURIComponent()
 
 ### Number
+
+Note: There is no `Number` object in AssemblyScript, but one for [each type](./Types) instead.
 
 - [x] EPSILON
 - [x] MIN_VALUE
@@ -69,6 +66,11 @@ Standard library compatibility
 - [x] NaN
 - [x] NEGATIVE_INFINITY
 - [x] POSITIVE_INFINITY
+- [ ] #toExponential()
+- [ ] #toFixed()
+- [ ] #toLocaleString()
+- [ ] #toPrecision()
+- [ ] #toString()
 
 ### Array
 

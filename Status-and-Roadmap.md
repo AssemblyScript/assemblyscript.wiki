@@ -184,10 +184,9 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 
 - [x] #length
 - [x] fromCharCode()
-- [x] fromCharCodes()
+- [x] fromCharCodes() <sup>1</sup>
 - [x] fromCodePoint()
-- [x] fromCodePoints()
-- [x] fromUTF8() <sup>1</sup>
+- [x] fromCodePoints() <sup>1</sup>
 - [x] #charAt()
 - [x] #charCodeAt()
 - [x] #concat()

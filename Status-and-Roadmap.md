@@ -153,6 +153,7 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 - [ ] isView()
 - [x] #slice()
 - [ ] #transfer()
+- [ ] #toString()
 
 ### DataView
 
@@ -179,6 +180,7 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 - [ ] #setUint64() <sup>1</sup>
 - [ ] #setFloat32()
 - [ ] #setFloat64()
+- [ ] #toString()
 
 ### String
 
@@ -281,6 +283,7 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 - [x] #set()
 - [ ] #keys()
 - [ ] #values()
+- [ ] #toString()
 - [ ] #`[Symbol.iterator]`()
 
 ### Set
@@ -293,6 +296,7 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 - [ ] #forEach()
 - [x] #has()
 - [ ] #values()
+- [ ] #toString()
 - [ ] #`[Symbol.iterator]`()
 
 ### WeakMap
@@ -301,12 +305,14 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 - [ ] #get()
 - [ ] #has()
 - [ ] #set()
+- [ ] #toString()
 
 ### WeakSet
 
 - [ ] #add()
 - [ ] #delete()
 - [ ] #has()
+- [ ] #toString()
 
 ### console
 
@@ -339,6 +345,7 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 - [ ] entries()
 - [ ] getOwnPropertyNames()
 - [ ] getOwnPropertySymbols()
+- [ ] #toString()
 
 ### Date
 
@@ -392,6 +399,7 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 
 - [x] #message
 - [ ] #stack
+- [ ] #toString()
 
 ### Promise
 

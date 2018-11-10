@@ -403,7 +403,29 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 - [ ] #finally()
 - [ ] #then()
 
-### Regexp
+### RegExp
+
+- [ ] $1-$9
+- [ ] input ($_)
+- [ ] lastMatch ($&)
+- [ ] lastParen ($+)
+- [ ] lastIndex
+- [ ] leftContext ($`)
+- [ ] rightContext ($')
+- [ ] #flags
+- [ ] #global
+- [ ] #ignoreCase
+- [ ] #multiline
+- [ ] #source
+- [ ] #sticky
+- [ ] #unicode
+- [ ] #exec()
+- [ ] #test()
+- [ ] #toSource()
+- [ ] #toString()
+- [ ] #`[Symbol.replace]`()
+- [ ] #`[Symbol.search]`()
+- [ ] #`[Symbol.split]`()
 
 ### BigInt
 

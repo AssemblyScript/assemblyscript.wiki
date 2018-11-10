@@ -314,22 +314,17 @@ Note: There is no `Number` object in AssemblyScript, but one for [each type](./T
 - [ ] clear()
 - [ ] count()
 - [ ] dir()
-- [ ] dirxml()
 - [ ] error()
 - [ ] group()
 - [ ] groupCollapsed()
 - [ ] groupEnd()
 - [ ] info()
 - [ ] log()
-- [ ] profile()
-- [ ] profileEnd()
-- [ ] table
-- [ ] time
-- [ ] timeEnd
-- [ ] timeStamp()
+- [ ] table()
+- [ ] time()
+- [ ] timeEnd()
 - [ ] trace()
 - [ ] warn()
-- [ ] write
 
 ### JSON
 - [ ] parse()

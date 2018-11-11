@@ -40,9 +40,9 @@ Standard library compatibility
 ------------------------------
 
 | Feature            |   | Notes
-|--------------------|:-:|:------
+|--------------------|:-:|-------
 ||
-| <h3><bold>Globals</bold></h3>
+| <h3><b>Globals</b></h3>
 | NaN                | ✓
 | Infinity           | ✓
 | isFinite           | ✓
@@ -56,7 +56,7 @@ Standard library compatibility
 | encoreURI          |
 | encodeURIComponent |
 ||
-| <h3><bold>Number</bold></h3> |   | There is no `Number` object in AssemblyScript, but one for [each type](./Types) instead.
+| <h3><b>Number</b></h3> |   | There is no `Number` object in AssemblyScript, but one for [each type](./Types) instead.
 | EPSILON            | ✓
 | MIN_VALUE          | ✓
 | MAX_VALUE          | ✓
@@ -71,7 +71,7 @@ Standard library compatibility
 | toPrecision        |
 | toString           |
 ||
-| <h3><bold>Array</bold></h3>
+| <h3><b>Array</b></h3>
 | length             | ✓
 | from               |
 | isArray            |
@@ -108,7 +108,7 @@ Standard library compatibility
 | unshift            | ✓
 | values             |
 ||
-| <h3><bold>TypedArray</bold></h3>
+| <h3><b>TypedArray</b></h3>
 | BYTES_PER_ELEMENT  | ✓
 | buffer             | ✓
 | byteLength         | ✓
@@ -142,14 +142,14 @@ Standard library compatibility
 | toString           |
 | values             |
 ||
-| <h3><bold>ArrayBuffer</bold></h3>
+| <h3><b>ArrayBuffer</b></h3>
 | byteLength         | ✓
 | isView             |
 | slice              | ✓
 | transfer           |
 | toString           |
 ||
-| **DataView**
+| <h3><b>DataView</b></h3>
 | buffer             |
 | byteLength         |
 | byteOffset         |
@@ -175,7 +175,7 @@ Standard library compatibility
 | setFloat64         |
 | toString           |
 ||
-| <h3><bold>String</bold></h3>
+| <h3><b>String</b></h3>
 | length             | ✓
 | fromCharCode       | ✓
 | fromCharCodes      | ✓ | AssemblyScript specific
@@ -212,11 +212,11 @@ Standard library compatibility
 | [Symbol.iterator]  |
 | raw                |
 ||
-| <h3><bold>Symbol</bold></h3>
+| <h3><b>Symbol</b></h3>
 | for                | ✓
 | keyFor             | ✓
 ||
-| <h3><bold>Math</bold></h3> |   | This also applies to specific **Mathf** (single float point) version of **Math**
+| <h3><b>Math</b></h3> |   | This also applies to specific **Mathf** (single float point) version of **Math**
 | E                  | ✓
 | LN10               | ✓
 | LN2                | ✓
@@ -261,7 +261,7 @@ Standard library compatibility
 | tanh               | ✓
 | trunc              | ✓
 ||
-| <h3><bold>Map</bold></h3>
+| <h3><b>Map</b></h3>
 | size               | ✓
 | clear              | ✓
 | delete             | ✓
@@ -275,7 +275,7 @@ Standard library compatibility
 | toString           |
 | [Symbol.iterator]  |
 ||
-| <h3><bold>Set</bold></h3>
+| <h3><b>Set</b></h3>
 | size               | ✓
 | add                | ✓
 | clear              | ✓
@@ -287,20 +287,20 @@ Standard library compatibility
 | toString           |
 | [Symbol.iterator]  |
 ||
-| <h3><bold>WeakMap</bold></h3>
+| <h3><b>WeakMap</b></h3>
 | delete             |
 | get                |
 | has                |
 | set                |
 | toString           |
 ||
-| <h3><bold>WeakSet</bold></h3>
+| <h3><b>WeakSet</b></h3>
 | add                |
 | delete             |
 | has                |
 | toString           |
 ||
-| <h3><bold>Console</bold></h3>
+| <h3><b>Console</b></h3>
 | assert             |
 | clear              |
 | count              |
@@ -317,11 +317,11 @@ Standard library compatibility
 | trace              |
 | warn               |
 ||
-| <h3><bold>JSON</bold></h3>
+| <h3><b>JSON</b></h3>
 | parse              |
 | stringify          |
 ||
-| <h3><bold>Object</bold></h3>
+| <h3><b>Object</b></h3>
 | is                   |
 | keys                 |
 | assign               |
@@ -331,7 +331,7 @@ Standard library compatibility
 | getOwnPropertySymbols|
 | toString             |
 ||
-| <h3><bold>Date</bold></h3>
+| <h3><b>Date</b></h3>
 | UTC                |
 | now                |
 | parse              |
@@ -378,12 +378,12 @@ Standard library compatibility
 | toTimeString       |
 | toUTCString        |
 ||
-| <h3><bold>Error</bold></h3>
+| <h3><b>Error</b></h3>
 | message            | ✓
 | stack              |
 | toString           |
 ||
-| <h3><bold>Promise</bold></h3>
+| <h3><b>Promise</b></h3>
 | all                |
 | race               |
 | reject             |
@@ -392,7 +392,7 @@ Standard library compatibility
 | finally            |
 | then               |
 ||
-| <h3><bold>RegExp</bold></h3>
+| <h3><b>RegExp</b></h3>
 | $1-$9              |
 | input ($_)         |
 | lastMatch ($&)     |

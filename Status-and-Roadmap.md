@@ -42,7 +42,7 @@ Standard library compatibility
 | Feature            |   | Notes
 |--------------------|:-:|:------
 ||
-| **Globals**
+| <h3><bold>Globals</bold></h3>
 | NaN                | ✓
 | Infinity           | ✓
 | isFinite           | ✓
@@ -56,7 +56,7 @@ Standard library compatibility
 | encoreURI          |
 | encodeURIComponent |
 ||
-| **Number**         |   | There is no `Number` object in AssemblyScript, but one for [each type](./Types) instead.
+| <h3><bold>Number</bold></h3> |   | There is no `Number` object in AssemblyScript, but one for [each type](./Types) instead.
 | EPSILON            | ✓
 | MIN_VALUE          | ✓
 | MAX_VALUE          | ✓
@@ -71,7 +71,7 @@ Standard library compatibility
 | toPrecision        |
 | toString           |
 ||
-| **Array**
+| <h3><bold>Array</bold></h3>
 | length             | ✓
 | from               |
 | isArray            |
@@ -108,7 +108,7 @@ Standard library compatibility
 | unshift            | ✓
 | values             |
 ||
-| **TypedArray**
+| <h3><bold>TypedArray</bold></h3>
 | BYTES_PER_ELEMENT  | ✓
 | buffer             | ✓
 | byteLength         | ✓
@@ -142,7 +142,7 @@ Standard library compatibility
 | toString           |
 | values             |
 ||
-| **ArrayBuffer**
+| <h3><bold>ArrayBuffer</bold></h3>
 | byteLength         | ✓
 | isView             |
 | slice              | ✓
@@ -175,7 +175,7 @@ Standard library compatibility
 | setFloat64         |
 | toString           |
 ||
-| **String**
+| <h3><bold>String</bold></h3>
 | length             | ✓
 | fromCharCode       | ✓
 | fromCharCodes      | ✓ | AssemblyScript specific
@@ -212,11 +212,11 @@ Standard library compatibility
 | [Symbol.iterator]  |
 | raw                |
 ||
-| **Symbol**
+| <h3><bold>Symbol</bold></h3>
 | for                | ✓
 | keyFor             | ✓
 ||
-| **Math**           |   | This also applies to specific **Mathf** (single float point) version of **Math**
+| <h3><bold>Math</bold></h3> |   | This also applies to specific **Mathf** (single float point) version of **Math**
 | E                  | ✓
 | LN10               | ✓
 | LN2                | ✓
@@ -261,7 +261,7 @@ Standard library compatibility
 | tanh               | ✓
 | trunc              | ✓
 ||
-| **Map**
+| <h3><bold>Map</bold></h3>
 | size               | ✓
 | clear              | ✓
 | delete             | ✓
@@ -275,7 +275,7 @@ Standard library compatibility
 | toString           |
 | [Symbol.iterator]  |
 ||
-| **Set**
+| <h3><bold>Set</bold></h3>
 | size               | ✓
 | add                | ✓
 | clear              | ✓
@@ -287,20 +287,20 @@ Standard library compatibility
 | toString           |
 | [Symbol.iterator]  |
 ||
-| **WeakMap**
+| <h3><bold>WeakMap</bold></h3>
 | delete             |
 | get                |
 | has                |
 | set                |
 | toString           |
 ||
-| **WeakSet**
+| <h3><bold>WeakSet</bold></h3>
 | add                |
 | delete             |
 | has                |
 | toString           |
 ||
-| **Console**
+| <h3><bold>Console</bold></h3>
 | assert             |
 | clear              |
 | count              |
@@ -317,11 +317,11 @@ Standard library compatibility
 | trace              |
 | warn               |
 ||
-| **JSON**
+| <h3><bold>JSON</bold></h3>
 | parse              |
 | stringify          |
 ||
-| **Object**
+| <h3><bold>Object</bold></h3>
 | is                   |
 | keys                 |
 | assign               |
@@ -331,7 +331,7 @@ Standard library compatibility
 | getOwnPropertySymbols|
 | toString             |
 ||
-| **Date**
+| <h3><bold>Date</bold></h3>
 | UTC                |
 | now                |
 | parse              |
@@ -378,12 +378,12 @@ Standard library compatibility
 | toTimeString       |
 | toUTCString        |
 ||
-| **Error**
+| <h3><bold>Error</bold></h3>
 | message            | ✓
 | stack              |
 | toString           |
 ||
-| **Promise**
+| <h3><bold>Promise</bold></h3>
 | all                |
 | race               |
 | reject             |
@@ -392,7 +392,7 @@ Standard library compatibility
 | finally            |
 | then               |
 ||
-| **RegExp**
+| <h3><bold>RegExp</bold></h3>
 | $1-$9              |
 | input ($_)         |
 | lastMatch ($&)     |

@@ -79,9 +79,9 @@ Standard library compatibility
 | concat             | ✓
 | copyWithin         |
 | entries            |
-| every              | ✓
+| every              | ✓ | No closures yet
 | fill               | ✓
-| filter             | ✓
+| filter             | ✓ | No closures yet
 | find               |
 | findIndex          | ✓
 | flat               |
@@ -95,12 +95,12 @@ Standard library compatibility
 | map                | ✓ | No closures yet
 | pop                | ✓
 | push               | ✓
-| reduce             | ✓
-| reduceRight        | ✓
+| reduce             | ✓ | No closures yet
+| reduceRight        | ✓ | No closures yet
 | reverse            | ✓
 | shift              | ✓
 | slice              | ✓
-| some               | ✓
+| some               | ✓ | No closures yet
 | sort               | ✓
 | splice             | ✓
 | toLocaleString     |
@@ -141,84 +141,80 @@ Standard library compatibility
 | toLocaleString     |
 | toString           |
 | values             |
-
-### ArrayBuffer
-
-- [x] #byteLength
-- [ ] isView()
-- [x] #slice()
-- [ ] #transfer()
-- [ ] #toString()
-
-### DataView
-
-- [ ] #buffer
-- [ ] #byteLength
-- [ ] #byteOffset
-- [ ] #getInt8()
-- [ ] #getUint8()
-- [ ] #getInt16()
-- [ ] #getUint16()
-- [ ] #getInt32()
-- [ ] #getUint32()
-- [ ] #getInt64() <sup>1</sup>
-- [ ] #getUint64() <sup>1</sup>
-- [ ] #getFloat32()
-- [ ] #getFloat64()
-- [ ] #setInt8()
-- [ ] #setUint8()
-- [ ] #setInt16()
-- [ ] #setUint16()
-- [ ] #setInt32()
-- [ ] #setUint32()
-- [ ] #setInt64() <sup>1</sup>
-- [ ] #setUint64() <sup>1</sup>
-- [ ] #setFloat32()
-- [ ] #setFloat64()
-- [ ] #toString()
-
-### String
-
-- [x] #length
-- [x] fromCharCode()
-- [x] fromCharCodes() <sup>1</sup>
-- [x] fromCodePoint()
-- [x] fromCodePoints() <sup>1</sup>
-- [x] #charAt()
-- [x] #charCodeAt()
-- [x] #concat()
-- [x] #endsWith()
-- [x] #includes()
-- [x] #indexOf()
-- [x] #lastIndexOf()
-- [ ] #localeCompare()
-- [ ] #match()
-- [ ] #normalize()
-- [x] #padEnd()
-- [x] #padStart()
-- [x] #repeat()
-- [ ] #replace()
-- [ ] #search()
-- [ ] #slice()
-- [x] #split()
-- [x] #startsWith()
-- [x] #substr()
-- [x] #substring()
-- [ ] #toLocaleLowerCase()
-- [ ] #toLocaleUpperCase()
-- [ ] #toLowerCase()
-- [ ] #toUpperCase()
-- [x] #toString()
-- [x] #trim()
-- [x] #trimLeft()/#trimStart()
-- [x] #trimRight()/#trimEnd()
-- [ ] #`[Symbol.iterator]`()
-- [ ] raw()
-
-### Symbol
-
-- [x] #for()
-- [x] #keyFor()
+||
+| **ArrayBuffer**
+| byteLength         | ✓
+| isView             |
+| slice              | ✓
+| transfer           |
+| toString           |
+||
+| **DataView**
+| buffer             |
+| byteLength         |
+| byteOffset         |
+| getInt8            |
+| getUint8           |
+| getInt16           |
+| getUint16          |
+| getInt32           |
+| getUint32          |
+| getInt64           |   | AssemblyScript specific
+| getUint64          |   | AssemblyScript specific
+| getFloat32         |
+| getFloat64         |
+| setInt8            |
+| setUint8           |
+| setInt16           |
+| setUint16          |
+| setInt32           |
+| setUint32          |
+| setInt64           |   | AssemblyScript specific
+| setUint64          |   | AssemblyScript specific
+| setFloat32         |
+| setFloat64         |
+| toString           |
+||
+| **String**
+| length             | ✓
+| fromCharCode       | ✓
+| fromCharCodes      | ✓ | AssemblyScript specific
+| fromCodePoint      | ✓
+| fromCodePoints     | ✓ | AssemblyScript specific
+| charAt             | ✓
+| charCodeAt         | ✓
+| concat             | ✓
+| endsWith           | ✓
+| includes           | ✓
+| indexOf            | ✓
+| lastIndexOf        | ✓
+| localeCompare      |
+| match              |
+| normalize          |
+| padEnd             | ✓
+| padStart           | ✓
+| repeat             | ✓
+| replace            |
+| search             |
+| slice              |
+| split              | ✓
+| startsWith         | ✓
+| substr             | ✓
+| substring          | ✓
+| toLocaleLowerCase  |
+| toLocaleUpperCase  |
+| toLowerCase        |
+| toUpperCase        |
+| toString           | ✓
+| trim               | ✓
+| trimLeft/trimStart | ✓
+| trimRight/trimEnd  | ✓
+| [Symbol.iterator]  |
+| raw                |
+||
+| **Symbol**
+| for                | ✓
+| keyFor             | ✓
 
 ### Math/Mathf
 

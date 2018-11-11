@@ -416,6 +416,3 @@ Standard library compatibility
 | [Symbol.split]     |
 
 ### BigInt
-
-<sup>1</sup> AssemblyScript-specific<br />
-<sup>2</sup> Filler implementation present

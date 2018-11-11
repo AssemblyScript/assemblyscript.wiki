@@ -332,8 +332,8 @@ Standard library compatibility
 | toString             |
 ||
 | <h3><b>Date</b></h3>
-| UTC                |
-| now                |
+| UTC                | ✓ |
+| now                | ✓ |
 | parse              |
 | getDate            |
 | getDay             |
@@ -343,7 +343,7 @@ Standard library compatibility
 | getMinutes         |
 | getMonth           |
 | getSeconds         |
-| getTime            |
+| getTime            | ✓ |
 | getTimezoneOffset  |
 | getUTCDate         |
 | getUTCDay          |
@@ -360,7 +360,7 @@ Standard library compatibility
 | setMinutes         |
 | setMonth           |
 | setSeconds         |
-| setTime            |
+| setTime            | ✓ |
 | setUTCDate         |
 | setUTCFullYear     |
 | setUTCHours        |

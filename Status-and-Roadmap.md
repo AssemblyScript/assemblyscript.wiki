@@ -40,7 +40,7 @@ Standard library compatibility
 ------------------------------
 
 | Feature            |   | Notes
-|--------------------|---|-------
+|--------------------|:-:|:------
 ||
 | **Globals**
 | NaN                | ✓
@@ -215,52 +215,51 @@ Standard library compatibility
 | **Symbol**
 | for                | ✓
 | keyFor             | ✓
-
-### Math/Mathf
-
-- [x] E
-- [x] LN10
-- [x] LN2
-- [x] LOG10E
-- [x] LOG2E
-- [x] PI
-- [x] SQRT1_2
-- [x] SQRT2
-- [x] abs()
-- [x] acos()
-- [x] acosh()
-- [x] asin()
-- [x] asinh()
-- [x] atan()
-- [x] atan2()
-- [x] atanh()
-- [x] cbrt()
-- [x] ceil()
-- [x] clz32()
-- [ ] cos()
-- [x] cosh()
-- [x] exp()
-- [x] expm1()
-- [x] floor()
-- [x] fround()
-- [x] hypot()
-- [x] imul()
-- [x] log()
-- [x] log10()
-- [x] log1p()
-- [x] log2()
-- [x] max()
-- [x] min()
-- [x] pow()
-- [x] random()
-- [x] round()
-- [x] sign()
-- [ ] sin()
-- [x] sinh()
-- [x] sqrt()
-- [ ] tan()
-- [x] tanh()
-- [x] trunc()
+||
+| **Math**           |   | This also applies to specific **Mathf** (single float point) version of **Math**
+| E                  | ✓
+| LN10               | ✓
+| LN2                | ✓
+| LOG10E             | ✓
+| LOG2E              | ✓
+| PI                 | ✓
+| SQRT1_2            | ✓
+| SQRT2              | ✓
+| abs                | ✓
+| acos               | ✓
+| acosh              | ✓
+| asin               | ✓
+| asinh              | ✓
+| atan               | ✓
+| atan2              | ✓
+| atanh              | ✓
+| cbrt               | ✓
+| ceil               | ✓
+| clz32              | ✓
+| cos                |
+| cosh               | ✓
+| exp                | ✓
+| expm1              | ✓
+| floor              | ✓
+| fround             | ✓
+| hypot              | ✓
+| imul               | ✓
+| log                | ✓
+| log10              | ✓
+| log1p              | ✓
+| log2               | ✓
+| max                | ✓
+| min                | ✓
+| pow                | ✓
+| random             | ✓
+| round              | ✓
+| sign               | ✓
+| sin                |
+| sinh               | ✓
+| sqrt               | ✓
+| tan                |
+| tanh               | ✓
+| trunc              | ✓
 
 ### Map
 

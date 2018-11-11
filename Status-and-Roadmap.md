@@ -51,9 +51,9 @@ Standard library compatibility
 | isSafeInteger      |
 | parseFloat         | ✓ | Naive implementation
 | parseInt           | ✓
-| decoreURI          |
-| decoreURIComponent |
-| encoreURI          |
+| decodeURI          |
+| decodeURIComponent |
+| encodeURI          |
 | encodeURIComponent |
 ||
 | <h3><b>Number</b></h3> |   | There is no `Number` object in AssemblyScript, but one for [each type](./Types) instead.

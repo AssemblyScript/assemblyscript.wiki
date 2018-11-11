@@ -39,113 +39,108 @@ Proposal | Phase | Status
 Standard library compatibility
 ------------------------------
 
-### Globals
-
-- [x] NaN
-- [x] Infinity
-- [x] isFinite()
-- [ ] isInteger()
-- [x] isNaN()
-- [ ] isSafeInteger()
-- [ ] parseFloat() <sup>2</sup>
-- [x] parseInt()
-- [ ] decodeURI()
-- [ ] decodeURIComponent()
-- [ ] encodeURI()
-- [ ] encodeURIComponent()
-
-### Number
-
-Note: There is no `Number` object in AssemblyScript, but one for [each type](./Types) instead.
-
-- [x] EPSILON
-- [x] MIN_VALUE
-- [x] MAX_VALUE
-- [x] MIN_SAFE_INTEGER
-- [x] MAX_SAFE_INTEGER
-- [x] NaN
-- [x] NEGATIVE_INFINITY
-- [x] POSITIVE_INFINITY
-- [ ] #toExponential()
-- [ ] #toFixed()
-- [ ] #toLocaleString()
-- [ ] #toPrecision()
-- [ ] #toString()
-
-### Array
-
-- [x] #length
-- [ ] from()
-- [ ] isArray()
-- [ ] of()
-- [x] #concat()
-- [ ] #copyWithin()
-- [ ] #entries()
-- [x] #every()
-- [x] #fill()
-- [x] #filter()
-- [ ] #find()
-- [x] #findIndex()
-- [ ] #flat()
-- [ ] #flatMap()
-- [x] #forEach()
-- [x] #includes()
-- [x] #indexOf()
-- [x] #join()
-- [ ] #keys()
-- [x] #lastIndexOf()
-- [x] #map()
-- [x] #pop()
-- [x] #push()
-- [x] #reduce()
-- [x] #reduceRight()
-- [x] #reverse()
-- [x] #shift()
-- [x] #slice()
-- [x] #some()
-- [x] #sort()
-- [x] #splice()
-- [ ] #toLocaleString()
-- [x] #toString()
-- [x] #unshift()
-- [ ] #values()
-- [ ] #`[Symbol.iterator]`()
-
-### TypedArray
-
-- [x] BYTES_PER_ELEMENT
-- [x] #buffer
-- [x] #byteLength
-- [x] #byteOffset
-- [x] #length
-- [ ] from()
-- [ ] of()
-- [ ] #copyWithin()
-- [ ] #entries()
-- [ ] #every()
-- [x] #fill()
-- [ ] #filter()
-- [ ] #find()
-- [ ] #findIndex()
-- [ ] #forEach()
-- [ ] #includes()
-- [ ] #indexOf()
-- [ ] #join()
-- [ ] #keys()
-- [ ] #lastIndexOf()
-- [ ] #map()
-- [ ] #reduce()
-- [ ] #reduceRight()
-- [ ] #reverse()
-- [ ] #set()
-- [ ] #slice()
-- [ ] #some()
-- [x] #sort()
-- [x] #subarray()
-- [ ] #toLocaleString()
-- [ ] #toString()
-- [ ] #values()
-- [ ] #`[Symbol.iterator]`()
+| Feature            |   | Notes
+|--------------------|---|-------
+||
+| **Globals**
+| NaN                | ✓
+| Infinity           | ✓
+| isFinite           | ✓
+| isInteger          |
+| isNaN              | ✓
+| isSafeInteger      |
+| parseFloat         | ✓ | Naive implementation
+| parseInt           | ✓
+| decoreURI          |
+| decoreURIComponent |
+| encoreURI          |
+| encodeURIComponent |
+||
+| **Number**         |   | There is no `Number` object in AssemblyScript, but one for [each type](./Types) instead.
+| EPSILON            | ✓
+| MIN_VALUE          | ✓
+| MAX_VALUE          | ✓
+| MIN_SAFE_INTEGER   | ✓
+| MAX_SAFE_INTEGER   | ✓
+| NaN                | ✓
+| NEGATIVE_INFINITY  | ✓
+| POSITIVE_INFINITY  | ✓
+| toExponential      |
+| toFixed            |
+| toLocaleString     |
+| toPrecision        |
+| toString           |
+||
+| **Array**
+| length             | ✓
+| from               |
+| isArray            |
+| of                 |
+| concat             | ✓
+| copyWithin         |
+| entries            |
+| every              | ✓
+| fill               | ✓
+| filter             | ✓
+| find               |
+| findIndex          | ✓
+| flat               |
+| flatMap            |
+| forEach            | ✓ | No closures yet
+| includes           | ✓
+| indexOf            | ✓
+| join               | ✓
+| keys               |
+| lastIndexOf        | ✓
+| map                | ✓ | No closures yet
+| pop                | ✓
+| push               | ✓
+| reduce             | ✓
+| reduceRight        | ✓
+| reverse            | ✓
+| shift              | ✓
+| slice              | ✓
+| some               | ✓
+| sort               | ✓
+| splice             | ✓
+| toLocaleString     |
+| toString           | ✓
+| unshift            | ✓
+| values             |
+||
+| **TypedArray**
+| BYTES_PER_ELEMENT  | ✓
+| buffer             | ✓
+| byteLength         | ✓
+| byteOffset         | ✓
+| length             | ✓
+| from               |
+| of                 |
+| copyWithin         |
+| entries            |
+| every              |
+| fill               | ✓
+| filter             |
+| find               |
+| findIndex          |
+| forEach            |
+| includes           |
+| indexOf            |
+| join               |
+| keys               |
+| lastIndexOf        |
+| map                |
+| reduce             |
+| reduceRight        |
+| reverse            |
+| set                |
+| slice              |
+| some               |
+| sort               | ✓
+| subarray           | ✓
+| toLocaleString     |
+| toString           |
+| values             |
 
 ### ArrayBuffer
 

@@ -285,7 +285,7 @@ Standard library compatibility
 | has                | ✓
 | values             |
 | toString           |
-| [Symbol.iterator]` |
+| [Symbol.iterator]  |
 ||
 | **WeakMap**
 | delete             |

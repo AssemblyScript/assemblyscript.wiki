@@ -83,7 +83,7 @@ Standard library compatibility
 | fill               | ✓
 | filter             | ✓ | No closures yet
 | find               |
-| findIndex          | ✓
+| findIndex          | ✓ | No closures yet
 | flat               |
 | flatMap            |
 | forEach            | ✓ | No closures yet
@@ -260,170 +260,160 @@ Standard library compatibility
 | tan                |
 | tanh               | ✓
 | trunc              | ✓
-
-### Map
-
-- [x] #size
-- [x] #clear()
-- [x] #delete()
-- [ ] #entries()
-- [ ] #forEach()
-- [x] #get()
-- [x] #has()
-- [x] #set()
-- [ ] #keys()
-- [ ] #values()
-- [ ] #toString()
-- [ ] #`[Symbol.iterator]`()
-
-### Set
-
-- [x] #size
-- [x] #add()
-- [x] #clear()
-- [x] #delete()
-- [ ] #entries()
-- [ ] #forEach()
-- [x] #has()
-- [ ] #values()
-- [ ] #toString()
-- [ ] #`[Symbol.iterator]`()
-
-### WeakMap
-
-- [ ] #delete()
-- [ ] #get()
-- [ ] #has()
-- [ ] #set()
-- [ ] #toString()
-
-### WeakSet
-
-- [ ] #add()
-- [ ] #delete()
-- [ ] #has()
-- [ ] #toString()
-
-### console
-
-- [ ] assert()
-- [ ] clear()
-- [ ] count()
-- [ ] dir()
-- [ ] error()
-- [ ] group()
-- [ ] groupCollapsed()
-- [ ] groupEnd()
-- [ ] info()
-- [ ] log()
-- [ ] table()
-- [ ] time()
-- [ ] timeEnd()
-- [ ] trace()
-- [ ] warn()
-
-### JSON
-- [ ] parse()
-- [ ] stringify()
-
-### Object
-
-- [ ] is()
-- [ ] keys()
-- [ ] assign()
-- [ ] create()
-- [ ] entries()
-- [ ] getOwnPropertyNames()
-- [ ] getOwnPropertySymbols()
-- [ ] #toString()
-
-### Date
-
-- [ ] UTC
-- [ ] now()
-- [ ] parse()
-- [ ] #getDate()
-- [ ] #getDay()
-- [ ] #getFullYear()
-- [ ] #getHours()
-- [ ] #getMilliseconds()
-- [ ] #getMinutes()
-- [ ] #getMonth()
-- [ ] #getSeconds()
-- [ ] #getTime()
-- [ ] #getTimezoneOffset()
-- [ ] #getUTCDate()
-- [ ] #getUTCDay()
-- [ ] #getUTCFullYear()
-- [ ] #getUTCHours()
-- [ ] #getUTCMilliseconds()
-- [ ] #getUTCMinutes()
-- [ ] #getUTCMonth()
-- [ ] #getUTCSeconds()
-- [ ] #setDate()
-- [ ] #setFullYear()
-- [ ] #setHours()
-- [ ] #setMilliseconds()
-- [ ] #setMinutes()
-- [ ] #setMonth()
-- [ ] #setSeconds()
-- [ ] #setTime()
-- [ ] #setUTCDate()
-- [ ] #setUTCFullYear()
-- [ ] #setUTCHours()
-- [ ] #setUTCMilliseconds()
-- [ ] #setUTCMinutes()
-- [ ] #setUTCMonth()
-- [ ] #setUTCSeconds()
-- [ ] #toDateString()
-- [ ] #toISOString()
-- [ ] #toJSON()
-- [ ] #toLocaleDateString()
-- [ ] #toLocaleString()
-- [ ] #toLocaleTimeString()
-- [ ] #toString()
-- [ ] #toTimeString()
-- [ ] #toUTCString()
-
-### Error/RangeError/TypeError
-
-- [x] #message
-- [ ] #stack
-- [ ] #toString()
-
-### Promise
-
-- [ ] all()
-- [ ] race()
-- [ ] reject()
-- [ ] resolve()
-- [ ] #catch()
-- [ ] #finally()
-- [ ] #then()
-
-### RegExp
-
-- [ ] $1-$9
-- [ ] input ($_)
-- [ ] lastMatch ($&)
-- [ ] lastParen ($+)
-- [ ] lastIndex
-- [ ] leftContext ($`)
-- [ ] rightContext ($')
-- [ ] #flags
-- [ ] #global
-- [ ] #ignoreCase
-- [ ] #multiline
-- [ ] #source
-- [ ] #sticky
-- [ ] #unicode
-- [ ] #exec()
-- [ ] #test()
-- [ ] #toSource()
-- [ ] #toString()
-- [ ] #`[Symbol.replace]`()
-- [ ] #`[Symbol.search]`()
-- [ ] #`[Symbol.split]`()
+||
+| **Map**
+| size               | ✓
+| clear              | ✓
+| delete             | ✓
+| entries            |
+| forEach            |
+| get                | ✓
+| has                | ✓
+| set                | ✓
+| keys               |
+| values             |
+| toString           |
+| [Symbol.iterator]  |
+||
+| **Set**
+| size               | ✓
+| add                | ✓
+| clear              | ✓
+| delete             | ✓
+| entries            |
+| forEach            |
+| has                | ✓
+| values             |
+| toString           |
+| [Symbol.iterator]` |
+||
+| **WeakMap**
+| delete             |
+| get                |
+| has                |
+| set                |
+| toString           |
+||
+| **WeakSet**
+| add                |
+| delete             |
+| has                |
+| toString           |
+||
+| **Console**
+| assert             |
+| clear              |
+| count              |
+| dir                |
+| error              |
+| group              |
+| groupCollapsed     |
+| groupEnd           |
+| info               |
+| log                |
+| table              |
+| time               |
+| timeEnd            |
+| trace              |
+| warn               |
+||
+| **JSON**
+| parse              |
+| stringify          |
+||
+| **Object**
+| is                   |
+| keys                 |
+| assign               |
+| create               |
+| entries              |
+| getOwnPropertyNames  |
+| getOwnPropertySymbols|
+| toString             |
+||
+| **Date**
+| UTC                |
+| now                |
+| parse              |
+| getDate            |
+| getDay             |
+| getFullYear        |
+| getHours           |
+| getMilliseconds    |
+| getMinutes         |
+| getMonth           |
+| getSeconds         |
+| getTime            |
+| getTimezoneOffset  |
+| getUTCDate         |
+| getUTCDay          |
+| getUTCFullYear     |
+| getUTCHours        |
+| getUTCMilliseconds |
+| getUTCMinutes      |
+| getUTCMonth        |
+| getUTCSeconds      |
+| setDate            |
+| setFullYear        |
+| setHours           |
+| setMilliseconds    |
+| setMinutes         |
+| setMonth           |
+| setSeconds         |
+| setTime            |
+| setUTCDate         |
+| setUTCFullYear     |
+| setUTCHours        |
+| setUTCMilliseconds |
+| setUTCMinutes      |
+| setUTCMonth        |
+| setUTCSeconds      |
+| toDateString       |
+| toISOString        |
+| toJSON             |
+| toLocaleDateString |
+| toLocaleString     |
+| toLocaleTimeString |
+| toString           |
+| toTimeString       |
+| toUTCString        |
+||
+| **Error**
+| message            | ✓
+| stack              |
+| toString           |
+||
+| **Promise**
+| all                |
+| race               |
+| reject             |
+| resolve            |
+| catch              |
+| finally            |
+| then               |
+||
+| **RegExp**
+| $1-$9              |
+| input ($_)         |
+| lastMatch ($&)     |
+| lastParen ($+)     |
+| lastIndex          |
+| leftContext ($`)   |
+| rightContext ($')  |
+| flags              |
+| global             |
+| ignoreCase         |
+| multiline          |
+| source             |
+| sticky             |
+| unicode            |
+| exec               |
+| test               |
+| toSource           |
+| toString           |
+| [Symbol.replace]   |
+| [Symbol.search]    |
+| [Symbol.split]     |
 
 ### BigInt
 

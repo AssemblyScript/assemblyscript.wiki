@@ -46,9 +46,9 @@ Standard library compatibility
 | NaN                | ✓
 | Infinity           | ✓
 | isFinite           | ✓
-| isInteger          |
+| isInteger          | ✓
 | isNaN              | ✓
-| isSafeInteger      |
+| isSafeInteger      | ✓
 | parseFloat         | ✓ | Naive implementation
 | parseInt           | ✓
 | decodeURI          |
@@ -74,10 +74,10 @@ Standard library compatibility
 | <h3><b>Array</b></h3>
 | length             | ✓
 | from               |
-| isArray            |
+| isArray            | ✓
 | of                 |
 | concat             | ✓
-| copyWithin         |
+| copyWithin         | ✓
 | entries            |
 | every              | ✓ | No closures yet
 | fill               | ✓
@@ -382,7 +382,7 @@ Standard library compatibility
 | message            | ✓
 | name               | ✓
 | stack              |
-| toString           |
+| toString           | ✓
 ||
 | <h3><b>Promise</b></h3>
 | all                |

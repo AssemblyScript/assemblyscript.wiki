@@ -420,5 +420,20 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | [Symbol.replace]   |
 | [Symbol.search]    |
 | [Symbol.split]     |
+||
+| <h3><b>Atomics</b></h3>
+| add                |
+| and                |
+| compareExchange    |
+| exchange           |
+| isLockFree         |
+| load               |
+| notify             |
+| or                 |
+| store              |
+| sub                |
+| wait               |
+| wake               |
+| xor                |
 
 ### BigInt

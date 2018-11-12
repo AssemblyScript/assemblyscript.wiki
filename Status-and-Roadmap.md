@@ -109,6 +109,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | toString           | ✓
 | unshift            | ✓
 | values             |
+| [Symbol.iterator]  |
 ||
 | <h3><b>TypedArray</b></h3>
 | BYTES_PER_ELEMENT  | ✓
@@ -143,6 +144,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | toLocaleString     |
 | toString           |
 | values             |
+| [Symbol.iterator]  |
 ||
 | <h3><b>ArrayBuffer</b></h3>
 | byteLength         | ✓

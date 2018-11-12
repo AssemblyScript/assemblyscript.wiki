@@ -150,29 +150,29 @@ Standard library compatibility
 | toString           |
 ||
 | <h3><b>DataView</b></h3>
-| buffer             |
-| byteLength         |
-| byteOffset         |
-| getInt8            |
-| getUint8           |
-| getInt16           |
-| getUint16          |
-| getInt32           |
-| getUint32          |
-| getInt64           |   | AssemblyScript specific
-| getUint64          |   | AssemblyScript specific
-| getFloat32         |
-| getFloat64         |
-| setInt8            |
-| setUint8           |
-| setInt16           |
-| setUint16          |
-| setInt32           |
-| setUint32          |
-| setInt64           |   | AssemblyScript specific
-| setUint64          |   | AssemblyScript specific
-| setFloat32         |
-| setFloat64         |
+| buffer             | ✓
+| byteLength         | ✓
+| byteOffset         | ✓
+| getInt8            | ✓
+| getUint8           | ✓
+| getInt16           | ✓
+| getUint16          | ✓
+| getInt32           | ✓
+| getUint32          | ✓
+| getInt64           | ✓ | AssemblyScript specific
+| getUint64          | ✓ | AssemblyScript specific
+| getFloat32         | ✓
+| getFloat64         | ✓
+| setInt8            | ✓
+| setUint8           | ✓
+| setInt16           | ✓
+| setUint16          | ✓
+| setInt32           | ✓
+| setUint32          | ✓
+| setInt64           | ✓ | AssemblyScript specific
+| setUint64          | ✓ | AssemblyScript specific
+| setFloat32         | ✓
+| setFloat64         | ✓
 | toString           |
 ||
 | <h3><b>String</b></h3>
@@ -380,6 +380,7 @@ Standard library compatibility
 ||
 | <h3><b>Error</b></h3>
 | message            | ✓
+| name               | ✓
 | stack              |
 | toString           |
 ||

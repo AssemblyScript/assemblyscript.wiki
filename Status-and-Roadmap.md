@@ -39,12 +39,14 @@ Proposal | Phase | Status
 Standard library compatibility
 ------------------------------
 
+AssemblyScript comes with its own lightweight [standard library](https://github.com/AssemblyScript/assemblyscript/tree/master/std/assembly) that aims to be as compatible as it can get to what you'd expect in the browser. The following table outlines what's implemented already:
+
 | Feature            |   | Notes
 |--------------------|:-:|-------
 ||
 | <h3><b>Globals</b></h3>
-| NaN                | ✓
-| Infinity           | ✓
+| NaN                | ✓ | Context-sensitive (f32 in f32 context, otherwise f64)
+| Infinity           | ✓ | Context-sensitive (f32 in f32 context, otherwise f64)
 | isFinite           | ✓
 | isInteger          | ✓
 | isNaN              | ✓

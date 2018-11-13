@@ -335,6 +335,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | getOwnPropertyNames  |
 | getOwnPropertySymbols|
 | toString             |
+| values               |
 ||
 | <h3><b>Date</b></h3>
 | UTC                | ✓ |

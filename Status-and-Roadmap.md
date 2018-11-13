@@ -150,7 +150,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | byteLength         | ✓
 | isView             |
 | slice              | ✓
-| transfer           |
+| transfer           |   | Stage 2 Proposal
 | toString           |
 ||
 | <h3><b>DataView</b></h3>
@@ -281,16 +281,20 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | [Symbol.iterator]  |
 ||
 | <h3><b>Set</b></h3>
-| size               | ✓
-| add                | ✓
-| clear              | ✓
-| delete             | ✓
-| entries            |
-| forEach            |
-| has                | ✓
-| values             |
-| toString           |
-| [Symbol.iterator]  |
+| size                | ✓
+| add                 | ✓
+| clear               | ✓
+| delete              | ✓
+| difference          |   | Stage 2 Proposal
+| entries             |
+| forEach             |
+| has                 | ✓
+| intersection        |   | Stage 2 Proposal
+| union               |   | Stage 2 Proposal
+| symmetricDifference |   | Stage 2 Proposal
+| values              |
+| toString            |
+| [Symbol.iterator]   |
 ||
 | <h3><b>WeakMap</b></h3>
 | delete             |

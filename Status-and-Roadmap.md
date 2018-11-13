@@ -314,6 +314,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | assert             |
 | clear              |
 | count              |
+| countReset         |
 | dir                |
 | error              |
 | group              |

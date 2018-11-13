@@ -259,6 +259,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | random             | ✓
 | round              | ✓
 | sign               | ✓
+| signbit            |   | Stage 1
 | sin                |
 | sinh               | ✓
 | sqrt               | ✓

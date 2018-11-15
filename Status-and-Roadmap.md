@@ -48,9 +48,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | NaN                | ✓ | Context-sensitive (f32 in f32 context, otherwise f64)
 | Infinity           | ✓ | Context-sensitive (f32 in f32 context, otherwise f64)
 | isFinite           | ✓
-| isInteger          | ✓
 | isNaN              | ✓
-| isSafeInteger      | ✓
 | parseFloat         | ✓ | Naive implementation
 | parseInt           | ✓
 | decodeURI          |
@@ -67,6 +65,12 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | NaN                | ✓
 | NEGATIVE_INFINITY  | ✓
 | POSITIVE_INFINITY  | ✓
+| isFinite           | ✓
+| isInteger          | ✓
+| isNaN              | ✓
+| isSafeInteger      | ✓
+| parseFloat         | ✓ | Naive implementation
+| parseInt           | ✓
 | toExponential      |
 | toFixed            |
 | toLocaleString     |

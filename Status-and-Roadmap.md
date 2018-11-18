@@ -155,7 +155,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | isView             |
 | slice              | ✓
 | transfer           |   | Stage 2 Proposal
-| toString           |
+| toString           | ✓
 ||
 | <h3><b>DataView</b></h3>
 | buffer             | ✓
@@ -181,7 +181,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | setUint64          | ✓ | AssemblyScript specific
 | setFloat32         | ✓
 | setFloat64         | ✓
-| toString           |
+| toString           | ✓
 ||
 | <h3><b>String</b></h3>
 | length             | ✓
@@ -223,7 +223,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | <h3><b>Symbol</b></h3>
 | for                | ✓
 | keyFor             | ✓
-| toString           |
+| toString           | ✓
 ||
 | <h3><b>Math</b></h3> |   | This also applies to specific **Mathf** (single float point) version of **Math**
 | E                  | ✓
@@ -263,7 +263,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | random             | ✓
 | round              | ✓
 | sign               | ✓
-| signbit            |   | Stage 1 Proposal
+| signbit            | ✓ | Stage 1 Proposal
 | sin                |
 | sinh               | ✓
 | sqrt               | ✓
@@ -282,7 +282,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | set                | ✓
 | keys               |
 | values             |
-| toString           |
+| toString           | ✓
 | [Symbol.iterator]  |
 ||
 | <h3><b>Set</b></h3>
@@ -298,7 +298,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | union               |   | Stage 2 Proposal
 | symmetricDifference |   | Stage 2 Proposal
 | values              |
-| toString            |
+| toString            | ✓
 | [Symbol.iterator]   |
 ||
 | <h3><b>WeakMap</b></h3>

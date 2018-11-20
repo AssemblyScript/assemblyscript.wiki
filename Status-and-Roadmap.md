@@ -157,7 +157,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | transfer           |   | Stage 2 Proposal
 | toString           | ✓
 ||
-| <h3><b>DataView</b></h3>
+| <h3><b>DataView</b></h3> | <b>✓</b>
 | buffer             | ✓
 | byteLength         | ✓
 | byteOffset         | ✓
@@ -220,7 +220,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | [Symbol.iterator]  |
 | raw                |
 ||
-| <h3><b>Symbol</b></h3>
+| <h3><b>Symbol</b></h3> | <b>✓</b>
 | for                | ✓
 | keyFor             | ✓
 | toString           | ✓

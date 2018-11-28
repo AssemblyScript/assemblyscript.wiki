@@ -108,7 +108,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | slice              | ✓
 | some               | ✓ | No closures yet
 | sort               | ✓
-| splice             | ✓
+| splice             | ✓ | Partially implement without inserting items 
 | toLocaleString     |
 | toString           | ✓
 | unshift            | ✓

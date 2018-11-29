@@ -161,6 +161,9 @@ Other
 * **call_indirect**<`T`>(target: `u32`, ...args: `*[]`): `T`<br />
   Emits a `call_indirect` instruction, calling the specified function in the function table by index with the specified arguments. Does result in a runtime error if the arguments do not match the called function.
 
+* **instantiate**<`T`>(...args: `*[]`): `T`<br />
+  Instantiates a new instance of `T` using the specified constructor arguments.
+
 Decorators
 ----------
 

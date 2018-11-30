@@ -18,7 +18,3 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
   A playground for WebAssembly and Typescript-like languages.
 * [WebAssembly Studio](https://github.com/wasdk/WebAssemblyStudio)<br />
   Learn, Teach, Work and Play in the WebAssembly Studio.
-
-## Game Engines
-* [stockfish.wasm](https://github.com/niklasf/stockfish.wasm)<br />
-  WebAssembly port of the strong chess engine Stockfish. See it in action on [https://lichess.org/analysis](https://lichess.org/analysis).

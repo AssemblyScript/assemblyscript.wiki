@@ -74,7 +74,7 @@ In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind th
 ├───────────────────────────────────────────────────────────────┤
 │   .byteOffset   offset in bytes from the start of .buffer     │
 ├───────────────────────────────────────────────────────────────┤
-│   .byteLength   length in bytes from the start of .buffer     │
+│   .byteLength   length in bytes                               │
 └───────────────────────────────────────────────────────────────┘
 ```
 

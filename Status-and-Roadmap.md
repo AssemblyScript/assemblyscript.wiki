@@ -60,9 +60,9 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | EPSILON            | ✓
 | MIN_VALUE          | ✓
 | MAX_VALUE          | ✓
+| MIN_NORMAL_VALUE   | ✓ | AssemblyScript specific
 | MIN_SAFE_INTEGER   | ✓
 | MAX_SAFE_INTEGER   | ✓
-| MIN_NORMAL_VALUE   | ✓ | AssemblyScript specific
 | NaN                | ✓
 | NEGATIVE_INFINITY  | ✓
 | POSITIVE_INFINITY  | ✓

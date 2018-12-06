@@ -185,10 +185,12 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 ||
 | <h3><b>String</b></h3>
 | length             | ✓
+| lengthUTF8         | ✓ | AssemblyScript specific
 | fromCharCode       | ✓
 | fromCharCodes      | ✓ | AssemblyScript specific
 | fromCodePoint      | ✓
 | fromCodePoints     | ✓ | AssemblyScript specific
+| fromUTF8           | ✓ | AssemblyScript specific
 | charAt             | ✓
 | charCodeAt         | ✓
 | concat             | ✓
@@ -214,6 +216,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | toLowerCase        |
 | toUpperCase        |
 | toString           | ✓
+| toUTF8             | ✓ | AssemblyScript specific
 | trim               | ✓
 | trimLeft/trimStart | ✓
 | trimRight/trimEnd  | ✓

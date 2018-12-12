@@ -22,5 +22,9 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 
 * [Assembleash](https://maxgraey.github.io/Assembleash)<br />
   A playground for WebAssembly and Typescript-like languages.
+
 * [WebAssembly Studio](https://github.com/wasdk/WebAssemblyStudio)<br />
   Learn, Teach, Work and Play in the WebAssembly Studio.
+
+* [Fastly Terrarium](https://wasm.fastlylabs.com)<br />
+  A compilation toolchain and sandbox to run WebAssembly server-side, with native support for AssemblyScript.

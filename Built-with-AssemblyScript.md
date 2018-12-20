@@ -16,7 +16,7 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
   BSON encoder / decoder
 
 * [Wasm Crypto](https://github.com/jedisct1/wasm-crypto)<br />
-  A WebAssembly (via AssemblyScript) set of cryptographic primitives for building authentication and key exchange protocols.   
+  An AssemblyScript set of cryptographic primitives for building authentication and key exchange protocols.   
 
 ## Playgrounds
 

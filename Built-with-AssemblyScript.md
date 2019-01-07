@@ -15,6 +15,9 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [assemblyscript-bson](https://github.com/nearprotocol/assemblyscript-bson)<br />
   BSON encoder / decoder
 
+* [assemblyscript-json](https://github.com/nearprotocol/assemblyscript-json)<br />
+  JSON encoder / decoder
+
 * [Wasm Crypto](https://github.com/jedisct1/wasm-crypto)<br />
   An AssemblyScript set of cryptographic primitives for building authentication and key exchange protocols.
 

@@ -96,14 +96,14 @@ The total memory allocated by an `ArrayBuffer`, in bytes, is equal to the smalle
 Classes
 -------
 
-Alignment of class members is currently performed quite similar to C/C++ structs without packing. While pointers to a class instance are guaranteed to be alligned to 8 bytes, its fields are layed out in declaration order using the alignment of the respective field's type. For example:
+Alignment of class members is currently performed quite similar to C/C++ structs without packing. While pointers to a class instance are guaranteed to be alligned to 8 bytes, its fields are layed out in declaration order using the alignment of the respective field's basic type. For example:
 
 ```ts
 class Foo {
-  a: i16; // 2 bytes at offset base+0
-  b: i32; // 4 bytes at offset base+4 (aligned up from base+2)
-  c: i8;  // 1 byte  at offset base+8
-  d: f64; // 8 bytes at offset base+16 (aligned up from base+9)
+  a: i16;  // 2 bytes at offset base+0
+  b: Bar;  // 4 bytes at offset base+4 (aligned up from base+2) in WASM32 (32-bit pointers)
+  c: bool; // 1 byte  at offset base+8
+  d: f64;  // 8 bytes at offset base+16 (aligned up from base+9)
 }
 ```
 

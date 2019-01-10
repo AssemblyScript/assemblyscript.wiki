@@ -93,8 +93,7 @@ In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind th
 ```
 The total memory allocated by an `ArrayBuffer`, in bytes, is equal to the smallest power of two that fits its header and contents, so it will often allocate more than strictly necessary.
 
-Classes
--------
+### Classes
 
 Alignment of class members is currently performed quite similar to C/C++ structs without packing. While pointers to a class instance are guaranteed to be alligned to 8 bytes, its fields are layed out in declaration order using the alignment of the respective field's basic type. For example:
 

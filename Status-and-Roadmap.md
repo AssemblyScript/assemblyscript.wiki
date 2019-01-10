@@ -76,7 +76,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | toFixed            |
 | toLocaleString     |
 | toPrecision        |
-| toString           |
+| toString           | ✓
 ||
 | <h3><b>Array</b></h3>
 | length             | ✓

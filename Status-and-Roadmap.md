@@ -207,7 +207,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | repeat             | ✓
 | replace            |
 | search             |
-| slice              |
+| slice              | ✓
 | split              | ✓
 | startsWith         | ✓
 | substr             | ✓

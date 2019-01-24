@@ -126,11 +126,11 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | of                 |
 | copyWithin         |
 | entries            |
-| every              |
+| every              | ✓ | No closures yet
 | fill               | ✓
 | filter             |
 | find               |
-| findIndex          |
+| findIndex          | ✓ | No closures yet
 | forEach            |
 | includes           |
 | indexOf            |
@@ -143,7 +143,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | reverse            |
 | set                |
 | slice              |
-| some               |
+| some               | ✓ | No closures yet
 | sort               | ✓
 | subarray           | ✓
 | toLocaleString     |

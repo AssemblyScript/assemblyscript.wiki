@@ -153,7 +153,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 ||
 | <h3><b>ArrayBuffer</b></h3>
 | byteLength         | ✓
-| isView             |
+| isView             | ✓
 | slice              | ✓
 | transfer           |   | Stage 2 Proposal
 | toString           | ✓

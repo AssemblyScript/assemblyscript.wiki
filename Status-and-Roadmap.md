@@ -404,8 +404,21 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | stack              |
 | toString           | ✓
 ||
+| <h3><b>Iterator</b></h3>
+| collect            |   | [Iterator helpers proposal (Stage 1)](https://github.com/tc39/proposal-iterator-helpers)
+| from               |   | Iterator helpers proposal (Stage 1)
+| filter             |   | Iterator helpers proposal (Stage 1)
+| of                 |   | Iterator helpers proposal (Stage 1)
+| map                |   | Iterator helpers proposal (Stage 1)
+| next               |
+| reduce             |   | Iterator helpers proposal (Stage 1)
+| return             |
+| take               |   | Iterator helpers proposal (Stage 1)
+| throw              |
+||
 | <h3><b>Promise</b></h3>
 | all                |
+| allSettled         |   | Stage 2
 | race               |
 | reject             |
 | resolve            |

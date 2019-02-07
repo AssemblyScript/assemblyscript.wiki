@@ -464,4 +464,5 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | wake               |
 | xor                |
 
+### SIMD
 ### BigInt

@@ -18,9 +18,12 @@ OPTIONS
                          -O0    Equivalent to --optimizeLevel 0
                          -O1    Equivalent to --optimizeLevel 1
                          -O2    Equivalent to --optimizeLevel 2
+                         -O2s   Equivalent to --optimizeLevel 2 but with --shrinkLevel 1
+                         -O2z   Equivalent to --optimizeLevel 2 but with --shrinkLevel 2
                          -O3    Equivalent to --optimizeLevel 3
-                         -Oz    Equivalent to -O but with --shrinkLevel 2
-                         -O3s   Equivalent to -O3 with --shrinkLevel 1 etc.
+                         -Oz    Equivalent to -O but with --shrinkLevel 2. Equivalent to -O2z
+                         -O3s   Equivalent to -O3 with --shrinkLevel 1
+                         -O3z   Equivalent to -O3 with --shrinkLevel 2
 
   --optimizeLevel       How much to focus on optimizing code. [0-3]
   --shrinkLevel         How much to focus on shrinking code size. [0-2, s=1, z=2]

@@ -30,7 +30,7 @@ Proposal | Phase | Status
 [Non-trapping float-to-int Conversions](https://github.com/WebAssembly/nontrapping-float-to-int-conversions) | standardize |
 [Reference Types](https://github.com/WebAssembly/reference-types) | implementation |
 [Multi-value](https://github.com/WebAssembly/multi-value) | implementation |
-[Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | implementation |
+[Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | standardize | --enable bulk-memory
 [Threads](https://github.com/WebAssembly/threads) | implementation |
 [Exception handling](https://github.com/WebAssembly/exception-handling) | proposal |
 [Host Bindings](https://github.com/WebAssembly/host-bindings) | proposal |

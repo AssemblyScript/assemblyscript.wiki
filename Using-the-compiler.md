@@ -58,6 +58,7 @@ OPTIONS
 
                          sign-extension  Enables sign-extension operations
                          mutable-global  Enables mutable global imports and exports
+                         bulk-memory     Enables fast bulk memory operations
 
   --transform           Specifies the path to a custom transform to 'require'.
   --measure             Prints measuring information on I/O and compile times.

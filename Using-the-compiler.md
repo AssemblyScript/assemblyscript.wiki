@@ -21,7 +21,7 @@ OPTIONS
                          -O2s   Equivalent to --optimizeLevel 2 but with --shrinkLevel 1
                          -O2z   Equivalent to --optimizeLevel 2 but with --shrinkLevel 2
                          -O3    Equivalent to --optimizeLevel 3
-                         -Oz    Equivalent to -O but with --shrinkLevel 2. Equivalent to -O2z
+                         -Oz    Equivalent to -O but with --shrinkLevel 2 and same as -O2z
                          -O3s   Equivalent to -O3 with --shrinkLevel 1
                          -O3z   Equivalent to -O3 with --shrinkLevel 2
 

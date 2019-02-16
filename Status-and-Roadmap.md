@@ -300,6 +300,9 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | forEach             |
 | has                 | ✓
 | intersection        |   | Stage 2 Proposal
+| isDisjointFrom      |   | Stage 2 Proposal
+| isSubsetOf          |   | Stage 2 Proposal
+| isSupersetOf        |   | Stage 2 Proposal
 | union               |   | Stage 2 Proposal
 | symmetricDifference |   | Stage 2 Proposal
 | values              |

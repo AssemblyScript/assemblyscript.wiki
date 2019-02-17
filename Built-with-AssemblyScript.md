@@ -21,8 +21,8 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [Wasm Crypto](https://github.com/jedisct1/wasm-crypto)<br />
   An AssemblyScript set of cryptographic primitives for building authentication and key exchange protocols.
 
-* [canvas-as](https://github.com/jtenner/canvas-as)<br />
-  A small canvas rendering framework powered by AssemblyScript 🎉🎉🎉
+* [as2d](https://github.com/as2d/as2d)<br />
+  Bring the power of the CanvasRenderingContext2D prototype to AssemblyScript
 
 ## Others
 

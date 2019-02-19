@@ -29,6 +29,10 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [Wire World](https://github.com/dested/WireWorld)<br />
   The Wireworld Computer in Javascript/Canvas [http://dested.com/projects/wire](http://dested.com/projects/wire/)
 
+## Benchmarks
+* [Webassembly Wave](https://github.com/jtiscione/webassembly-wave)
+  JavaScript vs WebAssembly performance comparison - wave equation demo (JS, C++, AssemblyScript)
+
 ## Playgrounds
 
 * [Assembleash](https://maxgraey.github.io/Assembleash)<br />

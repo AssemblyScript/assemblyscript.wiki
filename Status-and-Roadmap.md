@@ -271,6 +271,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | sign               | ✓
 | signbit            | ✓ | Stage 1 Proposal
 | sin                |
+| sincos             |   | AssemblyScript specific
 | sinh               | ✓
 | sqrt               | ✓
 | tan                |

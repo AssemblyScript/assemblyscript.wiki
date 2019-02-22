@@ -30,6 +30,12 @@ Compile-time type checks
 * **isArray**<`T`>(value?: `T`): `bool`<br />
   Tests if the specified type *or* expression can be used as an array. Compiles to a constant.
 
+* **isFunction**<`T`>(value?: `T`): `bool`<br />
+  Tests if the specified type *or* expression is of a function type. Compiles to a constant.
+
+* **isNullable**<`T`>(value?: `T`): `bool`<br />
+  Tests if the specified type *or* expression is of a nullable reference type. Compiles to a constant.
+
 * **isDefined**(expression: `*`): `bool`<br />
   Tests if the specified expression resolves to a defined element. Compiles to a constant.
 

@@ -18,12 +18,9 @@ OPTIONS
                          -O0    Equivalent to --optimizeLevel 0
                          -O1    Equivalent to --optimizeLevel 1
                          -O2    Equivalent to --optimizeLevel 2
-                         -O2s   Equivalent to --optimizeLevel 2 but with --shrinkLevel 1
-                         -O2z   Equivalent to --optimizeLevel 2 but with --shrinkLevel 2
                          -O3    Equivalent to --optimizeLevel 3
-                         -Oz    Equivalent to -O but with --shrinkLevel 2 and same as -O2z
-                         -O3s   Equivalent to -O3 with --shrinkLevel 1
-                         -O3z   Equivalent to -O3 with --shrinkLevel 2
+                         -Oz    Equivalent to -O but with --shrinkLevel 2
+                         -O3s   Equivalent to -O3 with --shrinkLevel 1 etc.
 
   --optimizeLevel       How much to focus on optimizing code. [0-3]
   --shrinkLevel         How much to focus on shrinking code size. [0-2, s=1, z=2]
@@ -38,10 +35,10 @@ OPTIONS
   --sourceMap           Enables source map generation. Optionally takes the URL
                         used to reference the source map from the binary file.
   --debug               Enables debug information in emitted binaries.
-  --noTreeShaking       Disables compiler-level tree-shaking, compiling everything.
   --noAssert            Replaces assertions with just their value without trapping.
   --noEmit              Performs compilation as usual but does not emit code.
   --importMemory        Imports the memory instance provided by the embedder.
+  --sharedMemory        Declare memory as shared by settings the max shared memory.
   --memoryBase          Sets the start offset of compiler-generated static memory.
   --importTable         Imports the function table instance provided by the embedder.
   --noLib               Does not include the shipped standard library.
@@ -61,7 +58,9 @@ OPTIONS
 
                          sign-extension  Enables sign-extension operations
                          mutable-global  Enables mutable global imports and exports
-                         bulk-memory     Enables fast bulk memory operations
+                         bulk-memory     Enables bulk memory operations
+                         simd            Enables SIMD types and operations.
+                         threads         Enables threading and atomic operations.
 
   --transform           Specifies the path to a custom transform to 'require'.
   --measure             Prints measuring information on I/O and compile times.

@@ -24,6 +24,9 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [as2d](https://github.com/as2d/as2d)<br />
   Bring the power of the CanvasRenderingContext2D prototype to AssemblyScript
 
+* [AS-LZMA](https://github.com/01alchemist/AS-LZMA)<br />
+  LZMA Decoder written in AssemblyScript 
+
 ## Others
 
 * [Wire World](https://github.com/dested/WireWorld)<br />

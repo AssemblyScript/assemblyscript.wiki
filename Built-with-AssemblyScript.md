@@ -33,6 +33,9 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
   The Wireworld Computer in Javascript/Canvas [http://dested.com/projects/wire](http://dested.com/projects/wire/)
 
 ## Benchmarks
+* [WasmBoy Benchmark](https://wasmboy.app/benchmark/)<br />
+  Benchmarking WasmBoy emulator
+
 * [Webassembly Wave](https://github.com/jtiscione/webassembly-wave) ([Demo](https://jtiscione.github.io/webassembly-wave/index.html))<br />
   JavaScript vs WebAssembly performance comparison - wave equation demo (JS, C++, AssemblyScript)
 

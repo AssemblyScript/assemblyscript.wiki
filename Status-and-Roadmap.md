@@ -470,41 +470,41 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | wake               |
 | xor                |
 ||
-| <h3><b>SIMD (v128)</b></h3>
-| const              |
-| splat              |
-| extract_lane(_u/_s)|
-| replace_lane       |
-| shuffle            |
-| add                |
-| sub                |
-| mul                |
-| neg                |
-| add_saturate_(u/s) |
-| sub_saturate_(u/s) |
-| shl                |
-| shr_(u/s)          |
-| and                |
-| or                 |
-| xor                |
-| not                |
-| bitselect          |
-| any_true           |
-| all_true           |
-| eq                 |
-| ne                 |
-| lt(_u/_s)          |
-| le(_u/_s)          |
-| gt(_u/_s)          |
-| ge(_u/_s)          |
-| load               |
-| store              |
-| abs                |
-| min                |
-| max                |
-| div                |   | Only f32x4/f64x2
-| sqrt               |   | Only f32x4/f64x2
-| convert_(u/s)      |
-| trunc_(u/s)        |
+| <h3><b>SIMD (v128)</b></h3> | <b>✓</b>
+| const              | ✓
+| splat              | ✓
+| extract_lane(_u/_s)| ✓
+| replace_lane       | ✓
+| shuffle            | ✓
+| add                | ✓
+| sub                | ✓
+| mul                | ✓
+| neg                | ✓
+| add_saturate_(u/s) | ✓
+| sub_saturate_(u/s) | ✓
+| shl                | ✓
+| shr_(u/s)          | ✓
+| and                | ✓
+| or                 | ✓
+| xor                | ✓
+| not                | ✓
+| bitselect          | ✓
+| any_true           | ✓
+| all_true           | ✓
+| eq                 | ✓
+| ne                 | ✓
+| lt(_u/_s)          | ✓
+| le(_u/_s)          | ✓
+| gt(_u/_s)          | ✓
+| ge(_u/_s)          | ✓
+| load               | ✓
+| store              | ✓
+| abs                | ✓
+| min                | ✓
+| max                | ✓
+| div                | ✓ | Only f32x4/f64x2
+| sqrt               | ✓ | Only f32x4/f64x2
+| convert_(u/s)      | ✓
+| trunc_(u/s)        | ✓
 
 ### BigInt

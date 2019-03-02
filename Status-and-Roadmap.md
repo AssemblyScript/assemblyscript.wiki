@@ -33,6 +33,7 @@ Proposal | Phase | Status
 [Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | standardize | --enable bulk-memory
 [SIMD](https://github.com/WebAssembly/simd) | implementation | --enable simd
 [Threads](https://github.com/WebAssembly/threads) | implementation | --enable threads
+[Tail call](https://github.com/WebAssembly/tail-call) | proposal |
 [Exception handling](https://github.com/WebAssembly/exception-handling) | proposal |
 [Host Bindings](https://github.com/WebAssembly/host-bindings) | proposal |
 [GC](https://github.com/WebAssembly/gc) | proposal |

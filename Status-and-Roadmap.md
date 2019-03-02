@@ -228,6 +228,17 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | raw                |
 ||
 | <h3><b>Symbol</b></h3> | <b>✓</b>
+| hasInstance        | ✓
+| isConcatSpreadable | ✓
+| isRegExp           | ✓
+| match              | ✓
+| replace            | ✓
+| search             | ✓
+| species            | ✓
+| split              | ✓
+| toPrimitive        | ✓
+| toStringTag        | ✓
+| unscopables        | ✓
 | for                | ✓
 | keyFor             | ✓
 | toString           | ✓
@@ -457,19 +468,19 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | [Symbol.split]     |
 ||
 | <h3><b>Atomics</b></h3>
-| add                |
-| and                |
-| compareExchange    |
-| exchange           |
-| isLockFree         |
-| load               |
-| notify             |
-| or                 |
-| store              |
-| sub                |
-| wait               |
-| wake               |
-| xor                |
+| add                | ✓
+| and                | ✓
+| compareExchange    | ✓
+| exchange           | ✓
+| isLockFree         | ✓
+| load               | ✓
+| notify             | ✓
+| or                 | ✓
+| store              | ✓
+| sub                | ✓
+| wait               | ✓
+| wake               | ✓
+| xor                | ✓
 ||
 | <h3><b>SIMD (v128)</b></h3> | <b>✓</b>
 | const              | ✓

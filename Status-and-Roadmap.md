@@ -467,7 +467,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | [Symbol.search]    |
 | [Symbol.split]     |
 ||
-| <h3><b>Atomics</b></h3>
+| <h3><b>Atomics</b></h3> | <b>✓</b>
 | add                | ✓
 | and                | ✓
 | compareExchange    | ✓

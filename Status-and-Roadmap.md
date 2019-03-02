@@ -29,12 +29,12 @@ Proposal | Phase | Status
 [Mutable Globals](https://github.com/WebAssembly/mutable-global) | standardize | --enable mutable-global
 [Non-trapping float-to-int Conversions](https://github.com/WebAssembly/nontrapping-float-to-int-conversions) | standardize |
 [Reference Types](https://github.com/WebAssembly/reference-types) | implementation |
-[Multi-value](https://github.com/WebAssembly/multi-value) | implementation |
+[Multi-Value](https://github.com/WebAssembly/multi-value) | implementation |
 [Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | standardize | --enable bulk-memory
 [SIMD](https://github.com/WebAssembly/simd) | implementation | --enable simd
 [Threads](https://github.com/WebAssembly/threads) | implementation | --enable threads
-[Tail call](https://github.com/WebAssembly/tail-call) | proposal |
-[Exception handling](https://github.com/WebAssembly/exception-handling) | proposal |
+[Tail Call](https://github.com/WebAssembly/tail-call) | proposal |
+[Exception Handling](https://github.com/WebAssembly/exception-handling) | proposal |
 [Host Bindings](https://github.com/WebAssembly/host-bindings) | proposal |
 [GC](https://github.com/WebAssembly/gc) | proposal |
 

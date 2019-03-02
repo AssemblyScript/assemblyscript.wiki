@@ -202,6 +202,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | lastIndexOf        | ✓
 | localeCompare      |
 | match              |
+| matchAll           |   | [Stage 3 Proposal](https://tc39.github.io/proposal-string-matchall) 
 | normalize          |
 | padEnd             | ✓
 | padStart           | ✓

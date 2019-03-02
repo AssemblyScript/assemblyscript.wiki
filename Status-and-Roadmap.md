@@ -472,7 +472,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | and                | ✓
 | compareExchange    | ✓
 | exchange           | ✓
-| isLockFree         | ✓
+| isLockFree         |
 | load               | ✓
 | notify             | ✓
 | or                 | ✓

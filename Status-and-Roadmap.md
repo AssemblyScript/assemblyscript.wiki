@@ -29,6 +29,7 @@ Proposal | Phase | Status
 [Mutable Globals](https://github.com/WebAssembly/mutable-global) | standardize | --enable mutable-global
 [Non-trapping float-to-int Conversions](https://github.com/WebAssembly/nontrapping-float-to-int-conversions) | standardize |
 [Reference Types](https://github.com/WebAssembly/reference-types) | implementation |
+[Function References](https://github.com/WebAssembly/function-references) | proposal |
 [Multi-Value](https://github.com/WebAssembly/multi-value) | implementation |
 [Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | standardize | --enable bulk-memory
 [SIMD](https://github.com/WebAssembly/simd) | implementation | --enable simd

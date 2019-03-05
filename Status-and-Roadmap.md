@@ -27,8 +27,8 @@ Proposal | Phase | Status
 ---------|-------|--------
 [Sign Extension Operations](https://github.com/WebAssembly/sign-extension-ops) | standardize | --enable sign-extension
 [Mutable Globals](https://github.com/WebAssembly/mutable-global) | standardize | --enable mutable-global
-[Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | standardize | --enable bulk-memory
 [Non-trapping float-to-int Conversions](https://github.com/WebAssembly/nontrapping-float-to-int-conversions) | standardize |
+[Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | implementation | --enable bulk-memory
 [SIMD](https://github.com/WebAssembly/simd) | implementation | --enable simd
 [Threads](https://github.com/WebAssembly/threads) | implementation | --enable threads
 [Reference Types](https://github.com/WebAssembly/reference-types) | implementation |

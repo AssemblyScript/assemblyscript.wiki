@@ -134,7 +134,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | filter             |
 | find               |
 | findIndex          | ✓ | No closures yet
-| forEach            |
+| forEach            | ✓ | No closures yet
 | includes           |
 | indexOf            |
 | join               |

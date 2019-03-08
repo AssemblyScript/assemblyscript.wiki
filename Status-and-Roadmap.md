@@ -143,7 +143,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | map                | ✓ | No closures yet
 | reduce             | ✓ | No closures yet
 | reduceRight        | ✓ | No closures yet
-| reverse            |
+| reverse            | ✓
 | set                |
 | slice              |
 | some               | ✓ | No closures yet

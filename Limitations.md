@@ -21,7 +21,6 @@ Details
 -------
 
 * The `const` and `static readonly` keywords currently work similar to `static const` in other languages and require a compile-time constant initializer while otherwise falling back to a mutable variable.
-* In JavaScript, static fields on classes are always evaluated when defined, whereas in AssemblyScript, built-in tree shaking lazily compiles static fields when referenced.
 * When calling an exported variable-length arguments WebAssembly function from JS, e.g.
 
   ```ts

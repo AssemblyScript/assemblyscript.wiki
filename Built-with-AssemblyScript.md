@@ -27,11 +27,6 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [AS-LZMA](https://github.com/01alchemist/AS-LZMA)<br />
   LZMA Decoder written in AssemblyScript 
 
-## Others
-
-* [Wire World](https://github.com/dested/WireWorld)<br />
-  The Wireworld Computer in Javascript/Canvas [http://dested.com/projects/wire](http://dested.com/projects/wire/)
-
 ## Benchmarks
 * [WasmBoy Benchmark](https://wasmboy.app/benchmark/)<br />
   Benchmarking WasmBoy emulator
@@ -42,6 +37,11 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 ## Testing frameworks
 * [As-pect](https://github.com/jtenner/as-pect)<br />
   A simple test library for AssemblyScript
+
+## Others
+
+* [Wire World](https://github.com/dested/WireWorld)<br />
+  The Wireworld Computer in Javascript/Canvas [http://dested.com/projects/wire](http://dested.com/projects/wire/)
 
 ## Playgrounds
 

@@ -40,7 +40,7 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
   JavaScript vs WebAssembly performance comparison - wave equation demo (JS, C++, AssemblyScript)
 
 ## Testing frameworks
-* [As-pect](https://github.com/jtenner/as-pect)
+* [As-pect](https://github.com/jtenner/as-pect)<br />
   A simple test library for AssemblyScript
 
 ## Playgrounds

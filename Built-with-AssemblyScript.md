@@ -12,6 +12,9 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [xoroshiro128starstar](https://github.com/krisselden/xoroshiro128starstar)<br />
   An AssemblyScript port of xoroshiro128starstar.c
 
+* [superfasthash](https://github.com/mjethani/superfasthash)
+  An implementation of the SuperFastHash non-cryptographic hashing algorithm in JavaScript and WebAssembly
+
 * [assemblyscript-bson](https://github.com/nearprotocol/assemblyscript-bson)<br />
   BSON encoder / decoder
 

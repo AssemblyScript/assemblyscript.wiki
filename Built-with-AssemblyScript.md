@@ -59,3 +59,6 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 
 * [Fastly Terrarium](https://wasm.fastlylabs.com)<br />
   A compilation toolchain and sandbox to run WebAssembly server-side, with native support for AssemblyScript.
+
+* [NEAR Studio](https://studio.nearprotocol.com)<br />
+  Develop and deploy distributed web apps using smart contracts authored in AssemblyScript.

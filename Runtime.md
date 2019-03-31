@@ -18,4 +18,4 @@ Previous versions of the compiler didn't include any runtime functionality by de
   A very small prototyping runtime without free/GC support. Equivalent to just importing `allocator/arena`.
 
 * `--runtime none`<br />
-  No runtime functionality. Equivalent to the initial bare bones behaviour.
+  Just basic runtime functionality like `instanceof`. Equivalent to the initial bare bones behaviour.

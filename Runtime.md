@@ -63,7 +63,7 @@ typedef struct {
 
 typedef struct {
   HEADER __header;
-  // ...
+  // ... payload, ref points here ...
 } MyClass ;
 ```
 

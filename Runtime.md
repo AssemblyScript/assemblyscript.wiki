@@ -19,3 +19,5 @@ Previous versions of the compiler didn't include any runtime functionality by de
 
 * `--runtime none`<br />
   Just basic runtime functionality like `instanceof`. Equivalent to the initial bare bones behaviour.
+
+The `--runtime` option can also be used to specify an additional entry file relative to `baseDir` that sets up custom runtime functionality, i.e. picks another memory allocator or garbage collector, provides additional global functions, you name it.

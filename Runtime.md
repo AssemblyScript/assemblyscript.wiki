@@ -67,4 +67,4 @@ typedef struct {
 } MyClass ;
 ```
 
-with the define either substituting `HEADER` with `HALF_HEADER` if no GC is expected to be present or `FULL_HEADER` otherwise. Now, when a managed object is created externally, both its `classId` and `payloadSize` must be inserted before handing the reference over to AssemblyScript. The `classId` can be obtained from a dummy object instantiated on the AssemblyScript side for example, while the `payloadSize` is the size of the object excluding the runtime header.
+with the define either substituting `HEADER` with `HALF_HEADER` if no GC is expected to be present or `FULL_HEADER` otherwise. Now, when a managed object is created externally, both its `classId` and `payloadSize` must be inserted before handing the reference (C pointer plus the size of the runtime header) over to AssemblyScript. The `classId` can be obtained from a dummy object instantiated on the AssemblyScript side for example, while the `payloadSize` is the size of the object excluding the runtime header.

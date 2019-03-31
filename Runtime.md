@@ -34,7 +34,7 @@ In order to provide basic functionality like `instanceof`, each managed object (
 ├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤             ┐
 │   .classId         unique id of the respective class          │
 ├───────────────────────────────────────────────────────────────┤
-│   .payloadLength   size of 'data'                             │
+│   .payloadLength   size of 'payload'                          │
 ├───────────────────────────────────────────────────────────────┤ SIZE w/o GC ┘
 │   .reserved1       reserved space for GC                      │ ◄─┐
 ├───────────────────────────────────────────────────────────────┤  usize

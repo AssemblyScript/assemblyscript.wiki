@@ -44,3 +44,27 @@ In order to provide basic functionality like `instanceof`, each managed object (
 ```
 
 The `reserved` fields are only present if a garbage collector has been included, so the header has a size of 8 bytes in WASM32 without a GC respectively 16 bytes in WASM32 with a GC.
+
+However, if you are implementing AssemblyScript into your own engine and, for example, create your own objects externally, it is necessary to account for a managed object's runtime header. In C, this could look like:
+
+```c
+typedef struct {
+  uint32_t classId;
+  uint32_t payloadSize;
+} HALF_HEADER;
+
+typedef struct {
+  HALF_HEADER header;
+  size_t reserved1;
+  size_t reserved2;
+} FULL_HEADER;
+
+#define HEADER FULL_HEADER
+
+typedef struct {
+  HEADER __header;
+  // ...
+} MyClass ;
+```
+
+with the define either substituting `HEADER` with `HALF_HEADER` if no GC is expected to be present or `FULL_HEADER` otherwise. Now, when a managed object is created externally, both its `classId` and `payloadSize` must be inserted before handing the reference over to AssemblyScript. The `classId` can be obtained from a dummy object instantiated on the AssemblyScript side for example, while the `payloadSize` is the size of the object excluding the runtime header.

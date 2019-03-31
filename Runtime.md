@@ -21,3 +21,26 @@ Previous versions of the compiler didn't include any runtime functionality by de
   Just basic runtime functionality like `instanceof`. Equivalent to the initial bare bones behaviour.
 
 The `--runtime` option can also be used to specify an additional entry file relative to `baseDir` that sets up custom runtime functionality, i.e. picks another memory allocator or garbage collector, provides additional global functions, you name it.
+
+Runtime header
+--------------
+
+In order to provide basic functionality like `instanceof`, each managed object (not annotated `@unmanaged`) has a hidden header that contains the necessary information. Usually, one doesn't come into contact with the runtime header because it is "hidden", that means that it is located before the address that a reference points at.
+
+```
+╒════════════════════ Managed header (32-bit) ══════════════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤             ┐
+│   .classId         unique id of the respective class          │
+├───────────────────────────────────────────────────────────────┤
+│   .payloadLength   size of 'data'                             │
+├───────────────────────────────────────────────────────────────┤ SIZE w/o GC ┘
+│   .reserved1       reserved space for GC                      │ ◄─┐
+├───────────────────────────────────────────────────────────────┤  usize
+│   .reserved2       reserved space for GC                      │ ◄─┘
+╞═══════════════════════════════════════════════════════════════╡ SIZE w/ GC  ┘
+│          ... payload, reference points here ...               |
+```
+
+The `reserved` fields are only present if a garbage collector has been included, so the header has a size of 8 bytes in WASM32 without a GC respectively 16 bytes in WASM32 with a GC.

@@ -18,7 +18,7 @@ Previous versions of the compiler didn't include any runtime functionality by de
   A very small prototyping runtime without free/GC support. Equivalent to just importing `allocator/arena`.
 
 * `--runtime none`<br />
-  Just basic runtime functionality like `instanceof`. Equivalent to the initial bare bones behaviour.
+  Just basic runtime functionality like `instanceof`. Equivalent to the initial bare bones behaviour _but_ now also including a [runtime header](#Runtime-header) on managed objects.
 
 The `--runtime` option can also be used to specify an additional entry file relative to `baseDir` that sets up custom runtime functionality, i.e. picks another memory allocator or garbage collector, provides additional global functions, you name it.
 

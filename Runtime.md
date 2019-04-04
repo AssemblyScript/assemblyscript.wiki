@@ -22,6 +22,38 @@ Previous versions of the compiler didn't include any runtime functionality by de
 
 The `--runtime` option can also be used to specify an additional entry file relative to `baseDir` that sets up custom runtime functionality, i.e. picks another memory allocator or garbage collector, provides additional global functions, you name it.
 
+Runtime functions
+-----------------
+
+Depending on which runtime is used, all or part of the following interface is exposed externally. The reason for having these functions in the first place is that managed objects must be set up to function properly, like taking care of the runtime header and the ins and outs of garbage collection.
+
+* $.**newObject**(payloadSize: `u32`, id: `u32`): `usize`<br />
+  Allocates and registers, but doesn't initialize the data of, a new managed object of the specified kind.
+
+* $.**newString**(length: `i32`): `usize`<br />
+  Allocates and registers, but doesn't initialize the data of, a new `String` of the specified length.
+
+* $.**newArrayBuffer**(byteLength: `i32`): `usize`<br />
+  Allocates and registers, but doesn't initialize the data of, a new `ArrayBuffer` of the specified byteLength.
+
+* $.**newArray**(length: `i32`, alignLog2: `usize`, id: `u32`, data: `usize` = 0): `usize`<br />
+  Allocates and registers, but doesn't initialize the data of, a new `Array` of the specified length and element alignment.
+
+* $.**instanceof**(ref: `usize`, id: `u32`): bool<br />
+  Determines whether a managed object is considered to be an instance of the class represented by the specified runtime id.
+
+* $.**retain**(ref: `usize`): `void`<br />
+  Retains a managed object externally, making sure that it doesn't become collected.
+
+* $.**release**(ref: `usize`): `void`<br />
+  Releases a managed object externally, allowing it to become collected.
+
+* $.**collect**(): `void`<br />
+  Performs a full garbage collection cycle.
+
+* $.**setargc**(argc: `i32`): `void`<br />
+  Sets the number of non-optional arguments of the next call. The loader does this automatically.
+
 Runtime header
 --------------
 

@@ -36,8 +36,8 @@ Depending on which runtime is used, all or part of the following interface is ex
 * $.**newArrayBuffer**(byteLength: `i32`): `usize`<br />
   Allocates and registers, but doesn't initialize the data of, a new `ArrayBuffer` of the specified byteLength.
 
-* $.**newArray**(length: `i32`, alignLog2: `usize`, id: `u32`, data: `usize` = 0): `usize`<br />
-  Allocates and registers, but doesn't initialize the data of, a new `Array` of the specified length and element alignment.
+* $.**newArray**(id: `u32`, buffer: `usize` = 0): `usize`<br />
+  Allocates and registers a new `Array` of the specified kind using the given backing buffer.
 
 * $.**instanceof**(ref: `usize`, id: `u32`): bool<br />
   Determines whether a managed object is considered to be an instance of the class represented by the specified runtime id.
@@ -51,8 +51,8 @@ Depending on which runtime is used, all or part of the following interface is ex
 * $.**collect**(): `void`<br />
   Performs a full garbage collection cycle.
 
-* $.**setargc**(argc: `i32`): `void`<br />
-  Sets the number of non-optional arguments of the next call. The loader does this automatically.
+* $.**setArgc**(argc: `i32`): `void`<br />
+  Sets the number of present arguments of the next varargs call. The loader does this automatically.
 
 Runtime header
 --------------

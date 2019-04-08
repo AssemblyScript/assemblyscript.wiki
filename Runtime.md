@@ -15,7 +15,7 @@ Previous versions of the compiler didn't include any runtime functionality by de
   The runtime that is included by default, consisting of the TLSF memory allocator and the ITCM garbage collector.
 
 * `--runtime arena`<br />
-  A very small prototyping runtime without free/GC support. Equivalent to just importing `allocator/arena`.
+  A very small prototyping runtime without free/GC support.
 
 * `--runtime none`<br />
   Just basic runtime functionality like `instanceof`. Equivalent to the initial bare-bones behaviour _but_ now also including a [runtime header](#Runtime-header) on managed objects.
@@ -63,55 +63,14 @@ In order to provide basic functionality like `instanceof`, each managed object (
 ╒════════════════════ Managed header (32-bit) ══════════════════╕
    3                   2                   1
  1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
-├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤             ┐
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
 │   .classId         unique id of the respective class          │
 ├───────────────────────────────────────────────────────────────┤
 │   .payloadLength   size of 'payload'                          │
-├───────────────────────────────────────────────────────────────┤ SIZE w/o GC ┘
+├───────────────────────────────────────────────────────────────┤
 │   .reserved1       reserved space for GC                      │ ◄─┐
 ├───────────────────────────────────────────────────────────────┤  usize
 │   .reserved2       reserved space for GC                      │ ◄─┘
-╞═══════════════════════════════════════════════════════════════╡ SIZE w/ GC  ┘
-│          ... payload, reference points here ...               |
+╞═══════════════════════════════════════════════════════════════╡ ◄─ reference points here
+│                       ... payload ...                         |
 ```
-
-The `reserved` fields are only present if a garbage collector has been included, so the header has a size of 8 bytes in WASM32 without a GC respectively 16 bytes in WASM32 with a GC.
-
-However, if you are implementing AssemblyScript into your own engine and, for example, create your own objects externally, it is necessary to account for a managed object's runtime header. In C, this could look like:
-
-```c
-typedef struct {
-  uint32_t classId;
-  uint32_t payloadSize;
-} HALF_HEADER;
-
-typedef struct {
-  HALF_HEADER header;
-  size_t reserved1;
-  size_t reserved2;
-} FULL_HEADER;
-
-#define HEADER FULL_HEADER
-
-typedef struct {
-  HEADER __header;
-  // ... payload, ref points here ...
-} MyClass ;
-```
-
-with the define either substituting `HEADER` with `HALF_HEADER` if no GC is expected to be present or `FULL_HEADER` otherwise. The `classId` can be obtained from a dummy object instantiated on the AssemblyScript side for example, while the `payloadSize` is the size of the object excluding the runtime header.
-
-Now, when a managed object is created externally, the object must be registered with AssemblyScript before being passed to a module function. From JavaScript, this would look like this:
-
-```ts
-// as entry
-export { gc };
-```
-
-```ts
-// js code
-myModule.gc.register(ref, classId, payloadSize);
-myModule.someExport(ref);
-```
-
-TODO: how to call `gc.register` from C.

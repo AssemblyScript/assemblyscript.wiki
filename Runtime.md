@@ -30,6 +30,8 @@ Depending on which runtime is used, all or part of the following interface is ex
 * $.**newObject**(payloadSize: `u32`, id: `u32`): `usize`<br />
   Allocates and registers, but doesn't initialize the data of, a new managed object of the specified kind.
 
+  Note: If the object to be created contains reference type fields, using this API isn't sufficient because just storing their references into memory does not guarantee proper linking (your program will most likely explode). Instead, where that's the case, either export the class so its constructor can be used properly or a helper function that calls the constructor for you.
+
 * $.**newString**(length: `i32`): `usize`<br />
   Allocates and registers, but doesn't initialize the data of, a new `String` of the specified length.
 

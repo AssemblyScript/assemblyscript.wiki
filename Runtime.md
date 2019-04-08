@@ -59,7 +59,7 @@ Depending on which runtime is used, all or part of the following interface is ex
 Runtime header
 --------------
 
-In order to provide basic functionality like `instanceof`, each managed object (not annotated `@unmanaged`) has a hidden header that contains the necessary information. Usually, one doesn't come into contact with the runtime header because it is "hidden", that means that it is located before the address that a reference points at.
+In order to provide the functionality mentioned above, each managed object (not annotated `@unmanaged`) has a hidden header that contains the necessary information. Usually, one doesn't come into contact with the runtime header because it is "hidden", that means that it is located before the address that a reference points at. However, if you are for some reason thinking of interfering with the runtime header directly, here's it's structure:
 
 ```
 ╒════════════════════ Managed header (32-bit) ══════════════════╕
@@ -76,3 +76,5 @@ In order to provide basic functionality like `instanceof`, each managed object (
 ╞═══════════════════════════════════════════════════════════════╡ ◄─ reference points here
 │                       ... payload ...                         |
 ```
+
+Note that messing with the runtime header directly requires deep knowledge of the ins and outs of AssemblyScript's runtime, like how it interferes with the memory manager and garbage collector interfaces and so on.

@@ -1,4 +1,4 @@
-Once AssemblyScript is properly installed, it provides a handly little utility named `asinit` to scaffold a new project:
+Once AssemblyScript is properly installed, it provides a handy little utility named `asinit` to scaffold a new project:
 
 ```
 Syntax: asinit [project directory]

@@ -28,7 +28,11 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
   Bring the power of the CanvasRenderingContext2D prototype to AssemblyScript
 
 * [AS-LZMA](https://github.com/01alchemist/AS-LZMA)<br />
-  LZMA Decoder written in AssemblyScript 
+  LZMA Decoder written in AssemblyScript
+
+## Games
+* [Gomoku Wasm](https://github.com/jolestar/gomoku-wasm) ([Play](http://jolestar.com/gomoku-wasm))<br />
+  A Gomoku game implements with WebAssembly
 
 ## Benchmarks
 * [WasmBoy Benchmark](https://wasmboy.app/benchmark/)<br />

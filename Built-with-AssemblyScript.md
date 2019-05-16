@@ -53,6 +53,9 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [Wire World](https://github.com/dested/WireWorld)<br />
   The Wireworld Computer in Javascript/Canvas [http://dested.com/projects/wire](http://dested.com/projects/wire/)
 
+* [Wasm Matrix](https://github.com/torch2424/wasm-matrix)<br />
+  A Matrix effect in your terminal using AssemblyScript 🚀 and WASI 🧩 . Deployed to WAPM 📦
+
 ## Playgrounds
 
 * [Assembleash](https://maxgraey.github.io/Assembleash)<br />

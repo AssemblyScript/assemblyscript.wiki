@@ -32,7 +32,7 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 
 ## Games
 * [Gomoku Wasm](https://github.com/jolestar/gomoku-wasm) ([Play](http://jolestar.com/gomoku-wasm))<br />
-  A Gomoku game implements with WebAssembly
+  A Gomoku game implements with WebAssembly using [as2d](https://github.com/as2d/as2d)
 
 ## Benchmarks
 * [WasmBoy Benchmark](https://wasmboy.app/benchmark/)<br />

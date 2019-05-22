@@ -13,7 +13,7 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
   An AssemblyScript port of xoroshiro128starstar.c
 
 * [superfasthash](https://github.com/mjethani/superfasthash)<br />
-  An implementation of the SuperFastHash non-cryptographic hashing algorithm in JavaScript and WebAssembly
+  An implementation of the SuperFastHash non-cryptographic hashing algorithm in JavaScript and WebAssembly.
 
 * [assemblyscript-bson](https://github.com/nearprotocol/assemblyscript-bson)<br />
   BSON encoder / decoder
@@ -25,10 +25,13 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
   An AssemblyScript set of cryptographic primitives for building authentication and key exchange protocols.
 
 * [as2d](https://github.com/as2d/as2d)<br />
-  Bring the power of the CanvasRenderingContext2D prototype to AssemblyScript
+  Bring the power of the CanvasRenderingContext2D prototype to AssemblyScript.
 
 * [AS-LZMA](https://github.com/01alchemist/AS-LZMA)<br />
-  LZMA Decoder written in AssemblyScript
+  LZMA Decoder written in AssemblyScript.
+
+* [Levenshtein Wasm](https://github.com/kyranet/levenshtein-wasm)<br />
+  An experimental lightning-fast Wasm-compiled levenshtein library.
 
 ## Games
 * [Gomoku Wasm](https://github.com/jolestar/gomoku-wasm) ([Play](http://jolestar.com/gomoku-wasm))<br />
@@ -46,7 +49,7 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 
 ## Testing frameworks
 * [As-pect](https://github.com/jtenner/as-pect)<br />
-  A simple test library for AssemblyScript
+  A simple test library for AssemblyScript.
 
 ## Others
 

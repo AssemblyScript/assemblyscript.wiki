@@ -19,7 +19,7 @@ Mandatory types
 Preliminary classes
 -------------------
 
-At the time of this writing, classes in AssemblyScript are functional but more like C-structs with methods. There is no method overloading yet, for example, and access modifiers are not checked. However, there has been progress recently on our own minimal [runtime](./Runtime) that will, eventually, lead to these features.
+At the time of this writing, classes in AssemblyScript are functional but more like C-structs with methods. There is no method overloading yet, for example, and access modifiers are not checked. However, there has been progress recently on our own minimal [runtime](./Runtime) that will, eventually, lead to a more mature set of features.
 
 Details
 -------

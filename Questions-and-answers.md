@@ -28,7 +28,9 @@ In short: AssemblyScript differs in that it is new and tries another approach. I
 
 ### Is it possible to override WebAssembly's start function?
 
-By annotating a top-level function with the `@start` decorator, any top-level statements of the program will not execute until the first time this function is called. Also means that the first thing to do with a module must be calling this function. This is useful in scenarios where memory isn't imported but top-level code already prints strings for example, as there is no way to access memory (and thus the string's characters) until module instantiation is complete otherwise.
+By annotating a top-level function with the `@start` decorator, any top-level statements of the program will not execute until the first time this function is called. Also means that the first thing to do with a module must be calling this function. This is useful in scenarios where memory isn't imported but top-level code already prints strings for example, as there is no way to access memory until module instantiation is complete otherwise.
+
+In Short: If you need external access to memory while top-level code of your program is executing, either import memory or use the `@start` decorator so you can get a hold of it early.
 
 ### How much does the [runtime](./Runtime) add to a binary?
 

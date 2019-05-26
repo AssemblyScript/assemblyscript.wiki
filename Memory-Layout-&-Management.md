@@ -17,7 +17,7 @@ For example
 const str = "Hello";
 ```
 
-will be compiled to an immutable global variable named `str` that is initialized with the offset of the `"Hello"` string in memory. Strings are encoded as UTF-16LE in AssemblyScript, and are prefixed with their length (in character codes) as a 32-bit integer.
+will be compiled to an immutable global variable named `str` that is initialized with the offset of the `"Hello"` string in memory. Strings are encoded as UTF-16LE in AssemblyScript.
 
 ```
 ╒════════════════════ String layout (32-bit) ═══════════════════╕

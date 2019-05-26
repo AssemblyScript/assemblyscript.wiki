@@ -16,6 +16,11 @@ Mandatory types
 
 * Optional function parameters require an initializer.
 
+Preliminary classes
+-------------------
+
+At the time of this writing, classes in AssemblyScript are functional but more like C-structs with methods. There is no method overloading yet, for example, and access modifiers are not checked. However, there has been progress recently on our own minimal [runtime](./Runtime) that will, eventually, lead to these features.
+
 Details
 -------
 
@@ -41,10 +46,5 @@ Details
   ```
 
   The [AssemblyScript loader](https://github.com/AssemblyScript/assemblyscript/tree/master/lib/loader) does this and other setup automatically for you.
-
-Classes
--------
-
-At the time of this writing, classes in AssemblyScript are functional but more like C-structs with methods. There is no method overloading yet, for example, and access modifiers are not checked. However, there has been progress recently on our own minimal [runtime](./Runtime) that will, eventually, lead to these features.
 
 See also: [Status / Roadmap](./Status-and-Roadmap)

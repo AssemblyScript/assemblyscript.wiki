@@ -4,6 +4,20 @@ A collection of answers to questions that appeared over time.
 
 Probably not. Pretty much every existing TypeScript program still includes too much JavaScript to do that, and AssemblyScript has to drop a significant amount of the dynamicness of JavaScript so it can compile ahead-of-time **efficiently**. It is possible, though, to compile reasonably strict TypeScript libraries after making the necessary modifications according to [limitations](./Limitations), while still being able to compile the exact same code to JavaScript with tsc. Rule of thumb here is that it's easier to do this for (compute-heavy) algorithms than entire programs that interact with the JS-world (like passing strings back and forth, or interacting with DOM-APIs). It's expected that this becomes easier as WebAssembly develops (i.e. the inclusion of reference types, GC integration etc.).
 
+### Is WebAssembly *always* faster?
+
+No, not always. But it can be. The execution characteristics of ahead-of-time compiled WebAssembly differ from just-in-time compiled JavaScript in that it is *more predictable* in a way that enables a WebAssembly program to remain on a reasonably fast path over the entire course of execution, while a JavaScript VM tries hard to do all sorts of smart optimizations before and *while* the code is executing. This implies that a JavaScript VM can make both very smart decisions, especially for well-written code with a clear intent, but might also have to reconsider its strategy to do something more general if its assumptions did not hold. If you are primarily interested in performance, our rule of thumb (that is: from an AssemblyScript perspective) is:
+
+| Scenario | Recommendation
+|----------|----------------
+| Compute-heavy algorithm | Use WebAssembly
+| Mostly interacts with the DOM | Mostly use JavaScript
+| Games | Use WebAssembly for CPU-intensive parts
+| WebGL | Depends how much of the program is calling APIs, and how much is actual computation on the CPU. Probably both.
+| Websites, Blogs, ... | JavaScript is your friend
+
+Or: WebAssembly is great for computational tasks, stuff with numbers, but still needs some time to become more convenient and efficient (as in: at the same time) where numbers aren't enough.
+
 ### Is it possible to override WebAssembly's start function?
 
 By annotating a top-level function with the `@start` decorator, any top-level statements of the program will not execute until the first time this function is called. Also means that the first thing to do with a module must be calling this function. This is useful in scenarios where memory isn't imported but top-level code already prints strings for example, as there is no way to access memory (and thus the string's characters) until module instantiation is complete otherwise.

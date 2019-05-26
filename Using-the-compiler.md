@@ -14,7 +14,7 @@ OPTIONS
   --help, -h            Prints this message and exits.
   --optimize, -O        Optimizes the module. Also has the usual shorthands:
 
-                         -O     Uses defaults. Equivalent to -O2s
+                         -O     Uses defaults. Equivalent to -O3s
                          -O0    Equivalent to --optimizeLevel 0
                          -O1    Equivalent to --optimizeLevel 1
                          -O2    Equivalent to --optimizeLevel 2
@@ -34,6 +34,13 @@ OPTIONS
   --tsdFile, -d         Specifies the TypeScript definition output file (.d.ts).
   --sourceMap           Enables source map generation. Optionally takes the URL
                         used to reference the source map from the binary file.
+  --runtime             Specifies the runtime implementation to include in the program.
+
+                         full  Default runtime based on TLSF and reference counting.
+                         half  Same as 'full', but not exported to the host.
+                         stub  Minimal stub implementation without free/GC support.
+                         none  Same as 'stub', but not exported to the host.
+
   --debug               Enables debug information in emitted binaries.
   --noAssert            Replaces assertions with just their value without trapping.
   --noEmit              Performs compilation as usual but does not emit code.
@@ -41,7 +48,6 @@ OPTIONS
   --sharedMemory        Declare memory as shared by settings the max shared memory.
   --memoryBase          Sets the start offset of compiler-generated static memory.
   --importTable         Imports the function table instance provided by the embedder.
-  --noLib               Does not include the shipped standard library.
   --lib                 Adds one or multiple paths to custom library components and
                         uses exports of all top-level files at this path as globals.
   --use, -u             Aliases a global object under another name, e.g., to switch
@@ -65,6 +71,7 @@ OPTIONS
   --transform           Specifies the path to a custom transform to 'require'.
   --measure             Prints measuring information on I/O and compile times.
   --noColors            Disables terminal colors.
+  -- ...                Specifies node.js options (CLI only). See: node --help
 ```
 
 The compiler API can also be used programmatically. It accepts the same options as the CLI but also lets you override stdout and stderr and/or provide a callback:

@@ -9,3 +9,5 @@ Note, though, that it is unlikely that existing TypeScript code "just works" wit
 In order to support working with classes and their instances, AssemblyScript includes an as-minimal-as-reasonable [runtime for memory management and garbage collection](./Runtime) on top of otherwise [static memory](./Memory-Layout-&-Management) alongside each binary. This is likely to receive more options once [WebAssembly GC](https://github.com/WebAssembly/gc) becomes available, but enables users to build something working today and, in the future, to use AssemblyScript in scenarios where the host doesn't provide GC capabilities, like non-web embeddings.
 
 Integrating with Binaryen provides rich validation, optimization (for size and/or speed) and output (WebAssembly text and binary format, asm.js, [source maps](./Debugging#using-source-maps)) capabilities on top of that.
+
+For more details, feel free to discover the sections linked above and in the sidebar, or, to get a general feeling, take a look at our collection of frequently asked [questions and their answers](./Questions-and-answers).

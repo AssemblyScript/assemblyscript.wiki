@@ -57,7 +57,7 @@ Compile-time type checks
 * **idof**<`T`>(): `u32`<br />
   Obtains the computed unique id of a class type. Usually only relevant when allocating objects or dealing with RTTI externally.
 
-**Note** that `imm*` arguments must be compile-time constants (`const` global or local). Similarly, `fieldName` arguments must be string literals.
+**Note** that `imm*` arguments must be compile-time constants (`const` global or local) because these are immediates of the respective instruction. For example, an `i32.load` instruction's offset is a value within the instruction itself and its concrete value must be known when the instruction is emitted. Similarly, `fieldName` arguments must be string literals.
 
 **Note** that whenever the compiler spots a constant condition, it will automatically eliminate untaken branches and not attempt to compile them. For example, if a generic function is intended to work with both integers and strings with just a few statements differing, a compile-time type check with a constant condition on an if-then-else statement can be utilized to make it behave differently in parts depending on the actual type argument:
 

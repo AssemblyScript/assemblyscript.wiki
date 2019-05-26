@@ -83,7 +83,7 @@ To make it easier to work with managed objects externally, like allocating them 
 │                              ...                              │
 ```
 
-For this, the compiler maps concrete classes to a unique runtime id. The ids 0 (ArrayBuffer), 1 (String) and 2 (ArrayBufferView) are always the same, with all the others sequentially representing classes that are become actually compiled. Unmanaged classes (those annotated `@unmanaged`) are treated like ArrayBuffers. The `.base` field is the id of the base class, if a derived class, and the `.flags` field includes a set of flags describing the general shape/capabilities of an object, described in [std/assembly/shared/typeinfo.ts](https://github.com/AssemblyScript/assemblyscript/blob/master/std/assembly/shared/typeinfo.ts). The [loader](https://github.com/AssemblyScript/assemblyscript/tree/master/lib/loader) for example makes use of RTTI and is probably the best example.
+For this, the compiler maps concrete classes to a unique runtime id. The ids 0 (ArrayBuffer), 1 (String) and 2 (ArrayBufferView) are always the same, with all the others sequentially representing classes that become actually compiled. Unmanaged classes (those annotated `@unmanaged`) are treated like ArrayBuffers. The `.base` field is the id of the base class, if a derived class, otherwise `0`, and the `.flags` field includes a set of capabilities describing the general "shape" of an object, described in [std/assembly/shared/typeinfo.ts](https://github.com/AssemblyScript/assemblyscript/blob/master/std/assembly/shared/typeinfo.ts). The [loader](https://github.com/AssemblyScript/assemblyscript/tree/master/lib/loader) for example makes use of RTTI and is probably the best example.
 
 Reference counting
 ------------------

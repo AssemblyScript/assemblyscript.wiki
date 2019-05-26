@@ -1,10 +1,9 @@
-<p align="center">
-<img src="https://s.gravatar.com/avatar/f105de3decfafc734b8eabe9a960b25d?size=128" />
-<h2 align="center">What <em>exactly</em> is AssemblyScript?</h2>
-</p>
+<h2>What <em>exactly</em> is AssemblyScript?</h2>
 
-AssemblyScript compiles a strictly-typed subset of TypeScript (a typed superset of JavaScript) to WebAssembly ahead of time (see: [Limitations](./Limitations)). It's not really a language on its own, though it provides several new WebAssembly-specific [types](./Types) and [built-ins](./Built-ins), but rather a compiler-variant for the same thing that integrates with Binaryen, Emscripten's WebAssembly backend, instead.
+AssemblyScript compiles a **strictly-typed subset** of TypeScript (a typed superset of JavaScript) to WebAssembly ahead of time (see: [Limitations](./Limitations)). It is not really a language on its own, though it provides several new WebAssembly-specific [types](./Types) and [built-ins](./Built-ins), but rather a very similar dialect on top of a compiler variant that integrates with Binaryen, Emscripten's WebAssembly backend, instead.
 
-It's both possible to write [close-to-the-metal WebAssembly](./WebAssembly-to-TypeScript-Cheat-Sheet) as well as [portable code](./Writing-portable-code) that compiles to WebAssembly using [`asc`](./Using-the-CLI) **and** JavaScript using `tsc`. As the syntax is just TypeScript, existing tooling can be used in development as well (e.g. for syntax highlighting and refactoring) and common code can easily be shared between the two compilers.
+It is both possible to write [close-to-the-metal WebAssembly](./WebAssembly-to-TypeScript-Cheat-Sheet) as well as [portable code](./Writing-portable-code) that compiles to WebAssembly using [`asc`](./Using-the-CLI) **and** JavaScript using `tsc`. As the syntax is just TypeScript, existing tooling can be used in development as well (e.g. for syntax highlighting and refactoring) and common code can easily be shared between the two compilers.
+
+In order to work with classes and their instances, AssemblyScript includes an as-minimal-as-reasonable [runtime for memory management and garbage collection](./Runtime) on top of otherwise [static memory](./Memory-Layout-&-Management) with each binary. This is likely to receive more options in the future once [WebAssembly GC](https://github.com/WebAssembly/gc) becomes available, but enables users to build something working today and, in the future, to use AssemblyScript in scenarios where the host doesn't provide GC capabilities, like blockchain.
 
 Integrating with Binaryen provides rich validation, optimization (for size and/or speed) and output (WebAssembly text and binary format, asm.js, [source maps](./Debugging#using-source-maps)) capabilities on top of that.

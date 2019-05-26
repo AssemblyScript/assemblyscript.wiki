@@ -13,7 +13,7 @@ No, not always. But it can be. The execution characteristics of ahead-of-time co
 | Compute-heavy algorithm | Use WebAssembly
 | Mostly interacts with the DOM | Mostly use JavaScript
 | Games | Use WebAssembly for CPU-intensive parts
-| WebGL | Depends how much of the program is calling APIs, and how much is actual computation on the CPU. Probably both.
+| WebGL | Depends how much of the program is calling APIs. Probably both.
 | Websites, Blogs, ... | JavaScript is your friend
 
 Or: WebAssembly is great for computational tasks, stuff with numbers, but still needs some time to become more convenient and efficient (as in: at the same time) where numbers aren't enough.

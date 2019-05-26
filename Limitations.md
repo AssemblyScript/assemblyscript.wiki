@@ -32,14 +32,16 @@ Details
   the actual number of parameters of the call must be specified explicitly because there is no equivalent to `arguments.length` on the WebAssembly side. Example:
 
   ```js
-  exports._setargc(0);
+  exports.__setargc(0);
   exports.sum(); // 3
 
-  exports._setargc(1);
+  exports.__setargc(1);
   exports.sum(2); // 4
 
-  exports._setargc(2);
+  exports.__setargc(2);
   exports.sum(2, 3); // 5
   ```
+
+  The [AssemblyScript loader](https://github.com/AssemblyScript/assemblyscript/tree/master/lib/loader) does this and other setup automatically for you.
 
 See also: [Status / Roadmap](./Status-and-Roadmap)

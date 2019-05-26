@@ -1,14 +1,13 @@
-Compiling untyped JavaScript to WebAssembly doesn't make sense because it would ultimately result in shipping another (slower) JavaScript runtime that runs within a JavaScript runtime.
+You might have heard this already: Compiling (untyped) JavaScript to WebAssembly doesn't make sense because it would ultimately result in shipping another (slower) JavaScript runtime that runs within a JavaScript runtime.
 
-Instead, AssemblyScript focuses on where WebAssembly excels and does not support falling back to super dynamic features of JavaScript that cannot be efficiently compiled ahead of time:
+That's completely true and therefore it's not what AssemblyScript is doing. Instead, AssemblyScript focuses on where WebAssembly excels and skips super dynamic features of JavaScript that cannot be efficiently compiled **ahead of time**. Technically, the AssemblyScript compiler is much more similar to a static (let's say C++) compiler than it is to a JavaScript VM. This means:
 
 Mandatory types
 ---------------
 
-* There are no union types because everything must be statically typed by design.
-* Types like `any` or `undefined` cannot be represented for the same reason.
-* Nullable types must be reference types, e.g. `ClassType | null`.
-* Functions must have a return type annotation.
+* There are no union types, `any` or `undefined` (everything must be strictly typed).
+* Nullable types must be reference types, e.g. `ClassType | null`, and cannot be basic types (yet).
+* Functions must have a return type annotation, avoiding unintended inference in functions with multiple returns.
 * Variables and function parameters must either have a type annotation or an initializer.
 
   * If the initializer is an integer literal, `i32` is assumed when it fits into 32-bits, otherwise `i64` is assumed.
@@ -20,7 +19,6 @@ Mandatory types
 Details
 -------
 
-* The `const` and `static readonly` keywords currently work similar to `static const` in other languages and require a compile-time constant initializer while otherwise falling back to a mutable variable.
 * When calling an exported variable-length arguments WebAssembly function from JS, e.g.
 
   ```ts
@@ -43,5 +41,10 @@ Details
   ```
 
   The [AssemblyScript loader](https://github.com/AssemblyScript/assemblyscript/tree/master/lib/loader) does this and other setup automatically for you.
+
+Classes
+-------
+
+At the time of this writing, classes in AssemblyScript are functional but more like C-structs with methods. There is no method overloading yet, for example, and access modifiers are not checked. However, there has been progress recently on our own minimal [runtime](./Runtime) that will, eventually, lead to these features.
 
 See also: [Status / Roadmap](./Status-and-Roadmap)

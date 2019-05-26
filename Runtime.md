@@ -62,4 +62,4 @@ The reference counting implementation (PureRC) stores its information in the `GC
 B: buffered
 ```
 
-The other two fields are the unique computed id of the respective object that can be obtained via `idof<MyClass>()` and the actual size in bytes used by the object following the header. Detailed information is available within the [runtime sources](https://github.com/AssemblyScript/assemblyscript/tree/master/std/assembly/rt).
+The other two fields are the unique computed id of the respective object that can be obtained via `idof<MyClass>()` and the actual size in bytes used by the object following the header, that is for example used to compute the `.length` of a string or the `.byteLength` of an ArrayBuffer. Detailed information is available within the [runtime sources](https://github.com/AssemblyScript/assemblyscript/tree/master/std/assembly/rt).

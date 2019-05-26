@@ -1,5 +1,9 @@
 A collection of answers to questions that appeared over time.
 
+### Can I just compile [insert existing TS library] to WebAssembly?
+
+Probably not. Pretty much every existing TypeScript program still includes too much JavaScript to do that, and AssemblyScript has to drop a significant amount of the dynamicness of JavaScript so it can compile ahead-of-time **efficiently**. It is possible, though, to compile reasonably strict TypeScript libraries after making the necessary modifications according to [limitations](./Limitations), while still being able to compile the exact same code to JavaScript with tsc. Rule of thumb here is that it's easier to do this for (compute-heavy) algorithms than entire programs that interact with the JS-world (like passing strings back and forth, or interacting with DOM-APIs). It's expected that this becomes easier as WebAssembly develops (i.e. the inclusion of reference types, GC integration etc.).
+
 ### Is it possible to override WebAssembly's start function?
 
 By annotating a top-level function with the `@start` decorator, any top-level statements of the program will not execute until the first time this function is called. Also means that the first thing to do with a module must be calling this function. This is useful in scenarios where memory isn't imported but top-level code already prints strings for example, as there is no way to access memory (and thus the string's characters) until module instantiation is complete otherwise.

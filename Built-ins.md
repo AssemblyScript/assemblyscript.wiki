@@ -49,15 +49,13 @@ Compile-time type checks
   Determines the byte size of the specified core or class type. Compiles to a constant.
   
 * **offsetof**<`T`>(fieldName?: `string`): `usize`<br />
-  Determines the offset of the specified field within the given class type. Returns the class type's end offset if field name has been omitted. Compiles to a constant.
+  Determines the offset of the specified field within the given class type. Returns the class type's end offset (means: where the next field would be located, before alignment) if field name has been omitted. Compiles to a constant. The `fieldName` argument must be a compile-time constant `string` because there is no information about field names anymore in the final binary. Hence, the field's name must be known at the time the returned constant is computed.
 
 * **alignof**<`T`>(): `usize`<br />
   Determines the alignment (log2) of the specified underlying core type. Compiles to a constant.
 
 * **idof**<`T`>(): `u32`<br />
   Obtains the computed unique id of a class type. Usually only relevant when allocating objects or dealing with RTTI externally.
-
-**Note** that `imm*` arguments must be compile-time constants (`const` global or local) because these are immediates of the respective instruction. For example, an `i32.load` instruction's offset is a value within the instruction itself and its concrete value must be known when the instruction is emitted. Similarly, `fieldName` arguments must be string literals.
 
 **Note** that whenever the compiler spots a constant condition, it will automatically eliminate untaken branches and not attempt to compile them. For example, if a generic function is intended to work with both integers and strings with just a few statements differing, a compile-time type check with a constant condition on an if-then-else statement can be utilized to make it behave differently in parts depending on the actual type argument:
 
@@ -125,6 +123,17 @@ Math
 * **trunc**<`T = f32 | f64`>(value: `T`): `T`<br />
   Rounds to the nearest integer towards zero of a 32-bit or 64-bit float.
 
+Memory access
+-------------
+
+* **load**<`T`>(ptr: `usize`, immOffset?: `usize`): `T`<br />
+  Loads a value of the specified type from memory. Equivalent to dereferencing a pointer in other languages.
+
+* **store**<`T`>(ptr: `usize`, value: `T`, immOffset?: `usize`): `void`<br />
+  Stores a value of the specified type to memory. Equivalent to dereferencing a pointer in other languages when assigning a value.
+
+**Note** that `imm*` arguments must be compile-time constants (`const` global or local) because these are immediates of the respective instruction. For example, an `i32.load` instruction's offset is a value within the instruction itself and its concrete value must be known when the instruction is emitted.
+
 Atomics 🦄
 -------
 
@@ -169,14 +178,7 @@ Must be supported by the host and enabled with `--enable threads`.
 * atomic.**notify**(ptr: `usize`, count: `i32`): `i32`<br />
   Performs a notify operation on an address in memory waking up suspended agents.
 
-Memory access
--------------
-
-* **load**<`T`>(ptr: `usize`, immOffset?: `usize`): `T`<br />
-  Loads a value of the specified type from memory. Equivalent to dereferencing a pointer in other languages.
-
-* **store**<`T`>(ptr: `usize`, value: `T`, immOffset?: `usize`): `void`<br />
-  Stores a value of the specified type to memory. Equivalent to dereferencing a pointer in other languages when assigning a value.
+See notes on `imm*` arguments in the [Memory access](#memory-access) section above.
 
 Control flow
 ------------

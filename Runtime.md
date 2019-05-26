@@ -5,13 +5,13 @@ There are currently five variations to pick from using the `--runtime` parameter
 * **--runtime full**<br />
   TLSF memory allocator and PureRC garbage collector with the necessary exports to create managed objects externally. This is the default.
 * **--runtime half**<br />
-  Like `full` but without the exports.
+  Like `full` but without the exports. Useful where no high-level interaction with the host is required, so the optimizer can eliminate what's dead code.
 * **--runtime stub**<br />
   Minimal arena memory allocator without support for freeing memory (no garbage collection) with the necessary exports to create managed objects externally.
 * **--runtime none**<br />
-  Like `stub` but without the exports.
+  Like `stub` but without the exports. Essentially evaporates after optimizations.
 * **--runtime pathToYourImplementation**<br />
-  Your own implementation.
+  The hard way: Your very own implementation of everything.
 
 Previous versions of the compiler (pre 0.7) didn't include any runtime functionality by default, leaving it up to the developer to import relevant implementations manually, while newer versions of the compiler include a runtime suitable for most tasks.
 
@@ -20,7 +20,7 @@ The individual runtime functions are described at [std/assembly/rt](https://gith
 Runtime header
 --------------
 
-In order to provide the functionality mentioned above, each managed object (not annotated `@unmanaged`) has a hidden header that contains the necessary information. Usually, one doesn't come into contact with the runtime header because it is "hidden", that means that it is located before the address that a reference points at. However, if you are for some reason thinking of tinkering with the runtime header directly, here's it's structure:
+In order to provide the functionality mentioned above, each managed object (not annotated `@unmanaged`) has a hidden header that contains the necessary information. Usually, one doesn't come into contact with the runtime header because it is "hidden", that means that it is located before the address that a reference points at. However, if you are for some reason thinking of tinkering with the runtime header directly, first be warned, then here's it's structure:
 
 ```
 ╒════════════════ Common block layout (32-bit) ═════════════════╕
@@ -38,10 +38,10 @@ In order to provide the functionality mentioned above, each managed object (not 
 │                              ...                              │ ref
 ```
 
-The allocator stores its information in the `.mmInfo` field:
+The allocator (TLSF) stores its information in the `MM info` field:
 
 ```
-╒════════════════ mmInfo interpretation (32-bit) ═══════════════╕
+╒═══════════════ MM info interpretation (32-bit) ═══════════════╕
    3                   2                   1
  1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
 ├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┼─┴─┴─┴─╫─┴─┴─┴─┤
@@ -50,10 +50,10 @@ The allocator stores its information in the `.mmInfo` field:
 FL: first level, SL: second level, AL: alignment, SB: small block
 ```
 
-The reference counting implementation stores its information in the `.gcInfo` field:
+The reference counting implementation (PureRC) stores its information in the `GC info` field:
 
 ```
-╒════════════════════ gcInfo interpretation ════════════════════╕
+╒═══════════════════ GC info interpretation ════════════════════╕
 │  3                   2                   1                    │
 │1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0│
 ├─┼─┴─┴─┼─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
@@ -62,4 +62,4 @@ The reference counting implementation stores its information in the `.gcInfo` fi
 B: buffered
 ```
 
-The other two fields are the unique computed id of the respective object that can be obtained via `idof<MyClass>()` and the actual size in bytes used by the object following the header. Detailed information is available in `std/assembly/rt/tlsf.ts` and `std/assembly/rt/pure.ts`.
+The other two fields are the unique computed id of the respective object that can be obtained via `idof<MyClass>()` and the actual size in bytes used by the object following the header. Detailed information is available within the [runtime sources](https://github.com/AssemblyScript/assemblyscript/tree/master/std/assembly/rt).

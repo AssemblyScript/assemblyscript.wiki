@@ -15,14 +15,17 @@ Native types
 * **f64**<br />
   A 64-bit float.
 
+* **v128** 🦄<br />
+  A 128-bit vector for use with SIMD. Must be supported by the host and enabled with `--enable simd`.
+
 Emulated types
 --------------
 
 * **i8**/**u8**<br />
- An 8-bit signed respectively unsigned integer.
+  An 8-bit signed respectively unsigned integer.
 
 * **i16**/**u16**<br />
- A 16-bit signed respectively unsigned integer.
+  A 16-bit signed respectively unsigned integer.
 
 * **bool**<br />
   A 1-bit unsigned integer.

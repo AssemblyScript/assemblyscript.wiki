@@ -29,7 +29,7 @@ will be compiled to an immutable global variable named `str` that is initialized
 │         .charCodeAt(2)        │        .charCodeAt(3) ...     │
 ```
 
-Hence, the string `"Hello"` would look like this:
+Hence, the string `"Hello"` would look like this (remember, `.length` is computed from the runtime header):
 
 ```
 48 00         H

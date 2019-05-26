@@ -1,5 +1,7 @@
 A collection of answers to questions that appeared over time.
 
+## General
+
 ### Can I just compile [insert existing TS library] to WebAssembly?
 
 Probably not. Pretty much every existing TypeScript program still includes too much JavaScript to do that, and AssemblyScript has to drop a significant amount of the dynamicness of JavaScript so it can compile ahead-of-time **efficiently**. It is possible, though, to compile reasonably strict TypeScript libraries after making the necessary modifications according to [limitations](./Limitations), while still being able to compile the exact same code to JavaScript with tsc. Rule of thumb here is that it's easier to do this for (compute-heavy) algorithms than entire programs that interact with the JS-world (like passing strings back and forth, or interacting with DOM-APIs). It's expected that this becomes easier as WebAssembly develops (i.e. the inclusion of reference types, GC integration etc.).
@@ -27,6 +29,8 @@ First and foremost: Both Emscripten (C++) and Rust have very mature tooling to c
 More precisely: AssemblyScript is putting anything web first and *then* figures out how it fits with WebAssembly. Fortunately, there is Binaryen, a compiler infrastructure and toolchain library for WebAssembly primarily created by the main author of Emscripten, that we can utilize to considerably close the gap, and we are very thankful for that. It's not as optimal for AssemblyScript-generated code as it is for LLVM-generated code in a few cases, but it's already pretty good and continuously becoming better. It's also noteworthy that AssemblyScript is still behind in specific language features, especially when it comes to OOP, or even general compiler design - but we are working on that.
 
 In short: AssemblyScript differs in that it is new and tries another approach. It's not as mature as Emscripten and Rust, but there is something about the idea that is definitely appealing. If you find it appealing as well, AssemblyScript is for you.
+
+## Technical
 
 ### Is it possible to access memory before instantiation is complete?
 

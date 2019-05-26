@@ -26,11 +26,9 @@ More precisely: AssemblyScript is putting anything web first and *then* figures 
 
 In short: AssemblyScript differs in that it is new and tries another approach. It's not as mature as Emscripten and Rust, but there is something about the idea that is definitely appealing. If you find it appealing as well, AssemblyScript is for you.
 
-### Is it possible to override WebAssembly's start function?
+### Is it possible to access memory before instantiation is complete?
 
-By annotating a top-level function with the `@start` decorator, any top-level statements of the program will not execute until the first time this function is called. Also means that the first thing to do with a module must be calling this function. This is useful in scenarios where memory isn't imported but top-level code already prints strings for example, as there is no way to access memory until module instantiation is complete otherwise.
-
-In Short: If you need external access to memory while top-level code of your program is executing, either import memory or use the `@start` decorator so you can get a hold of it early.
+If you need external access to memory while top-level code of your program is executing, either import memory or use the `@start` decorator so you can get a hold of it early. By annotating a top-level function with the `@start` decorator, any top-level statements of the program will not execute until the first time this function is called. Also means that the first thing to do with a module must be calling this function. This is useful in scenarios where memory isn't imported but top-level code already prints strings for example, as there is no way to access memory until module instantiation is complete otherwise.
 
 ### How much does the [runtime](./Runtime) add to a binary?
 

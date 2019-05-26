@@ -64,6 +64,27 @@ B: buffered
 
 The other two fields are the unique computed id of the respective object that can be obtained via `idof<MyClass>()` and the actual size in bytes used by the object following the header, that is for example used to compute the `.length` of a string or the `.byteLength` of an ArrayBuffer. The total length of 16 bytes isn't coincidental by the way: The largest basic value in WebAssembly as of today is a 16 bytes `v128` vector, hence an alignment of 16 bytes is the common denominator anyway and greatly simplifies the implementation.
 
+Runtime type information
+------------------------
+
+To make it easier to work with managed objects externally, like allocating them or obtaining useful information about collections, the compiler inserts some minimal RTTI as a memory data segment. The address of RTTI can be obtained from the `RTTI_BASE` global internally, respectively the `__rtti` export externally.
+
+```
+╒═════════════════════ RTTI interpretation ═════════════════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤ ◄─ RTTI_BASE
+│                             count                             │
+╞═══════════════════════════════════════════════════════════════╡ ┐
+│                      Typeinfo#flags [id=0]                    │ id < count
+├ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤
+│                      Typeinfo#base  [id=0]                    │
+├───────────────────────────────────────────────────────────────┤
+│                              ...                              │
+```
+
+For this, the compiler maps concrete classes to a unique runtime id. The ids 0 (ArrayBuffer), 1 (String) and 2 (ArrayBufferView) are always the same, with all the others sequentially representing classes that are become actually compiled. Unmanaged classes (those annotated `@unmanaged`) are treated like ArrayBuffers. The `.base` field is the id of the base class, if a derived class, and the `.flags` field includes a set of flags describing the general shape/capabilities of an object, described in [std/assembly/shared/typeinfo.ts](https://github.com/AssemblyScript/assemblyscript/blob/master/std/assembly/shared/typeinfo.ts). The [loader](https://github.com/AssemblyScript/assemblyscript/tree/master/lib/loader) for example makes use of RTTI and is probably the best example.
+
 Reference counting
 ------------------
 

@@ -42,6 +42,9 @@ Compile-time type checks
 * **isConstant**(expression: `*`): `bool`<br />
   Tests if the specified expression evaluates to a constant value. Compiles to a constant.
 
+* **isManaged**<`T`>(expression: `*`): `bool`<br />
+  Tests if the specified type *or* expression is of a managed type. Compiles to a constant. Usually only relevant when implementing custom collection-like classes.
+
 * **sizeof**<`T`>(): `usize`<br />
   Determines the byte size of the specified core or class type. Compiles to a constant.
   
@@ -51,7 +54,10 @@ Compile-time type checks
 * **alignof**<`T`>(): `usize`<br />
   Determines the alignment (log2) of the specified underlying core type. Compiles to a constant.
 
-**Note** that `constantOffset` arguments must be compile-time constants (`const` global or local). Similarly, `fieldName` arguments must be string literals.
+* **idof**<`T`>(): `u32`<br />
+  Obtains the computed unique id of a class type. Usually only relevant when allocating objects or dealing with RTTI externally.
+
+**Note** that `imm*` arguments must be compile-time constants (`const` global or local). Similarly, `fieldName` arguments must be string literals.
 
 **Note** that whenever the compiler spots a constant condition, it will automatically eliminate untaken branches and not attempt to compile them. For example, if a generic function is intended to work with both integers and strings with just a few statements differing, a compile-time type check with a constant condition on an if-then-else statement can be utilized to make it behave differently in parts depending on the actual type argument:
 
@@ -119,13 +125,57 @@ Math
 * **trunc**<`T = f32 | f64`>(value: `T`): `T`<br />
   Rounds to the nearest integer towards zero of a 32-bit or 64-bit float.
 
+Atomics 🦄
+-------
+
+Must be supported by the host and enabled with `--enable threads`.
+
+* atomic.**load**<`T`>(offset: `usize`, immOffset?: `usize`): `T`<br />
+  Atomically loads an integer value from memory and returns it.
+
+* atomic.**store**<`T`>(offset: `usize`, value: `T`, immOffset?: `usize`): `void`<br >
+  Atomically stores an integer value to memory.
+
+* atomic.**add**<`T`>(ptr: `usize`, value: `T`, immOffset?: `usize`): `T`<br />
+  Atomically adds an integer value in memory.
+
+* atomic.**sub**<`T`>(ptr: `usize`, value: `T`, immOffset?: `usize`): `T`<br />
+  Atomically subtracts an integer value in memory.
+
+* atomic.**and**<`T`>(ptr: `usize`, value: `T`, immOffset?: `usize`): `T`<br />
+  Atomically performs a bitwise AND operation on an integer value in memory.
+
+* atomic.**or**<`T`>(ptr: `usize`, value: `T`, immOffset?: `usize`): `T`<br />
+  Atomically performs a bitwise OR operation on an integer value in memory.
+
+* atomic.**xor**<`T`>(ptr: `usize`, value: `T`, immOffset?: `usize`): `T`<br />
+  Atomically performs a bitwise XOR operation on an integer value in memory.
+
+* atomic.**xchg**<`T`>(ptr: `usize`, value: `T`, immOffset?: `usize`): `T`<br />
+  Atomically exchanges an integer value in memory.
+
+* atomic.**cmpxchg**<`T`>(ptr: `usize`, expected: `T`, replacement: `T`, immOffset?: `usize`): `T`<br />
+  Atomically compares and exchanges an integer value in memory if the condition is met.
+
+* atomic.**wait**<`T`>(ptr: `usize`, expected: `T`, timeout: `i64`): `AtomicWaitResult`<br />
+  Performs a wait operation on an address in memory suspending this agent if the integer condition is met. Return values are
+
+  | Value | Description
+  |-------|-------------
+  | 0     | OK: Woken by another agent.
+  | 1     | NOT_EQUAL: Loaded value did not match the expected value.
+  | 2     | TIMED_OUT: Not woken before the timeout expired.
+
+* atomic.**notify**(ptr: `usize`, count: `i32`): `i32`<br />
+  Performs a notify operation on an address in memory waking up suspended agents.
+
 Memory access
 -------------
 
-* **load**<`T`>(ptr: `usize`, constantOffset?: `usize`): `T`<br />
+* **load**<`T`>(ptr: `usize`, immOffset?: `usize`): `T`<br />
   Loads a value of the specified type from memory. Equivalent to dereferencing a pointer in other languages.
 
-* **store**<`T`>(ptr: `usize`, value: `T`, constantOffset?: `usize`): `void`<br />
+* **store**<`T`>(ptr: `usize`, value: `T`, immOffset?: `usize`): `void`<br />
   Stores a value of the specified type to memory. Equivalent to dereferencing a pointer in other languages when assigning a value.
 
 Control flow

@@ -11,7 +11,8 @@ Documentation
 * [Limitations](./Limitations)
 * [Types](./Types)
 * [Built-ins](./Built-ins)
-* [Memory Layout & Management](./Memory-Layout-&-Management)
+* [Memory](./Memory-Layout-&-Management)
+* [Runtime](./Runtime)
 * [Writing portable code](./Writing-portable-code)
 * [WebAssembly to TypeScript Cheat Sheet](./WebAssembly-to-TypeScript-Cheat-Sheet)
 

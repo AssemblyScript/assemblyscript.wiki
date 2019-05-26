@@ -7,6 +7,8 @@ The compiler will leave some initial space to take care of the `null` pointer, f
 
 For example, whenever a constant string or array literal is encountered while compiling a source, the compiler creates a static memory segment from it.
 
+**Note** that the following implies that a [runtime](./Runtime) header is present *right before*. This explains why some of the following structures appear to miss a length field, which is actually computed from the runtime header.
+
 ### Strings
 
 For example
@@ -22,17 +24,14 @@ will be compiled to an immutable global variable named `str` that is initialized
    3                   2                   1
  1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
 ├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
-│   .length       number of UTF-16LE character codes            │
-├───────────────────────────────┬───────────────────────────────┤ ─┐
 │         .charCodeAt(0)        │        .charCodeAt(1)         │ N=.length 16-bit
 ├ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┤ character codes
 │         .charCodeAt(2)        │        .charCodeAt(3) ...     │
 ```
 
-Note that the length uses little endian byte order as well. Hence, the string `"Hello"` would look like this:
+Hence, the string `"Hello"` would look like this:
 
 ```
-05 00 00 00   .length
 48 00         H
 65 00         e
 6C 00         l
@@ -40,7 +39,7 @@ Note that the length uses little endian byte order as well. Hence, the string `"
 6F 00         o
 ```
 
-In this case, `str` points right at the `05` byte. When calling a JavaScript import like
+When calling a JavaScript import like
 
 ```ts
 declare function log(str: string): void;
@@ -52,50 +51,60 @@ the JavaScript side receives the pointer to the string that is stored in the `st
 
 ### Arrays
 
-In AssemblyScript, all arrays store their contents in an `ArrayBuffer` behind the scenes. These can be accessed naturally on typed arrays, but are private on normal arrays. Like strings, everything is stored in little endian byte. For example in 32-bit WebAssembly:
-
-```
-╒════════════════════ Array<T> layout (32-bit) ═════════════════╕
-   3                   2                   1
- 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
-├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
-│   .buffer       points at the backing ArrayBuffer (private)   │
-├───────────────────────────────────────────────────────────────┤
-│   .length       number of array elements of size sizeof<T>()  │
-└───────────────────────────────────────────────────────────────┘
-```
-
-```
-╒═══════════════════ TypedArray layout (32-bit) ════════════════╕
-   3                   2                   1
- 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
-├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
-│   .buffer       points at the backing ArrayBuffer             │
-├───────────────────────────────────────────────────────────────┤
-│   .byteOffset   offset in bytes from the start of .buffer     │
-├───────────────────────────────────────────────────────────────┤
-│   .byteLength   length in bytes                               │
-└───────────────────────────────────────────────────────────────┘
-```
+All arrays store their contents in an `ArrayBuffer` behind the scenes. These can be accessed naturally on typed arrays, but are private on normal arrays. Like strings, everything is stored in little endian byte order. For example in 32-bit WebAssembly:
 
 ```
 ╒══════════════════ ArrayBuffer layout (32-bit) ════════════════╕
    3                   2                   1
  1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
 ├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
-│   .byteLength   number of bytes                               │
-├───────────────────────────────────────────────────────────────┤
-│        0        free space due to alignment                   │
-├───────────────┬───────────────┬───────────────┬───────────────┤ ─┐
 │       [0]     │      [1]      │      [2]      │      [3]      │ N=.byteLength
 ├ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ┤ 8-bit bytes
 │       [4]     │      [5]      │      [6]      │      [7] ...  │
 ```
-The total memory allocated by an `ArrayBuffer`, in bytes, is equal to the smallest power of two that fits its header and contents, so it will often allocate more than strictly necessary.
+
+Both the typed arrays and normal arrays extend an internal `ArrayBufferView` class to simplify the implementation.
+
+```
+╒═════════════ Common ArrayBufferView layout (32-bit) ══════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
+│   .data         points at the backing ArrayBuffer             │
+├───────────────────────────────────────────────────────────────┤
+│   .dataStart    points at the starting position in .data      │
+├───────────────────────────────────────────────────────────────┤
+│   .dataEnd      the size in bytes from .dataStart             │
+└───────────────────────────────────────────────────────────────┘
+```
+
+Typed arrays are essentially just `ArrayBufferView`s of a specific type:
+
+```
+╒═══════════════════ TypedArray layout (32-bit) ════════════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
+│                    ... ArrayBufferView ...                    │
+└───────────────────────────────────────────────────────────────┘
+```
+
+Normal arrays have an additional mutable `.length` property so it can grow and shrink just like one would expect:
+
+```
+╒════════════════════ Array<T> layout (32-bit) ═════════════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
+│                    ... ArrayBufferView ...                    │
+├───────────────────────────────────────────────────────────────┤
+│   .length       number of array elements of size sizeof<T>()  │
+└───────────────────────────────────────────────────────────────┘
+```
 
 ### Classes
 
-Alignment of class members is currently performed quite similar to C/C++ structs without packing. While pointers to a class instance are guaranteed to be alligned to 8 bytes, its fields are layed out in declaration order using the alignment of the respective field's basic type. For example:
+Alignment of class members is currently performed quite similar to C/C++ structs without packing. Pointers to a class instance are guaranteed to be alligned to 16 bytes and its fields are layed out in declaration order using the alignment of the respective field's basic type. For example:
 
 ```ts
 class Foo {
@@ -109,27 +118,8 @@ class Foo {
 Heap
 ----
 
-Dynamically allocated memory goes to the heap that begins right after static memory. The heap can be partitioned in various ways, depending on the memory allocator you have chosen. You can implement one yourself (the built-in `HEAP_BASE` global points at the first 8 byte aligned offset after static memory) or use one of the following allocators provided by the standard library:
+The heap starts right after static data and is managed at runtime. Its start offset can be obtained from the `HEAP_BASE` global that points right at the first 16 byte aligned offset after static memory.
 
-* **allocator/arena**<br />
-  A simple arena-allocator that accumulates memory with no mechanism to free specific segments. Instead, it provides a `memory.reset` function that resets the counting memory offset to its initial value and starts all over again. Because of its simple design, it's both the smallest and fastest dynamic allocator.
+For more information about the inner workings of AssemblyScript's runtime, check out the [Runtime](./Runtime) page.
 
-* **allocator/tlsf**<br />
-  An implementation of the [TLSF](http://www.gii.upv.es/tlsf/) (Two Level Segregate Fit) memory allocator, a general purpose dynamic allocator specifically designed to meet real-time requirements. Compiles to about 1KB of WASM.
-
-* **allocator/buddy**<br />
-  A port of evanw's [Buddy Memory Allocator](https://github.com/evanw/buddy-malloc), an experimental allocator that spans the address range with a binary tree. Compiles to about 1KB of WASM.
-
-A memory allocator from the standard library can be included in your project through importing it, like so:
-
-```ts
-import "allocator/tlsf";
-
-var ptr = memory.allocate(64);
-// do something with ptr ...
-
-// ... and free it again
-memory.free(ptr);
-```
-
-Standard library allocators will automatically grow the module's memory when required and always align to 8 bytes. Maximum allocation size is 1GB. If memory is exceeded, a trap (exception on the JavaScript side) will occur.
+Maximum allocation size is 1GB. If memory is exceeded, a trap (exception on the JavaScript side) will occur.

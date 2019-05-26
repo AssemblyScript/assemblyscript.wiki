@@ -1,80 +1,65 @@
----
+An AssemblyScript runtime adds support for the parts of memory management and garbage collection that can't be performed at compile-time, but must be performed during runtime, as the name suggest.
 
-**NOTE:** This is a work in progress and [the respective PR](https://github.com/AssemblyScript/assemblyscript/pull/535) has not yet been merged into master.
+There are currently five variations to pick from using the `--runtime` parameter:
 
----
+* **--runtime full**<br />
+  TLSF memory allocator and PureRC garbage collector with the necessary exports to create managed objects externally. This is the default.
+* **--runtime half**<br />
+  Like `full` but without the exports.
+* **--runtime stub**<br />
+  Minimal arena memory allocator without support for freeing memory (no garbage collection) with the necessary exports to create managed objects externally.
+* **--runtime none**<br />
+  Like `stub` but without the exports.
+* **--runtime pathToYourImplementation**<br />
+  Your own implementation.
 
-AssemblyScript provides a set of runtime templates to automatically include support for managed objects when compiling a program. As the name says, a runtime template provides functionality that performs certain operations, that cannot be performed at compile time, during runtime, like, for example:
+Previous versions of the compiler (pre 0.7) didn't include any runtime functionality by default, leaving it up to the developer to import relevant implementations manually, while newer versions of the compiler include a runtime suitable for most tasks.
 
-* Include a memory allocator to be able to use `new` expressions / instantiate managed classes
-* Include a garbage collector that either traces or counts the references of unreachable objects
-
-Previous versions of the compiler didn't include any runtime functionality by default, leaving it up to the developer to import relevant implementations manually, while newer versions of the compiler include a default runtime suitable for most tasks. The runtime template to include can be specified with the `--runtime` flag:
-
-* `--runtime default`<br />
-  The runtime that is included by default, consisting of the TLSF memory allocator and the ITCM garbage collector.
-
-* `--runtime arena`<br />
-  A very small prototyping runtime without free/GC support.
-
-* `--runtime none`<br />
-  Just basic runtime functionality like `instanceof`. Equivalent to the initial bare-bones behaviour _but_ now also including a [runtime header](#Runtime-header) on managed objects.
-
-The `--runtime` option can also be used to specify an additional entry file relative to `baseDir` that sets up custom runtime functionality, i.e. picks another memory allocator or garbage collector, provides additional global functions, you name it.
-
-Runtime functions
------------------
-
-Depending on which runtime is used, all or part of the following interface is exposed externally. The reason for having these functions in the first place is that managed objects must be set up to function properly, like taking care of the runtime header and the ins and outs of garbage collection.
-
-* $.**newObject**(payloadSize: `u32`, id: `u32`): `usize`<br />
-  Allocates and registers, but doesn't initialize the data of, a new managed object of the specified kind.
-
-  Note: If the object to be created contains reference type fields, using this API isn't sufficient because just storing their references into memory does not guarantee proper linking (your program will most likely explode). Instead, where that's the case, either export the class so its constructor can be used properly or a helper function that calls the constructor for you.
-
-* $.**newString**(length: `i32`): `usize`<br />
-  Allocates and registers, but doesn't initialize the data of, a new `String` of the specified length.
-
-* $.**newArrayBuffer**(byteLength: `i32`): `usize`<br />
-  Allocates and registers, but doesn't initialize the data of, a new `ArrayBuffer` of the specified byteLength.
-
-* $.**newArray**(id: `u32`, buffer: `usize` = 0): `usize`<br />
-  Allocates and registers a new `Array` of the specified kind using the given backing buffer.
-
-* $.**instanceof**(ref: `usize`, id: `u32`): bool<br />
-  Determines whether a managed object is considered to be an instance of the class represented by the specified runtime id.
-
-* $.**retain**(ref: `usize`): `void`<br />
-  Retains a managed object externally, making sure that it doesn't become collected.
-
-* $.**release**(ref: `usize`): `void`<br />
-  Releases a managed object externally, allowing it to become collected.
-
-* $.**collect**(): `void`<br />
-  Performs a full garbage collection cycle.
-
-* $.**setArgc**(argc: `i32`): `void`<br />
-  Sets the number of present arguments of the next varargs call. The loader does this automatically.
+The individual runtime functions are described at [std/assembly/rt](https://github.com/AssemblyScript/assemblyscript/tree/master/std/assembly/rt) and additional usage instructions are included with [the loader](https://github.com/AssemblyScript/assemblyscript/tree/master/lib/loader).
 
 Runtime header
 --------------
 
-In order to provide the functionality mentioned above, each managed object (not annotated `@unmanaged`) has a hidden header that contains the necessary information. Usually, one doesn't come into contact with the runtime header because it is "hidden", that means that it is located before the address that a reference points at. However, if you are for some reason thinking of interfering with the runtime header directly, here's it's structure:
+In order to provide the functionality mentioned above, each managed object (not annotated `@unmanaged`) has a hidden header that contains the necessary information. Usually, one doesn't come into contact with the runtime header because it is "hidden", that means that it is located before the address that a reference points at. However, if you are for some reason thinking of tinkering with the runtime header directly, here's it's structure:
 
 ```
-╒════════════════════ Managed header (32-bit) ══════════════════╕
+╒════════════════ Common block layout (32-bit) ═════════════════╕
    3                   2                   1
  1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
 ├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
-│   .classId         unique id of the respective class          │
+│                           MM info                             │ -16
 ├───────────────────────────────────────────────────────────────┤
-│   .payloadLength   size of 'payload'                          │
+│                           GC info                             │ -12
 ├───────────────────────────────────────────────────────────────┤
-│   .reserved1       reserved space for GC                      │ ◄─┐
-├───────────────────────────────────────────────────────────────┤  usize
-│   .reserved2       reserved space for GC                      │ ◄─┘
-╞═══════════════════════════════════════════════════════════════╡ ◄─ reference points here
-│                       ... payload ...                         |
+│                          runtime id                           │ -8
+├───────────────────────────────────────────────────────────────┤
+│                         runtime size                          │ -4
+╞═══════════════════════════════════════════════════════════════╡
+│                              ...                              │ ref
 ```
 
-Note that messing with the runtime header directly requires deep knowledge of the ins and outs of AssemblyScript's runtime, like how it interferes with the memory manager and garbage collector interfaces and so on.
+The allocator stores its information in the `.mmInfo` field:
+
+```
+╒════════════════ mmInfo interpretation (32-bit) ═══════════════╕
+   3                   2                   1
+ 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0  bits
+├─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┼─┴─┴─┴─╫─┴─┴─┴─┤
+│ |                    FL                       │ SB = SL + AL  │ ◄─ usize
+└───────────────────────────────────────────────┴───────╨───────┘
+FL: first level, SL: second level, AL: alignment, SB: small block
+```
+
+The reference counting implementation stores its information in the `.gcInfo` field:
+
+```
+╒════════════════════ gcInfo interpretation ════════════════════╕
+│  3                   2                   1                    │
+│1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 0│
+├─┼─┴─┴─┼─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┴─┤
+│B│color│                     refCount                          │
+└─┴─────┴───────────────────────────────────────────────────────┘
+B: buffered
+```
+
+The other two fields are the unique computed id of the respective object that can be obtained via `idof<MyClass>()` and the actual size in bytes used by the object following the header. Detailed information is available in `std/assembly/rt/tlsf.ts` and `std/assembly/rt/pure.ts`.

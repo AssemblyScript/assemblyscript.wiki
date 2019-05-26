@@ -115,6 +115,11 @@ class Foo {
 }
 ```
 
+Stack
+-----
+
+AssemblyScript doesn't utilize the concept of a stack, like C, but instead relies exclusively on WebAssembly's execution stack. There's no stack pointer or similar.
+
 Heap
 ----
 

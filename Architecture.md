@@ -3,6 +3,8 @@ Compilation
 
 The compiler's structure is relatively conservative.
 
+![](https://assemblyscript.github.io/assemblyscript/media/architecture.svg)
+
 Provided with a source file, its text is [tokenized](https://github.com/AssemblyScript/assemblyscript/blob/master/src/tokenizer.ts) and [parsed](https://github.com/AssemblyScript/assemblyscript/blob/master/src/parser.ts) into an [abstract syntax tree](https://github.com/AssemblyScript/assemblyscript/blob/master/src/ast.ts). Syntax-level checking is performed here.
 
 Once all referenced source files have been parsed, [a program](https://github.com/AssemblyScript/assemblyscript/blob/master/src/program.ts) is constructed and initialized from the AST. Sanity checking is performed here. The program and its elements then act as the intermediate representation in code generation, holding all the information necessary to resolve types, identifiers, property accesses etc.
@@ -21,4 +23,4 @@ The low-level API is used by [asc](https://github.com/AssemblyScript/assemblyscr
 Standard library
 ----------------
 
-While not fully figured out yet, standard library components reside in the [std](https://github.com/AssemblyScript/assemblyscript/tree/master/std) folder and are available in two variations, `assembly` for targeting WebAssembly with `asc` and `portable` for targeting JavaScript with `tsc`. The portable standard library basically declares what's already in the environment in an AssemblyScript-compatible way while the assembly standard library reimplements the same functionality in AssemblyScript for WebAssembly.
+Standard library components reside in the [std](https://github.com/AssemblyScript/assemblyscript/tree/master/std) folder and are available in two variations, `assembly` for targeting WebAssembly with `asc` and `portable` for targeting JavaScript with `tsc`. The portable standard library basically declares what's already in the environment in an AssemblyScript-compatible way while the assembly standard library reimplements the same functionality in AssemblyScript for WebAssembly.

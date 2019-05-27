@@ -14,9 +14,9 @@ High level goals
 ----------------
 
 - [x] Get a memory manager and GC combo up and running
-  - [x] Memory manager
-  - [x] GC
-- [~] Get a standard library up that "just works" (where AOT-compatible)
+  - [x] Memory manager (TLSF)
+  - [x] Reference counting (PureRC)
+- [x] Get a working standard library up (where AOT-compatible)
 - [ ] Improve linking, e.g. with C, based on what's supported by common tools
 - [ ] Compile the AssemblyScript compiler to WebAssembly using itself
 - [ ] Provide tools to automatically generate glue code and definitions

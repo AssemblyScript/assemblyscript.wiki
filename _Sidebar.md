@@ -4,6 +4,7 @@ Getting started
 * [Quick start](./Quick-start)
 * [Scaffolding a new project](./Scaffolding-a-new-project)
 * [Using the compiler](./Using-the-compiler)
+* [Questions and answers](./Questions-and-answers)
 
 Documentation
 -------------
@@ -20,7 +21,6 @@ Troubleshooting
 ---------------
 
 * [Debugging](./Debugging)
-* [Questions and answers](./Questions-and-answers)
 
 Development
 -----------

@@ -4,19 +4,19 @@ High level status
 -----------------
 
 * Most of TypeScript's AOT-compatible syntax is supported
-* Manual memory management is in but GC remains to do
-* Classes are still wonky when it comes to the details
-* Standard library is very basic and needs a lot of work
-* No exception support yet, waiting for [WebAssembly/exception-handling](https://github.com/WebAssembly/exception-handling) to land
+* A managed runtime takes care of memory management and GC
+* Classes are more like C-structs with methods (no virtual overloads yet)
+* Standard library is functional but still needs more work
+* Throwing an exception terminates the entire program (needs [WebAssembly/exception-handling](https://github.com/WebAssembly/exception-handling))
 * We need more tests (pretty sure this will remain here)
 
 High level goals
 ----------------
 
-- [ ] Get a memory manager and GC combo up and running
+- [x] Get a memory manager and GC combo up and running
   - [x] Memory manager
-  - [ ] GC
-- [ ] Get a standard library up that "just works" (where AOT-compatible)
+  - [x] GC
+- [~] Get a standard library up that "just works" (where AOT-compatible)
 - [ ] Improve linking, e.g. with C, based on what's supported by common tools
 - [ ] Compile the AssemblyScript compiler to WebAssembly using itself
 - [ ] Provide tools to automatically generate glue code and definitions

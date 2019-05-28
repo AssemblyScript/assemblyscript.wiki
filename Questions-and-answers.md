@@ -40,6 +40,17 @@ If you need external access to memory while top-level code of your program is ex
 
 The `full` runtime adds about 2KB to your binary after optimizations. This includes a proper memory manager and a complete reference counting implementation with deferred cycle collection. Where external creation of managed objects is not necessary, i.e. where no higher-level interaction with the JS-space takes place, this can be reduced by using the `half` runtime instead, which doesn't have any implicit exports so the optimizer can more easily eliminate dead code. In scenarios where free/GC support isn't required, for example in very short-lived programs or programs with hardly any memory footprint, the `stub` implementation can be used instead that only provides a very basic (also: fast) arena memory allocator without any means of freeing up memory again. Similarly, the `none` runtime is the same as `stub` but without any exports, essentially evaporating entirely after optimizations.
 
+### What do you mean with "classes are wonky"?
+
+At this point, classes are missing some of the concepts that would make them work just like one would expect from a JavaScript background. Most importantly, there are no virtual members yet, so if you have
+
+```ts
+class A { foo(): void {} }
+class B extends A { foo(): void {} }
+```
+
+calling `(b as A).foo()` or `aThatMightActuallyBeB.foo()` always calls `A#foo` because that's the type the compiler knows, instead of the overloaded `B#foo` which is what JS would do. This is also the reason why interfaces aren't supported yet as using them pretty much implies this case. But: We are working on that.
+
 ### What's the difference between an `if/else` and a `select`?
 
 Semantically, a `select` differs from an `if/else` in that both alternatives are always executed, then picking one of them depending on the condition. So if one side has side effects, it is going to happen regardless of the condition. Performance-wise, a `select` (conditional move, works similar to a switch) is expected to be faster than an `if/else` where the condition is random (that is, branch prediction is not going to perform well) and the operands are cheap. An `if/else` where branch prediction is doing well, for example where checking a configuration value that is always the same, is expected to be fastest.

@@ -24,6 +24,9 @@ A place for all things AssemblyScript. Feel free to add your projects and applic
 * [Wasm Crypto](https://github.com/jedisct1/wasm-crypto)<br />
   An AssemblyScript set of cryptographic primitives for building authentication and key exchange protocols.
 
+* [Wasa](https://github.com/jedisct1/wasa)<br />
+  An AssemblyScript API layer for WASI system calls [WIP].
+
 * [as2d](https://github.com/as2d/as2d)<br />
   Bring the power of the CanvasRenderingContext2D prototype to AssemblyScript.
 

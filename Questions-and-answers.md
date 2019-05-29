@@ -54,3 +54,7 @@ calling `(b as A).foo()` or `aThatMightActuallyBeB.foo()` always calls `A#foo` b
 ### What's the difference between an `if/else` and a `select`?
 
 Semantically, a `select` differs from an `if/else` in that both alternatives are always executed, then picking one of them depending on the condition. So if one side has side effects, it is going to happen regardless of the condition. Performance-wise, a `select` (conditional move, works similar to a switch) is expected to be faster than an `if/else` where the condition is random (that is, branch prediction is not going to perform well) and the operands are cheap. An `if/else` where branch prediction is doing well, for example where checking a configuration value that is always the same, is expected to be fastest.
+
+### Can I import standard library internals into my own code?
+
+Yes, standard library components behave like modules. To reuse `CharCode` defined in `std/assembly/util/string.ts` for example, one can do `import { CharCode } from "util/string";`. Doing so helps to avoid duplicate code, but note that these internals can change at any time.

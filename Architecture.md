@@ -1,3 +1,7 @@
+This page is outdated, see the new documentation instead
+
+> https://docs.assemblyscript.org
+
 Compilation
 -----------
 

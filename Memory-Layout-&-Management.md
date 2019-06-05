@@ -1,1 +1,3 @@
-This page has moved to [Memory](./Memory).
+The information previously present on this wiki page has been updated and moved to
+
+> https://docs.assemblyscript.org/details/memory

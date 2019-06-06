@@ -1,5 +1,8 @@
-The information previously present on the wiki has been updated and moved to
+Most of the information previously present on the wiki has been updated and moved to
 
 > https://docs.assemblyscript.org
 
-More precisely, most of the documentation previously present here (still available in the wiki's history) is outdated at this point and refers [to this tag](https://github.com/AssemblyScript/assemblyscript/releases/tag/v0.6), that is prior to the new runtime features being merged.
+Still somewhat relevant:
+* [Configuring a project](https://github.com/AssemblyScript/assemblyscript/wiki/Configuring-a-project)
+* [WebAssembly to TypeScript Cheat Sheet](https://github.com/AssemblyScript/assemblyscript/wiki/WebAssembly-to-TypeScript-Cheat-Sheet)
+* [Status and Roadmap](https://github.com/AssemblyScript/assemblyscript/wiki/Status-and-Roadmap)

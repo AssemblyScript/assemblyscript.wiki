@@ -1,4 +1,3 @@
-This page has been split up into:
+The information previously present on this wiki page has been updated and moved to
 
-* [Scaffolding a new project](./Scaffolding-a-new-project)
-* [Using the compiler](./Using-the-compiler)
+> https://docs.assemblyscript.org/details/compiler

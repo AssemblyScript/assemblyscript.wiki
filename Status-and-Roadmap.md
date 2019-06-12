@@ -213,7 +213,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | replaceAll         | ✓ | [Stage 1 Proposal](https://github.com/tc39/proposal-string-replace-all)
 | search             |
 | slice              | ✓
-| split              | ✓
+| split              | ✓ | Without Regexp
 | startsWith         | ✓
 | substr             | ✓
 | substring          | ✓

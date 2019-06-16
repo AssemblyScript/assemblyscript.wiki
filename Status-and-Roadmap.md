@@ -135,11 +135,11 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | find               |
 | findIndex          | ✓ | No closures yet
 | forEach            | ✓ | No closures yet
-| includes           |
-| indexOf            |
+| includes           | ✓
+| indexOf            | ✓
 | join               |
 | keys               |
-| lastIndexOf        |
+| lastIndexOf        | ✓
 | map                | ✓ | No closures yet
 | reduce             | ✓ | No closures yet
 | reduceRight        | ✓ | No closures yet

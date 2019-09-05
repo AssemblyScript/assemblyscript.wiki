@@ -158,7 +158,6 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | byteLength         | ✓
 | isView             | ✓
 | slice              | ✓
-| transfer           |   | Stage 2 Proposal
 | toString           | ✓
 ||
 | <h3><b>DataView</b></h3> | <b>✓</b>
@@ -204,13 +203,13 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | lastIndexOf        | ✓
 | localeCompare      |
 | match              |
-| matchAll           |   | [Stage 3 Proposal](https://tc39.github.io/proposal-string-matchall) 
+| matchAll           |   |
 | normalize          |
 | padEnd             | ✓
 | padStart           | ✓
 | repeat             | ✓
 | replace            | ✓ | Without Regexp and callback yet
-| replaceAll         | ✓ | [Stage 1 Proposal](https://github.com/tc39/proposal-string-replace-all)
+| replaceAll         | ✓ | [Stage 2 Proposal](https://github.com/tc39/proposal-string-replace-all)
 | search             |
 | slice              | ✓
 | split              | ✓ | Without Regexp
@@ -444,7 +443,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 ||
 | <h3><b>Promise</b></h3>
 | all                |
-| allSettled         |   | Stage 2
+| allSettled         |
+| any                |   | [Stage 2](https://github.com/tc39/proposal-promise-any)
 | race               |
 | reject             |
 | resolve            |

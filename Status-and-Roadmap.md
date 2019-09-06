@@ -496,6 +496,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | extract_lane(_u/_s)| ✓
 | replace_lane       | ✓
 | shuffle            | ✓
+| swizzle            |
 | add                | ✓
 | sub                | ✓
 | mul                | ✓
@@ -518,13 +519,22 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | gt(_u/_s)          | ✓
 | ge(_u/_s)          | ✓
 | load               | ✓
+| load_splat         |
 | store              | ✓
 | abs                | ✓
 | min                | ✓
 | max                | ✓
 | div                | ✓ | Only f32x4/f64x2
 | sqrt               | ✓ | Only f32x4/f64x2
+| qfma               |
+| qfms               |
 | convert_(u/s)      | ✓
 | trunc_(u/s)        | ✓
+| narrow_i16x8_(u/s) |
+| narrow_i32x4_(u/s) |
+| widen_low_i8x16_(u/s) |
+| widen_high_i8x16_(u/s) |
+| widen_low_i16x8_(u/s) |
+| widen_high_i16x8_(u/s) |
 
 ### BigInt

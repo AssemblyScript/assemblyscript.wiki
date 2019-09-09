@@ -127,7 +127,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | length             | ✓
 | from               |
 | of                 |
-| copyWithin         |
+| copyWithin         | ✓
 | entries            |
 | every              | ✓ | No closures yet
 | fill               | ✓

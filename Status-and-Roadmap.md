@@ -31,11 +31,11 @@ Proposal | Phase | Status
 [Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | implementation | --enable bulk-memory
 [SIMD](https://github.com/WebAssembly/simd) | implementation | --enable simd
 [Threads](https://github.com/WebAssembly/threads) | implementation | --enable threads
-[Reference Types](https://github.com/WebAssembly/reference-types) | implementation |
+[Reference Types](https://github.com/WebAssembly/reference-types) | implementation | --enable reference-types
 [Multi-Value](https://github.com/WebAssembly/multi-value) | implementation |
+[Tail Call](https://github.com/WebAssembly/tail-call) | implementation |
+[Exception Handling](https://github.com/WebAssembly/exception-handling) | implementation |
 [Function References](https://github.com/WebAssembly/function-references) | proposal |
-[Tail Call](https://github.com/WebAssembly/tail-call) | proposal |
-[Exception Handling](https://github.com/WebAssembly/exception-handling) | proposal |
 [Host Bindings](https://github.com/WebAssembly/host-bindings) | proposal |
 [GC](https://github.com/WebAssembly/gc) | proposal |
 

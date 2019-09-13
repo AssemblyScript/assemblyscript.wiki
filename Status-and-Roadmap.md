@@ -534,5 +534,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | narrow_(u/s)       |
 | widen_low_(u/s)    |
 | widen_high_(u/s)   |
+| load8x8_(u/s)      |
+| load16x4_(u/s)     |
+| load32x2_(u/s)     |
 
 ### BigInt

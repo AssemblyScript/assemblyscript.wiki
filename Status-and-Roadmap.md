@@ -137,7 +137,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | forEach            | ✓ | No closures yet
 | includes           | ✓
 | indexOf            | ✓
-| join               |
+| join               | ✓
 | keys               |
 | lastIndexOf        | ✓
 | map                | ✓ | No closures yet
@@ -150,7 +150,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | sort               | ✓
 | subarray           | ✓
 | toLocaleString     |
-| toString           |
+| toString           | ✓
 | values             |
 | [Symbol.iterator]  |
 ||

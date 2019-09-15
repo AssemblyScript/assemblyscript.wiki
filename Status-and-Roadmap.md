@@ -243,7 +243,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | keyFor             | ✓
 | toString           | ✓
 ||
-| <h3><b>Math</b></h3> |   | This also applies to specific **Mathf** (single float point) version of **Math**
+| <h3><b>Math</b></h3> | <b>✓</b> | This also applies to specific **Mathf** (single float point) version of **Math**
 | E                  | ✓
 | LN10               | ✓
 | LN2                | ✓

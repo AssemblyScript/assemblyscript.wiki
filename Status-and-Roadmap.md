@@ -252,8 +252,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | PI                 | ✓
 | SQRT1_2            | ✓
 | SQRT2              | ✓
-| sincos_sin         |   | AssemblyScript specific. Implemented for Mathf only yet
-| sincos_cos         |   | AssemblyScript specific. Implemented for Mathf only yet
+| sincos_sin         | ✓ | AssemblyScript specific
+| sincos_cos         | ✓ | AssemblyScript specific
 | abs                | ✓
 | acos               | ✓
 | acosh              | ✓
@@ -265,7 +265,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | cbrt               | ✓
 | ceil               | ✓
 | clz32              | ✓
-| cos                |   | Implemented for Mathf only yet
+| cos                | ✓
 | cosh               | ✓
 | exp                | ✓
 | expm1              | ✓
@@ -284,11 +284,11 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | round              | ✓
 | sign               | ✓
 | signbit            | ✓ | Stage 1 Proposal
-| sin                |   | Implemented for Mathf only yet 
-| sincos             |   | AssemblyScript specific. Implemented for Mathf only yet
+| sin                | ✓
+| sincos             | ✓ | AssemblyScript specific
 | sinh               | ✓
 | sqrt               | ✓
-| tan                |   | Implemented for Mathf only yet
+| tan                | ✓
 | tanh               | ✓
 | trunc              | ✓
 ||

@@ -361,7 +361,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | stringify          |
 ||
 | <h3><b>Object</b></h3>
-| is                   |
+| is                   | ✓
 | keys                 |
 | assign               |
 | create               |
@@ -372,8 +372,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | values               |
 ||
 | <h3><b>Date</b></h3>
-| UTC                | ✓ |
-| now                | ✓ |
+| UTC                | ✓
+| now                | ✓
 | parse              |
 | getDate            |
 | getDay             |
@@ -383,7 +383,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | getMinutes         |
 | getMonth           |
 | getSeconds         |
-| getTime            | ✓ |
+| getTime            | ✓
 | getTimezoneOffset  |
 | getUTCDate         |
 | getUTCDay          |
@@ -400,7 +400,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | setMinutes         |
 | setMonth           |
 | setSeconds         |
-| setTime            | ✓ |
+| setTime            | ✓
 | setUTCDate         |
 | setUTCFullYear     |
 | setUTCHours        |

@@ -527,13 +527,13 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | max                | ✓
 | div                | ✓ | Only f32x4/f64x2
 | sqrt               | ✓ | Only f32x4/f64x2
-| qfma               |   | Only f32x4/f64x2
-| qfms               |   | Only f32x4/f64x2
+| qfma               | ✓ | Only f32x4/f64x2
+| qfms               | ✓ | Only f32x4/f64x2
 | convert_(u/s)      | ✓
 | trunc_(u/s)_sat    | ✓
-| narrow_(u/s)       |
-| widen_low_(u/s)    |
-| widen_high_(u/s)   |
+| narrow_(u/s)       | ✓
+| widen_low_(u/s)    | ✓
+| widen_high_(u/s)   | ✓
 | load8x8_(u/s)      |
 | load16x4_(u/s)     |
 | load32x2_(u/s)     |

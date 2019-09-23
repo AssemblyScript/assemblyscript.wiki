@@ -73,7 +73,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | isInteger          | ✓
 | isNaN              | ✓
 | isSafeInteger      | ✓
-| parseFloat         | ✓ | Naive implementation
+| parseFloat         | ✓
 | parseInt           | ✓
 | toExponential      |
 | toFixed            |

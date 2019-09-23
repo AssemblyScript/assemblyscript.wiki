@@ -424,8 +424,9 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | stack              |
 | toString           | ✓
 ||
-| <h3><b>Iterator</b></h3>
-| drop               |   | [Iterator helpers proposal (Stage 2)](https://github.com/tc39/proposal-iterator-helpers)
+| <h3><b>Iterator / AsyncIterator</b></h3>
+| asIndexedPairs     |   | [Iterator helpers proposal (Stage 2)](https://github.com/tc39/proposal-iterator-helpers)
+| drop               |   | Iterator helpers proposal (Stage 2)
 | every              |   | Iterator helpers proposal (Stage 2)
 | from               |   | Iterator helpers proposal (Stage 2)
 | filter             |   | Iterator helpers proposal (Stage 2)

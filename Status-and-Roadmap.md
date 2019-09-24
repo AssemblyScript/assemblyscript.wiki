@@ -511,6 +511,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | or                 | ✓
 | xor                | ✓
 | not                | ✓
+| andnot             |
 | bitselect          | ✓
 | any_true           | ✓
 | all_true           | ✓

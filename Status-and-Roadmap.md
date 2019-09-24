@@ -524,8 +524,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | load_splat         |
 | store              | ✓
 | abs                | ✓
-| min                | ✓
-| max                | ✓
+| min                | ✓ | Only f32x4/f64x2
+| max                | ✓ | Only f32x4/f64x2
 | div                | ✓ | Only f32x4/f64x2
 | sqrt               | ✓ | Only f32x4/f64x2
 | qfma               | ✓ | Only f32x4/f64x2

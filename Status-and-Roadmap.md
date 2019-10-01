@@ -540,7 +540,6 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | load16x4_(u/s)     |
 | load32x2_(u/s)     |
 
-### BigInt
 | <h3><b>BigInt</b></h3>
 | asIntN                 |
 | asUintN                |

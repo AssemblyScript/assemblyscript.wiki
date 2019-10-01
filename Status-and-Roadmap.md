@@ -541,3 +541,35 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | load32x2_(u/s)     |
 
 ### BigInt
+| <h3><b>BigInt</b></h3>
+| asIntN                 |
+| asUintN                |
+| `!a`                   |
+| `-a`                   |
+| `~a`                   |
+| `a++`                  |
+| `a--`                  |
+| `a & b`                |
+| `a | b`                |
+| `a ^ b`                |
+| `a + b`                |
+| `a - b`                |
+| `a * b`                |
+| `a / b`                |
+| `a % b`                |
+| `a ** b`               |
+| `a << b`               |
+| `a >> b`               |
+| `a >>> b`              |
+| `a == b`               |
+| `a != b`               |
+| `a > b`                |
+| `a < b`                |
+| `a >= b`               |
+| `a <= b`               |
+| `i32(bn)` / `u32(bn)`  |
+| `i64(bn)` / `u64(bn)`  |
+| `f64(bn)` / `f32(bn)`  |
+| toLocaleString         |
+| toString               |
+  

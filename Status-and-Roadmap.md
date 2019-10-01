@@ -549,7 +549,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | `a++`                  |
 | `a--`                  |
 | `a & b`                |
-| `a | b`                |
+| `a ǀ b`                |
 | `a ^ b`                |
 | `a + b`                |
 | `a - b`                |

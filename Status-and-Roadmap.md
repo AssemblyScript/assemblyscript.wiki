@@ -209,7 +209,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | padStart           | ✓
 | repeat             | ✓
 | replace            | ✓ | Without Regexp and callback yet
-| replaceAll         | ✓ | [Stage 2 Proposal](https://github.com/tc39/proposal-string-replace-all)
+| replaceAll         | ✓ | [Stage 3 Proposal](https://github.com/tc39/proposal-string-replace-all)
 | search             |
 | slice              | ✓
 | split              | ✓ | Without Regexp
@@ -301,6 +301,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | get                | ✓
 | has                | ✓
 | set                | ✓
+| upsert             |   | [Stage 3 proposal](https://docs.google.com/presentation/d/1n6eii2PYw_6ljFdhsYepcqdqt0voh_QzLjU7hFp8ATE/edit#slide=id.g71caf6dd66914472_123)
 | keys               |
 | values             |
 | toString           | ✓

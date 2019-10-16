@@ -499,7 +499,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | extract_lane(_u/_s)| ✓
 | replace_lane       | ✓
 | shuffle            | ✓
-| swizzle            |
+| swizzle            | ✓
 | add                | ✓
 | sub                | ✓
 | mul                | ✓
@@ -512,7 +512,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | or                 | ✓
 | xor                | ✓
 | not                | ✓
-| andnot             |
+| andnot             | ✓
 | bitselect          | ✓
 | any_true           | ✓
 | all_true           | ✓
@@ -523,7 +523,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | gt(_u/_s)          | ✓
 | ge(_u/_s)          | ✓
 | load               | ✓
-| load_splat         |
+| load_splat         | ✓
 | store              | ✓
 | abs                | ✓
 | min                | ✓ | Only f32x4/f64x2
@@ -537,9 +537,9 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | narrow_(u/s)       | ✓
 | widen_low_(u/s)    | ✓
 | widen_high_(u/s)   | ✓
-| load8x8_(u/s)      |
-| load16x4_(u/s)     |
-| load32x2_(u/s)     |
+| load8x8_(u/s)      | ✓
+| load16x4_(u/s)     | ✓
+| load32x2_(u/s)     | ✓
 ||
 | <h3><b>BigInt</b></h3>
 | asIntN                 |

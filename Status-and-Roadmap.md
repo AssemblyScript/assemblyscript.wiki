@@ -281,6 +281,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | min                | ✓
 | pow                | ✓
 | random             | ✓
+| seedRandom         | ✓ | AssemblyScript specific
 | round              | ✓
 | sign               | ✓
 | signbit            | ✓ | Stage 1 Proposal

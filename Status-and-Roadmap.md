@@ -154,7 +154,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | values             |
 | [Symbol.iterator]  |
 ||
-| <h3><b>ArrayBuffer</b></h3>
+| <h3><b>ArrayBuffer</b></h3> | <b>✓</b>
 | byteLength         | ✓
 | isView             | ✓
 | slice              | ✓

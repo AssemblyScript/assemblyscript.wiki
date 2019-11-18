@@ -36,7 +36,7 @@ Proposal | Phase | Status
 [Tail Call](https://github.com/WebAssembly/tail-call) | implementation |
 [Exception Handling](https://github.com/WebAssembly/exception-handling) | implementation |
 [Function References](https://github.com/WebAssembly/function-references) | proposal |
-[Host Bindings](https://github.com/WebAssembly/host-bindings) | proposal |
+[Interface Types](https://github.com/WebAssembly/interface-types) | proposal |
 [GC](https://github.com/WebAssembly/gc) | proposal |
 
 Standard library compatibility

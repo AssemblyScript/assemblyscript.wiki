@@ -304,8 +304,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | has                | ✓
 | set                | ✓
 | upsert             |   | [Stage 3 proposal](https://docs.google.com/presentation/d/1n6eii2PYw_6ljFdhsYepcqdqt0voh_QzLjU7hFp8ATE/edit#slide=id.g71caf6dd66914472_123)
-| keys               |
-| values             |
+| keys               | ✓ | Return array instead iterator currently
+| values             | ✓ | Return array instead iterator currently
 | toString           | ✓
 | [Symbol.iterator]  |
 ||
@@ -324,7 +324,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | isSupersetOf        |   | Stage 2 Proposal
 | union               |   | Stage 2 Proposal
 | symmetricDifference |   | Stage 2 Proposal
-| values              |
+| values              | ✓ | Return array instead iterator currently
 | toString            | ✓
 | [Symbol.iterator]   |
 ||

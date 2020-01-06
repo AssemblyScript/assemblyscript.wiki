@@ -268,7 +268,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | cos                | ✓
 | cosh               | ✓
 | exp                | ✓
-| exp2               |   | AssemblyScript specific
+| exp2               | ✓ | AssemblyScript specific
 | expm1              | ✓
 | floor              | ✓
 | fround             | ✓

@@ -201,7 +201,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | includes           | ✓
 | indexOf            | ✓
 | lastIndexOf        | ✓
-| localeCompare      |
+| localeCompare      | ✓ | Very basic. Without `locales` and `options`
 | match              |
 | matchAll           |   |
 | normalize          |

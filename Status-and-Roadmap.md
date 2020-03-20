@@ -518,6 +518,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | bitselect          | ✓
 | any_true           | ✓
 | all_true           | ✓
+| bitmask            |
 | eq                 | ✓
 | ne                 | ✓
 | lt(_u/_s)          | ✓

@@ -94,7 +94,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | filter             | ✓ | No closures yet
 | find               |
 | findIndex          | ✓ | No closures yet
-| flat               |
+| flat               | ✓ | Partially
 | flatMap            |
 | forEach            | ✓ | No closures yet
 | includes           | ✓

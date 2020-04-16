@@ -518,7 +518,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | bitselect          | ✓
 | any_true           | ✓
 | all_true           | ✓
-| bitmask            | ✓
+| bitmask            | ✓ | Only i8x16/i16x8/i32x4
 | eq                 | ✓
 | ne                 | ✓
 | lt(_u/_s)          | ✓

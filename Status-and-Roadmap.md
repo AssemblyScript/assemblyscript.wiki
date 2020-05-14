@@ -531,8 +531,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | abs                | ✓ | Any vector type, except i64x2
 | min                | ✓ | Any vector type, except i64x2
 | max                | ✓ | Any vector type, except i64x2
-| pmin               |   | Only f32x4/f64x2
-| pmax               |   | Only f32x4/f64x2
+| pmin               | ✓ | Only f32x4/f64x2
+| pmax               | ✓ | Only f32x4/f64x2
 | dot                | ✓ | Only i16x8
 | avgr_u             | ✓ | Only i8x16/i16x8
 | div                | ✓ | Only f32x4/f64x2

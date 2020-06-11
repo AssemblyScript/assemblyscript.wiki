@@ -518,7 +518,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | bitselect          | ✓
 | any_true           | ✓
 | all_true           | ✓
-| bitmask            | ✓ | Only i8x16/i16x8/i32x4
+| bitmask            | ✓ | Only i8x16/i16x8/i32x4 **New!**
 | eq                 | ✓
 | ne                 | ✓
 | lt(_u/_s)          | ✓
@@ -531,18 +531,18 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | abs                | ✓ | Any vector type, except i64x2
 | min                | ✓ | Any vector type, except i64x2
 | max                | ✓ | Any vector type, except i64x2
-| pmin               | ✓ | Only f32x4/f64x2
-| pmax               | ✓ | Only f32x4/f64x2
-| ceil               |   | **New!**
-| floor              |   | **New!**
-| trunc              |   | **New!**
-| nearest            |   | **New!**
-| dot                | ✓ | Only i16x8
-| avgr_u             | ✓ | Only i8x16/i16x8
+| pmin               | ✓ | Only f32x4/f64x2 **New!**
+| pmax               | ✓ | Only f32x4/f64x2 **New!**
+| ceil               | ✓ | Only f32x4/f64x2 **New!**
+| floor              | ✓ | Only f32x4/f64x2 **New!**
+| trunc              | ✓ | Only f32x4/f64x2 **New!**
+| nearest            | ✓ | Only f32x4/f64x2 **New!**
+| dot                | ✓ | Only i16x8       **New!**
+| avgr_u             | ✓ | Only i8x16/i16x8 **New!**
 | div                | ✓ | Only f32x4/f64x2
 | sqrt               | ✓ | Only f32x4/f64x2
-| qfma               | ✓ | Only f32x4/f64x2
-| qfms               | ✓ | Only f32x4/f64x2
+| qfma               | ✓ | Only f32x4/f64x2 **New!**
+| qfms               | ✓ | Only f32x4/f64x2 **New!**
 | convert_(u/s)      | ✓
 | trunc_(u/s)_sat    | ✓
 | narrow_(u/s)       | ✓

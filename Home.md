@@ -1,6 +1,6 @@
 Most of the information previously present on the wiki has been updated and moved to
 
-> https://docs.assemblyscript.org
+> https://assemblyscript.org
 
 Still somewhat relevant:
 * [Configuring a project](https://github.com/AssemblyScript/assemblyscript/wiki/Configuring-a-project)

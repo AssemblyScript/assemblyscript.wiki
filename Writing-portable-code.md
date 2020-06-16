@@ -1,3 +1,3 @@
 The information previously present on this wiki page has been updated and moved to
 
-> https://docs.assemblyscript.org/details/portability
+> https://www.assemblyscript.org/portability.html

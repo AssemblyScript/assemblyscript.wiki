@@ -1,3 +1,3 @@
 The information previously present on this wiki page has been updated and moved to
 
-> https://docs.assemblyscript.org/quick-start
+> https://www.assemblyscript.org/quick-start.html

@@ -1,3 +1,3 @@
 The information previously present on this wiki page has been updated and moved to
 
-> https://docs.assemblyscript.org/basics/types
+> https://www.assemblyscript.org/types.html

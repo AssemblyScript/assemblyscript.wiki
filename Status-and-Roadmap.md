@@ -264,7 +264,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | atanh              | ✓
 | cbrt               | ✓
 | ceil               | ✓
-| clz32              | ✓
+| clz32              | ✓ | Just for portability. Not recommended.
 | cos                | ✓
 | cosh               | ✓
 | exp                | ✓
@@ -273,7 +273,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | floor              | ✓
 | fround             | ✓
 | hypot              | ✓
-| imul               | ✓
+| imul               | ✓ | Just for portability. Not recommended.
 | log                | ✓
 | log10              | ✓
 | log1p              | ✓

@@ -37,6 +37,7 @@ Proposal | Phase | Status
 [Exception Handling](https://github.com/WebAssembly/exception-handling) | implementation |
 [Function References](https://github.com/WebAssembly/function-references) | proposal |
 [Interface Types](https://github.com/WebAssembly/interface-types) | proposal |
+[Memory64](https://github.com/WebAssembly/memory64) | proposal |
 [GC](https://github.com/WebAssembly/gc) | proposal |
 
 Standard library compatibility

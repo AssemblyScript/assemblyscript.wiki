@@ -25,12 +25,12 @@ And, of course, keep up with the state of WebAssembly, most notably at this poin
 
 Proposal | Phase | Status
 ---------|-------|--------
-[Sign Extension Operations](https://github.com/WebAssembly/sign-extension-ops) | standardize | --enable sign-extension
-[Mutable Globals](https://github.com/WebAssembly/mutable-global) | standardize | --enable mutable-global
-[Non-trapping float-to-int Conversions](https://github.com/WebAssembly/nontrapping-float-to-int-conversions) | standardize |
-[Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | standardize | --enable bulk-memory
-[Reference Types](https://github.com/WebAssembly/reference-types) | standardize | --enable reference-types
-[Multi-Value](https://github.com/WebAssembly/multi-value) | standardize |
+[Sign Extension Operations](https://github.com/WebAssembly/sign-extension-ops) | standardized | --enable sign-extension
+[Mutable Globals](https://github.com/WebAssembly/mutable-global) | standardized | --enable mutable-global
+[Non-trapping float-to-int Conversions](https://github.com/WebAssembly/nontrapping-float-to-int-conversions) | standardized |
+[Bulk Memory Operations](https://github.com/WebAssembly/bulk-memory-operations) | standardized | --enable bulk-memory
+[Reference Types](https://github.com/WebAssembly/reference-types) | standardized | --enable reference-types
+[Multi-Value](https://github.com/WebAssembly/multi-value) | standardized |
 [SIMD](https://github.com/WebAssembly/simd) | implementation | --enable simd
 [Threads](https://github.com/WebAssembly/threads) | implementation | --enable threads
 [Tail Call](https://github.com/WebAssembly/tail-call) | implementation |

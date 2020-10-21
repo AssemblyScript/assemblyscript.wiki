@@ -458,13 +458,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | then               |
 ||
 | <h3><b>RegExp</b></h3>
-| $1-$9              |
-| input ($_)         |
-| lastMatch ($&)     |
-| lastParen ($+)     |
 | lastIndex          |
-| leftContext ($`)   |
-| rightContext ($')  |
+| dotAll             |
 | flags              |
 | global             |
 | ignoreCase         |
@@ -474,7 +469,6 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | unicode            |
 | exec               |
 | test               |
-| toSource           |
 | toString           |
 | [Symbol.replace]   |
 | [Symbol.search]    |

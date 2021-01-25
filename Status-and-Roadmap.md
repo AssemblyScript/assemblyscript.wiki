@@ -173,6 +173,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | getUint32          | ✓
 | getInt64           | ✓ | AssemblyScript specific
 | getUint64          | ✓ | AssemblyScript specific
+| getBigInt64        |   | Required BigInt
+| getBigUint64       |   | Required BigInt
 | getFloat32         | ✓
 | getFloat64         | ✓
 | setInt8            | ✓
@@ -183,6 +185,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | setUint32          | ✓
 | setInt64           | ✓ | AssemblyScript specific
 | setUint64          | ✓ | AssemblyScript specific
+| setBigInt64        |   | Required BigInt
+| setBigUint64       |   | Required BigInt
 | setFloat32         | ✓
 | setFloat64         | ✓
 | toString           | ✓

@@ -84,7 +84,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 ||
 | <h3><b>Array</b></h3>
 | length             | ✓
-| at                 | ✓ | Stage 3
+| at                 | ✓ | Stage 3 Proposal
 | from               |
 | isArray            | ✓
 | of                 |
@@ -123,7 +123,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 ||
 | <h3><b>TypedArray</b></h3>
 | BYTES_PER_ELEMENT  | ✓
-| at                 | ✓ | Stage 3
+| at                 | ✓ | Stage 3 Proposal
 | buffer             | ✓
 | byteLength         | ✓
 | byteOffset         | ✓
@@ -201,7 +201,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | fromCodePoints     | ✓ | AssemblyScript specific
 | UTF8               | ✓ | AssemblyScript specific (See [docs](https://docs.assemblyscript.org/standard-library/string#utf8))
 | UTF16              | ✓ | AssemblyScript specific (See [docs](https://docs.assemblyscript.org/standard-library/string#utf16))
-| at                 | ✓ | Stage 3
+| at                 | ✓ | Stage 3 Proposal
 | charAt             | ✓
 | charCodeAt         | ✓
 | concat             | ✓

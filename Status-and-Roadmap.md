@@ -217,7 +217,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | padStart           | ✓
 | repeat             | ✓
 | replace            | ✓ | Without Regexp and callback yet
-| replaceAll         | ✓ | [Stage 4 Proposal](https://github.com/tc39/proposal-string-replace-all)
+| replaceAll         | ✓
 | search             |
 | slice              | ✓
 | split              | ✓ | Without Regexp

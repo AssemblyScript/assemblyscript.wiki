@@ -553,6 +553,11 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | load32x2_(u/s)     | ✓
 ||
 | <h3><b>BigInt</b></h3>
+| `BigInt(str)`          |
+| `BigInt(num)`          |
+| `i32(bn)`, `u32(bn)`   |
+| `i64(bn)`, `u64(bn)`   |
+| `f64(bn)`, `f32(bn)`   |
 | asIntN                 |
 | asUintN                |
 | `!a`                   |
@@ -578,9 +583,6 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | `a < b`                |
 | `a >= b`               |
 | `a <= b`               |
-| `i32(bn)` / `u32(bn)`  |
-| `i64(bn)` / `u64(bn)`  |
-| `f64(bn)` / `f32(bn)`  |
 | toLocaleString         |
 | toString               |
   

@@ -508,8 +508,8 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | sub                | ✓
 | mul                | ✓
 | neg                | ✓
-| add_saturate_(u/s) | ✓
-| sub_saturate_(u/s) | ✓
+| add_sat_(u/s)      | ✓
+| sub_sat_(u/s)      | ✓
 | shl                | ✓
 | shr_(u/s)          | ✓
 | and                | ✓
@@ -530,7 +530,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | load               | ✓
 | load_splat         | ✓
 | store              | ✓
-| abs                | ✓ | Any vector type, except i64x2
+| abs                | ✓
 | min                | ✓ | Any vector type, except i64x2
 | max                | ✓ | Any vector type, except i64x2
 | pmin               | ✓ | Only f32x4/f64x2 **New!**
@@ -544,10 +544,10 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | div                | ✓ | Only f32x4/f64x2
 | sqrt               | ✓ | Only f32x4/f64x2
 | convert_(u/s)      | ✓
-| trunc_(u/s)_sat    | ✓
-| narrow_(u/s)       | ✓
-| widen_low_(u/s)    | ✓
-| widen_high_(u/s)   | ✓
+| trunc_sat_f64x2_(s/u)_zero | ✓
+| narrow_(u/s)         | ✓
+| extend_low_sz_(u/s)  | ✓
+| extend_high_sz_(u/s) | ✓
 | load8x8_(u/s)      | ✓
 | load16x4_(u/s)     | ✓
 | load32x2_(u/s)     | ✓

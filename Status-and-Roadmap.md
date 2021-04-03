@@ -531,8 +531,10 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | load_splat         | ✓
 | store              | ✓
 | abs                | ✓
-| min                | ✓ | Any vector type, except i64x2
-| max                | ✓ | Any vector type, except i64x2
+| min_(s/u)          | ✓ | except i64x2
+| max_(s/u)          | ✓ | except i64x2
+| min                | ✓ | Only f32x4/f64x2
+| max                | ✓ | Only f32x4/f64x2
 | pmin               | ✓ | Only f32x4/f64x2 **New!**
 | pmax               | ✓ | Only f32x4/f64x2 **New!**
 | ceil               | ✓ | Only f32x4/f64x2 **New!**

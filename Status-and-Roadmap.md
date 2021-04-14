@@ -396,14 +396,14 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | getSeconds         |
 | getTime            | ✓
 | getTimezoneOffset  |
-| getUTCDate         |
-| getUTCDay          |
-| getUTCFullYear     |
-| getUTCHours        |
-| getUTCMilliseconds |
-| getUTCMinutes      |
-| getUTCMonth        |
-| getUTCSeconds      |
+| getUTCDate         | ✓
+| getUTCDay          | ✓
+| getUTCFullYear     | ✓
+| getUTCHours        | ✓
+| getUTCMilliseconds | ✓
+| getUTCMinutes      | ✓
+| getUTCMonth        | ✓
+| getUTCSeconds      | ✓
 | setDate            |
 | setFullYear        |
 | setHours           |
@@ -412,15 +412,15 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | setMonth           |
 | setSeconds         |
 | setTime            | ✓
-| setUTCDate         |
-| setUTCFullYear     |
-| setUTCHours        |
-| setUTCMilliseconds |
-| setUTCMinutes      |
-| setUTCMonth        |
-| setUTCSeconds      |
+| setUTCDate         | ✓
+| setUTCFullYear     | ✓
+| setUTCHours        | ✓
+| setUTCMilliseconds | ✓
+| setUTCMinutes      | ✓
+| setUTCMonth        | ✓
+| setUTCSeconds      | ✓
 | toDateString       |
-| toISOString        |
+| toISOString        | ✓
 | toJSON             |
 | toLocaleDateString |
 | toLocaleString     |

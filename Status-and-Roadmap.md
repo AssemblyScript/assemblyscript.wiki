@@ -55,10 +55,10 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | isNaN              | ✓
 | parseFloat         | ✓ |
 | parseInt           | ✓
-| decodeURI          |
-| decodeURIComponent |
-| encodeURI          |
-| encodeURIComponent |
+| decodeURI          | ✓
+| decodeURIComponent | ✓
+| encodeURI          | ✓
+| encodeURIComponent | ✓
 ||
 | <h3><b>Number</b></h3> |   | There is no `Number` object in AssemblyScript, but one for [each type](./Types) instead.
 | EPSILON            | ✓

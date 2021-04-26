@@ -385,7 +385,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | <h3><b>Date</b></h3>
 | UTC                | ✓
 | now                | ✓
-| parse              |
+| parse              | ✓ | Only for ISO format
 | getDate            |
 | getDay             |
 | getFullYear        |

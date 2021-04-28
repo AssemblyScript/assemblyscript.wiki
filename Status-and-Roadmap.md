@@ -419,14 +419,14 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | setUTCMinutes      | ✓
 | setUTCMonth        | ✓
 | setUTCSeconds      | ✓
-| toDateString       |
+| toDateString       | ✓
 | toISOString        | ✓
 | toJSON             |
 | toLocaleDateString |
 | toLocaleString     |
 | toLocaleTimeString |
-| toString           |
-| toTimeString       |
+| toString           | ✓ | Without timezone and local offset
+| toTimeString       | ✓ | Without timezone and local offset
 | toUTCString        |
 ||
 | <h3><b>Error</b></h3>

@@ -427,7 +427,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | toLocaleTimeString |
 | toString           | ✓ | Without timezone and local offset
 | toTimeString       | ✓ | Without timezone and local offset
-| toUTCString        |
+| toUTCString        | ✓
 ||
 | <h3><b>Error</b></h3>
 | message            | ✓

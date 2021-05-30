@@ -520,7 +520,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | bitselect          | ✓
 | any_true           | ✓ |
 | all_true           | ✓ |
-| bitmask            | ✓ | Only i8x16/i16x8/i32x4 **New!**
+| bitmask            | ✓ | Only i8x16/i16x8/i32x4
 | eq                 | ✓
 | ne                 | ✓
 | lt(_u/_s)          | ✓
@@ -528,31 +528,42 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | gt(_u/_s)          | ✓
 | ge(_u/_s)          | ✓
 | load               | ✓
+| load_lane          | ✓ | **New**
 | load_splat         | ✓
+| load_zero          | ✓ | **New**
+| load8x8_(u/s)      | ✓
+| load16x4_(u/s)     | ✓
+| load32x2_(u/s)     | ✓
 | store              | ✓
+| store_lane         | ✓ | **New**
 | abs                | ✓
 | min_(s/u)          | ✓ | except i64x2
 | max_(s/u)          | ✓ | except i64x2
 | min                | ✓ | Only f32x4/f64x2
 | max                | ✓ | Only f32x4/f64x2
-| pmin               | ✓ | Only f32x4/f64x2 **New!**
-| pmax               | ✓ | Only f32x4/f64x2 **New!**
-| ceil               | ✓ | Only f32x4/f64x2 **New!**
-| floor              | ✓ | Only f32x4/f64x2 **New!**
-| trunc              | ✓ | Only f32x4/f64x2 **New!**
-| nearest            | ✓ | Only f32x4/f64x2 **New!**
-| dot                | ✓ | Only i16x8       **New!**
-| avgr_u             | ✓ | Only i8x16/i16x8 **New!**
+| pmin               | ✓ | Only f32x4/f64x2
+| pmax               | ✓ | Only f32x4/f64x2
+| ceil               | ✓ | Only f32x4/f64x2
+| floor              | ✓ | Only f32x4/f64x2
+| trunc              | ✓ | Only f32x4/f64x2
+| nearest            | ✓ | Only f32x4/f64x2
+| dot                | ✓ | Only i16x8
+| avgr_u             | ✓ | Only i8x16/i16x8
 | div                | ✓ | Only f32x4/f64x2
 | sqrt               | ✓ | Only f32x4/f64x2
 | convert_(u/s)      | ✓
-| trunc_sat_f64x2_(s/u)_zero | ✓
-| narrow_(u/s)         | ✓
-| extend_low_sz_(u/s)  | ✓
-| extend_high_sz_(u/s) | ✓
-| load8x8_(u/s)      | ✓
-| load16x4_(u/s)     | ✓
-| load32x2_(u/s)     | ✓
+| convert_low        | ✓ | **New**
+| trunc_sat_(s/u)    | ✓
+| trunc_sat_(s/u)_zero | ✓
+| narrow_(u/s)       | ✓
+| extend_low         | ✓
+| extend_high        | ✓
+| extadd_pairwise_(u/s) | ✓ | Only i8x16/i16x8 **New** 
+| extmul_low_(u/s)   | ✓ | **New** 
+| extmul_high_(u/s)  | ✓ | **New** 
+| demote_zero        | ✓ | Only f64x2 **New** 
+| promote_low        | ✓ | Only f32x4 **New** 
+| q15mulr_sat        | ✓ | Only i16x8 **New**
 ||
 | <h3><b>BigInt</b></h3>
 | `BigInt(str)`          |

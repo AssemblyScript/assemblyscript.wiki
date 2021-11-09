@@ -38,7 +38,7 @@ Proposal | Phase | Status
 [Function References](https://github.com/WebAssembly/function-references) | proposal |
 [Interface Types](https://github.com/WebAssembly/interface-types) | proposal |
 [Memory64](https://github.com/WebAssembly/memory64) | proposal |
-[GC](https://github.com/WebAssembly/gc) | proposal |
+[Wasm GC](https://github.com/WebAssembly/gc) | proposal |
 
 Standard library compatibility
 ------------------------------

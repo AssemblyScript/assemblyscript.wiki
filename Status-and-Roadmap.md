@@ -460,7 +460,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | <h3><b>Promise</b></h3>
 | all                |
 | allSettled         |
-| any                |   | [Stage 2](https://github.com/tc39/proposal-promise-any)
+| any                |
 | race               |
 | reject             |
 | resolve            |

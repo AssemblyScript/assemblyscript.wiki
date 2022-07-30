@@ -311,11 +311,11 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | clear              | ✓
 | delete             | ✓
 | entries            |
+| emplace            |   | [Stage 2 proposal](https://github.com/tc39/proposal-upsert)
 | forEach            |
 | get                | ✓
 | has                | ✓
 | set                | ✓
-| upsert             |   | [Stage 3 proposal](https://docs.google.com/presentation/d/1n6eii2PYw_6ljFdhsYepcqdqt0voh_QzLjU7hFp8ATE/edit#slide=id.g71caf6dd66914472_123)
 | keys               | ✓ | Return array instead iterator currently
 | values             | ✓ | Return array instead iterator currently
 | toString           | ✓

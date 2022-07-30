@@ -97,7 +97,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | find               |
 | findLast           |   | Stage 3 Proposal
 | findIndex          | ✓ | No closures yet
-| findLastIndex      |   | Stage 3 Proposal
+| findLastIndex      | ✓ | No closures yet
 | flat               | ✓ | Partially
 | flatMap            |
 | forEach            | ✓ | No closures yet
@@ -140,7 +140,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | find               |
 | findLast           |   | Stage 3 Proposal
 | findIndex          | ✓ | No closures yet
-| findLastIndex      |   | Stage 3 Proposal
+| findLastIndex      | ✓ | No closures yet
 | forEach            | ✓ | No closures yet
 | includes           | ✓
 | indexOf            | ✓

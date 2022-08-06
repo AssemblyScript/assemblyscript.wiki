@@ -205,6 +205,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | fromCodePoints     | ✓ | AssemblyScript specific
 | UTF8               | ✓ | AssemblyScript specific (See [docs](https://docs.assemblyscript.org/standard-library/string#utf8))
 | UTF16              | ✓ | AssemblyScript specific (See [docs](https://docs.assemblyscript.org/standard-library/string#utf16))
+| dedent             |   | [Stage 2](https://github.com/tc39/proposal-string-dedent)
 | at                 | ✓
 | charAt             | ✓
 | charCodeAt         | ✓

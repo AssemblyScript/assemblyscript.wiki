@@ -441,20 +441,21 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | toString           | ✓
 ||
 | <h3><b>Iterator / AsyncIterator</b></h3>
-| asIndexedPairs     |   | [Iterator helpers proposal (Stage 2)](https://github.com/tc39/proposal-iterator-helpers)
-| drop               |   | Iterator helpers proposal (Stage 2)
+| drop               |   | [Iterator helpers proposal (Stage 2)](https://github.com/tc39/proposal-iterator-helpers)
 | every              |   | Iterator helpers proposal (Stage 2)
 | from               |   | Iterator helpers proposal (Stage 2)
 | filter             |   | Iterator helpers proposal (Stage 2)
 | find               |   | Iterator helpers proposal (Stage 2)
 | flatMap            |   | Iterator helpers proposal (Stage 2)
 | forEach            |   | Iterator helpers proposal (Stage 2)
+| indexed            |   | Iterator helpers proposal (Stage 2)
 | map                |   | Iterator helpers proposal (Stage 2)
 | next               |
 | reduce             |   | Iterator helpers proposal (Stage 2)
 | return             |
 | take               |   | Iterator helpers proposal (Stage 2)
 | throw              |
+| toAsync            |   | Iterator helpers proposal (Stage 2)
 | toArray            |   | Iterator helpers proposal (Stage 2)
 | some               |   | Iterator helpers proposal (Stage 2)
 ||

@@ -121,6 +121,7 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | toString           | ✓
 | unshift            | ✓
 | values             |
+| groupToMap         |   | [Stage 3](https://github.com/tc39/proposal-array-grouping)
 | [Symbol.iterator]  |
 ||
 | <h3><b>TypedArray</b></h3>

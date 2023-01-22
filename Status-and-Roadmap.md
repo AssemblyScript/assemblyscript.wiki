@@ -328,16 +328,16 @@ AssemblyScript comes with its own lightweight [standard library](https://github.
 | add                 | ✓
 | clear               | ✓
 | delete              | ✓
-| difference          |   | Stage 2 Proposal
+| difference          |   | [Stage 3 Proposal](https://github.com/tc39/proposal-set-methods)
 | entries             |
 | forEach             |
 | has                 | ✓
-| intersection        |   | Stage 2 Proposal
-| isDisjointFrom      |   | Stage 2 Proposal
-| isSubsetOf          |   | Stage 2 Proposal
-| isSupersetOf        |   | Stage 2 Proposal
-| union               |   | Stage 2 Proposal
-| symmetricDifference |   | Stage 2 Proposal
+| intersection        |   | Stage 3 Proposal
+| isDisjointFrom      |   | Stage 3 Proposal
+| isSubsetOf          |   | Stage 3 Proposal
+| isSupersetOf        |   | Stage 3 Proposal
+| union               |   | Stage 3 Proposal
+| symmetricDifference |   | Stage 3 Proposal
 | values              | ✓ | Return array instead iterator currently
 | toString            | ✓
 | [Symbol.iterator]   |

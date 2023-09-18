@@ -18,8 +18,8 @@ High level goals
   - [x] Automatic reference counting & garbage collection (PureRC)
 - [x] Get a working standard library up (where AOT-compatible)
 - [ ] Improve linking, e.g. with C, based on what's supported by common tools
-- [ ] Compile the AssemblyScript compiler to WebAssembly using itself
-- [ ] Provide tools to automatically generate glue code and definitions
+- [x] Compile the AssemblyScript compiler to WebAssembly using itself
+- [x] Provide tools to automatically generate glue code and definitions
 
 And, of course, keep up with the state of WebAssembly, most notably at this point:
 

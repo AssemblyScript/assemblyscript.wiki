@@ -1,4 +1,3 @@
-Current state of development is tracked in [GitHub projects](https://github.com/AssemblyScript/assemblyscript/projects).
 
 High level status
 -----------------
